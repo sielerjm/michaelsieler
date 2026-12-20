@@ -21,7 +21,7 @@
 | 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
 | wait: owner confirms hello@michaelsieler.com forwards (test mail arrived) | dropped | | | | | | 20 Dec 11:34 | 20 Dec 11:48 | | | | | | Michael 11:48: "we'll test later, keep moving"; the test moves to step 2.4 (owner's look) |
-| 2.1 Tab title | done | T1 sonnet·medium | approval | code | 20 min | 1797763779 | 20 Dec 11:50 | 20 Dec 11:53 | | | clean | 3324afb | index tab "Michael Sieler: microbiome scientist", About Me "About Me — Michael Sieler" | D1 |
+| 2.1 Tab title | done | T1 sonnet·medium | approval | code | 20 min | 8ec708a | 20 Dec 11:50 | 20 Dec 11:53 | | | clean | 3324afb | index tab "Michael Sieler: microbiome scientist", About Me "About Me — Michael Sieler" | D1 |
 | 2.2 Homepage intro | done | T2 opus·high | 2.1 | doc | 30 min | | 20 Dec 11:51 | 20 Dec 11:54 | | | clean | aa04112 | build check 0/0, a11y 0/0; draft wording verbatim | D2, D3, D4; Flappy Poop Projects entry (wording drafted, shown at 2.4) |
 | 2.3 About Me answers | done | T1 sonnet·medium | 2.2 | doc | 20 min | | 20 Dec 11:53 | 20 Dec 11:54 | | | clean | 7f8d338 | only hello@ address on homepage and About Me | D4 |
 | 2.4 Owner's look | in progress | T1 sonnet·medium | 2.1-2.3 | check/real | 15 min | | 20 Dec 11:56 | | | | | | screenshots in project files `homepage-about-preview/`; also the hello@ forward test | merge waits for his yes (C12) |
