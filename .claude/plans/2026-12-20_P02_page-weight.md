@@ -3,21 +3,16 @@
 
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
 - **Status:** approved 20 Dec, 08:59 (Michael, card)
-- **Now:** not started
-- **Next:** `1.1` Page-weight check and baseline
-- **Left:** 9 of 9 steps, about 5.5 h of work (manual estimate)
-- **Updated:** 20 Dec, 08:59, W1-W4 answered and plan approved
+- **Now:** Stage 1 done (row #2); Stage 2 not started
+- **Next:** row #3, `2.1` GIF demos to looping video
+- **Left:** 4 of 9 steps (Stage 2), about 2.5 h of work (manual estimate)
+- **Updated:** 20 Dec, 11:08, Stage 1 done, Michael approved the look
 - **Roadmap:** #2 (Page weight Stage 1), #3 (Page weight Stage 2)
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Page-weight check and baseline | todo | T2 opus·high | approval | check | 45 min | | | | | | | | | |
-| 1.2 Web-size photos on About Me and the homepage | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | |
-| 1.3 Web-size carousel images (Projects, Publications) | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | runs beside 1.2 (no shared file) |
-| 1.4 Owner's look at Stage 1 (screenshots) | todo | T1 sonnet·medium | 1.2, 1.3 | check/real | 15 min | | | | | | | | | phone screenshots |
-| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.4 | gate | 15 min | | | | | | | | | |
 | 2.1 GIF demos to looping video | todo | T2 opus·high | Stage 1 | code | 45 min | | | | | | | | | |
 | 2.2 IUSSI poster video: smaller, no autoplay download | todo | T2 opus·high | Stage 1 | code | 40 min | | | | | | | | | runs beside 2.1 (no shared file) |
 | 2.3 Unused media out of the published site | todo | T2 opus·high | 2.1, 2.2 | code | 40 min | | | | | | | | | W3 decides; safety check |
@@ -26,9 +21,9 @@
 
 ### Next launch
 
-**#2 (P02 Page weight Stage 1)**
+**#3 (P02 Page weight Stage 2)**
 New chat, `/model opus`, `/effort high`
-> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #2 is not runnable. First mark row #2 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P02 page-weight at .claude/plans/2026-12-20_P02_page-weight.md, Stage 1 only (1.1-1.4, gate: Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P02_page-weight.md 1 must print STAGE 1 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #2 (C3), merge as C12 says and republish the plans page. Stop with `PAGE WEIGHT: n/n pages under budget` and Michael's verdict on the phone screenshots, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #3 is not runnable. First mark row #3 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P02 page-weight at .claude/plans/2026-12-20_P02_page-weight.md, Stage 2 only (2.1-2.4, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P02_page-weight.md 2 must print STAGE 2 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #3 (C3), merge as C12 says and republish the plans page. Stop with `PAGE WEIGHT: n/n pages under budget` and the final page-weight report, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Choices for the owner (cards, one at a time)
 
@@ -41,11 +36,16 @@ New chat, `/model opus`, `/effort high`
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 1 here, 0 in history (click to open)</summary>
+<summary>Done: 6 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | wait: owner answers W1-W4 and approves rows #2-#3 | done | | | | | | 20 Dec 08:55 | 20 Dec 08:59 | | | W1 (b), W2 (a), W3 (a), W4 (a) | | cards | |
+| 1.1 Page-weight check and baseline | done | T2 opus·high | approval | check | 45 min | | 20 Dec 10:57 | 20 Dec 10:58 | 2 min | | clean | | `page_weight.py` on the 6fe2961 build: 6/9 under budget, exit 1 (Home 2.9, About Me 12.8, Experience 3.0, Publications 3.8, Projects 52.9, Age of Agents 2.5, ARCS 7.8, IUSSI 8.6, OPHA 15.1 MB); built folder 212 MB; Playwright 1.66.1 (Python), Pillow 13.0.0 | OPHA poster page is 0.1 MB over (11.9 MB PNG): added to Step 2.2 |
+| 1.2 Web-size photos on About Me and the homepage | done | T2 opus·high | 1.1 | code | 45 min | | 20 Dec 10:58 | 20 Dec 11:00 | 2 min | | clean | | About Me 12.8 -> 3.5 MB, Home 2.9 -> 2.6 MB; build check 0/0 | 3 photos at 1600 px (JPEG q82, metadata stripped), click-to-enlarge to `_static/photos/*__2400.jpg` (W2); 2 round 500 px PNGs to WebP (keeps the transparent corners) |
+| 1.3 Web-size carousel images (Projects, Publications) | done | T2 opus·high | 1.1 | code | 45 min | | 20 Dec 11:00 | 20 Dec 11:01 | 1 min | | clean | | Projects 50.4 -> 23.8 MB (-26.6 MB; the rest is the two GIFs, Stage 2); built folder 212 -> 178 MB; build check 0/0 | 10 carousel PNGs to WebP within 1600 x 800 (twice the 300 px carousel height); Ceramics photo 1600 px with enlarge to `_static/photos/` (W2); `_static/pubs/` already small (61 and 110 KB), left as is |
+| 1.4 Owner's look at Stage 1 (screenshots) | done | T1 sonnet·medium | 1.2, 1.3 | check/real | 15 min | | 20 Dec 11:01 | 20 Dec 11:07 | 2 min | | clean | | 6 phone screenshots (390 x 844 at 2x, carousels sliding) posted with a card | Michael: "They look fine" (card) and "looks good", 11:07 |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.4 | gate | 15 min | | 20 Dec 11:02 | 20 Dec 11:06 | 4 min | | pass with fixes: 3 should-fix, 3 nits; fixed: colour profiles, page_weight missing/404 pages, server close, gzip note; OPHA moved into 2.2 | | build check 0/0; page_weight 7/9 | not fixed: Career/Services not measured (orphan pages; P04 rewrites them); out of scope: icon script with a local path on every page (pre-existing, passed to the coordinator as a small job) |
 
 </details>
 
@@ -103,7 +103,7 @@ New chat, `/model opus`, `/effort high`
 
 ### Step 2.2 — IUSSI poster video
 
-- **Change**: per W4.
+- **Change**: per W4. Also the OPHA poster page (15.1 MB, 0.1 MB over; found in 1.1): a 2400 px web copy of `Media/presentations/OPHA_Poster2024.png` as its image and enlarge target (W2), so row #3 also writes `Media/presentations/` and `Publications/Presentations/OPHA_Poster2024.rst`.
 - **Verify**: poster page under budget; the video plays on click.
 - **Commit**: `perf(step 2.2): stop autoplaying the 58 MB poster video`
 
@@ -122,10 +122,10 @@ New chat, `/model opus`, `/effort high`
 
 ## Launch prompts
 
-**#3 (P02 Page weight Stage 2)**
-New chat, `/model opus`, `/effort high`
-> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #3 is not runnable. First mark row #3 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P02 page-weight at .claude/plans/2026-12-20_P02_page-weight.md, Stage 2 only (2.1-2.4, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P02_page-weight.md 2 must print STAGE 2 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #3 (C3), merge as C12 says and republish the plans page. Stop with `PAGE WEIGHT: n/n pages under budget` and the final page-weight report, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
+(none left: #3's block is under Next launch)
 
 ## Completion summary
 
 ## Progress log
+
+- 20 Dec, 11:08: Stage 1 done (row #2, PR #10). `PAGE WEIGHT: 7/9 pages under budget` (Projects 23.8 MB until the GIFs go in 2.1; OPHA poster 15.1 MB, added to 2.2). Built site 212 -> 178 MB. Michael approved the phone screenshots.
