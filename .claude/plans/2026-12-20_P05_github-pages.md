@@ -3,22 +3,16 @@
 
 - **Goal:** michaelsieler.com is served free from GitHub Pages over HTTPS at short addresses (`www.michaelsieler.com/AboutMe.html`), every old `/en/latest/...` link still lands on the right page, the weekly publications update still goes live on its own, and Michael can cancel the $5/month Read the Docs plan.
 - **Status:** approved 20 Dec, 09:36 (Michael, card)
-- **Now:** Stage 2 (row #7): 2.1-2.3 done (live over HTTPS, old links forward, Michael said it looks good and cancelled Read the Docs on 20 Dec); stage review running
-- **Next:** Stage 2 review, then row #7 done
-- **Left:** Stage 2: 2.1-2.3 and review
-- **Updated:** 20 Dec, 12:36, 2.3 done, review running
+- **Now:** done: Stage 2 (row #7) finished 20 Dec; live on GitHub Pages over HTTPS, old links forward, Read the Docs cancelled and its config removed
+- **Next:** close the plan (move to archive/) when the owner next tidies plans
+- **Left:** nothing; plan done
+- **Updated:** 20 Dec, 12:40, Stage 2 review passed, row #7 done
 - **Roadmap:** #6 (GitHub Pages Stage 1), #7 (GitHub Pages Stage 2), after #1 and before #2
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner turns on Pages and changes DNS (exact clicks given) | done | | Stage 1 merged | | | | 20 Dec 09:52 | 20 Dec 10:01 | | | Pages source GitHub Actions; custom domain www.michaelsieler.com; Namecheap: 4 A + 4 AAAA for @, CNAME www to sielerjm.github.io | | first Pages deploy run 50604190823 ok; deployment 8701877341 reports http://www.michaelsieler.com/ | |
-| 2.1 Cutover check: HTTPS, every page, every redirect | done | T2 opus·high | wait: DNS | check/real | 45 min | | 20 Dec 10:05 | 20 Dec 11:08 | | | clean | | https://www.michaelsieler.com/ 200 server GitHub.com, cert Let's Encrypt YR2 for www.michaelsieler.com (to 20 Mar 2027); https://michaelsieler.com/ 301 to www; `redirect_check.py --live` REDIRECTS: 17/17 pages; 17/17 pages 200; browser: old page link keeps #anchor, old PDF link forwards to the PDF (200) | DNS records were first saved on mjsieler.com by mistake (moved 10:34); GitHub's checker needed Remove + re-add of the custom domain. Done-when (3) rests on Stage 1's sync run; Monday's weekly run is the first live one (a manual run from here was blocked) |
-| 2.2 Owner's look on the live site | done | T1 sonnet·medium | 2.1 | check/real | 15 min | | 20 Dec 11:08 | 20 Dec 11:23 | | | clean | | Michael, 11:23: "site looks good" | he asked to drop the Experience page's Peer Review section (a separate small job, not this plan) |
-| wait: owner cancels the Read the Docs plan (after G3's waiting period) | done | | 2.2 | | | | 20 Dec 11:23 | 20 Dec 12:23 | | | cancelled the same day, not after a week (Michael's call): Gold $5/mo shows Canceled, ends 20 Dec 2026, no charges scheduled | | his screenshot | G3 had said a week; he chose to cancel once the live site checked out |
-| 2.3 Remove Read the Docs config and wording | done | T1 sonnet·medium | 2.2 | code | 20 min | | 20 Dec 12:25 | 20 Dec 12:35 | | | clean | (step 2.3 commit) | build check 0/0; canonical link https://www.michaelsieler.com/AboutMe.html; REDIRECTS: 18/18 pages (local) | also dropped the READTHEDOCS_CANONICAL_URL fallback in conf.py; remaining mentions describe old addresses (make_redirects.py) or commented-out theme lines |
-| gate: Stage 2 review | in progress | independent reviewer (fable·high), stage mode | 2.3 | gate | 15 min | | 20 Dec 12:36 | | | | | | | |
 
 ### Next launch
 
@@ -37,7 +31,7 @@ New chat, `/model opus`, `/effort high`
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 7 here, 0 in history (click to open)</summary>
+<summary>Done: 13 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,6 +42,12 @@ New chat, `/model opus`, `/effort high`
 | 1.4 Weekly publications update also redeploys | done | T2 opus·high | 1.1 | code | 30 min |  | 20 Dec 10:15 | 20 Dec 09:45 |  |  | clean | bfda5fc | manual sync run on the branch (run 50603196562): bot pushed c3981c9, deploy built c3981c9, 0/0, deploy skipped (Pages off) | a manual run always redeploys; deploy takes the pushed commit as ref |
 | 1.5 Documentation | done | T1 doc-sync (sonnet·medium) | 1.3, 1.4 | doc | 20 min |  | 20 Dec 09:46 | 20 Dec 09:50 |  |  | clean |  | Read the Docs grep shows only the transition notes |  |
 | gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min |  | 20 Dec 09:50 | 20 Dec 10:05 |  |  | pass with fixes |  | fable·high reviewer: 0 blockers; fixed branch-tip deploy ref, master-only deploy, no PR artifact upload, 404 forwarding for PDFs/images/en/stable, query kept, --base normalised; custom-domain click noted for Stage 2 |  |
+| wait: owner turns on Pages and changes DNS (exact clicks given) | done | | Stage 1 merged | | | | 20 Dec 09:52 | 20 Dec 10:01 | | | Pages source GitHub Actions; custom domain www.michaelsieler.com; Namecheap: 4 A + 4 AAAA for @, CNAME www to sielerjm.github.io | | first Pages deploy run 50604190823 ok; deployment 8701877341 reports http://www.michaelsieler.com/ | |
+| 2.1 Cutover check: HTTPS, every page, every redirect | done | T2 opus·high | wait: DNS | check/real | 45 min | | 20 Dec 10:05 | 20 Dec 11:08 | | | clean | | https://www.michaelsieler.com/ 200 server GitHub.com, cert Let's Encrypt YR2 for www.michaelsieler.com (to 20 Mar 2027); https://michaelsieler.com/ 301 to www; `redirect_check.py --live` REDIRECTS: 17/17 pages; 17/17 pages 200; browser: old page link keeps #anchor, old PDF link forwards to the PDF (200) | DNS records were first saved on mjsieler.com by mistake (moved 10:34); GitHub's checker needed Remove + re-add of the custom domain. Done-when (3) rests on Stage 1's sync run; Monday's weekly run is the first live one (a manual run from here was blocked) |
+| 2.2 Owner's look on the live site | done | T1 sonnet·medium | 2.1 | check/real | 15 min | | 20 Dec 11:08 | 20 Dec 11:23 | | | clean | | Michael, 11:23: "site looks good" | he asked to drop the Experience page's Peer Review section (a separate small job, not this plan) |
+| wait: owner cancels the Read the Docs plan (after G3's waiting period) | done | | 2.2 | | | | 20 Dec 11:23 | 20 Dec 12:23 | | | cancelled the same day, not after a week (Michael's call): Gold $5/mo shows Canceled, ends 20 Dec 2026, no charges scheduled | | his screenshot | G3 had said a week; he chose to cancel once the live site checked out |
+| 2.3 Remove Read the Docs config and wording | done | T1 sonnet·medium | 2.2 | code | 20 min | | 20 Dec 12:25 | 20 Dec 12:35 | | | clean | 1178429 | build check 0/0; canonical link https://www.michaelsieler.com/AboutMe.html; REDIRECTS: 18/18 pages (local) | also dropped the READTHEDOCS_CANONICAL_URL fallback in conf.py; remaining mentions describe old addresses (make_redirects.py) or commented-out theme lines |
+| gate: Stage 2 review | done | independent reviewer (fable·high), stage mode | 2.3 | gate | 15 min | | 20 Dec 12:36 | 20 Dec 12:40 | | | pass with fixes | | fable·high reviewer: 0 blockers; build check 0/0, REDIRECTS: 18/18 pages live, no READTHEDOCS use left; 4 minor bookkeeping fixes applied (roadmap Card, row #7 label and Writes, plan Left, 2.3 commit id) |  |
 
 </details>
 
