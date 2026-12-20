@@ -317,7 +317,9 @@ def splice_marked_block(
             f"{OUTPUT_RST} is missing {start_marker} / {end_marker} markers."
         )
     inner_start = start + len(start_marker)
-    return page[:inner_start] + "\n" + block.rstrip() + "\n" + page[end:]
+    # Blank lines after the start marker and before the end marker: an RST
+    # comment must end with a blank line, or docutils warns.
+    return page[:inner_start] + "\n\n" + block.strip() + "\n\n" + page[end:]
 
 
 def main() -> int:
