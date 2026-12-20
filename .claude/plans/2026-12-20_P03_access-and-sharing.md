@@ -3,10 +3,10 @@
 
 - **Goal:** Every image has alt text, link colors meet the WCAG AA contrast for text, and sharing a page on LinkedIn or Slack shows a title, a description and an image; search engines get a sitemap.
 - **Status:** approved 20 Dec, 09:10 (Michael, card)
-- **Now:** 1.5 Owner's look (screenshots sent, 20 Dec 11:40)
-- **Next:** Stage 1 review, then merge after Michael's yes on the link colors
-- **Left:** 1.5 and the stage review
-- **Updated:** 20 Dec, 11:40, steps 1.1-1.4 and 1.6 done
+- **Now:** Stage 1 done
+- **Next:** nothing; plan complete
+- **Left:** none
+- **Updated:** 20 Dec, 11:52, Stage 1 review passed; Michael said yes to the darker links
 - **Roadmap:** #4 (Access and sharing Stage 1)
 
 ## Progress (resume here)
@@ -18,9 +18,9 @@
 | 1.3 Link previews (OpenGraph) and a sitemap | done | T2 opus·high | approval | code | 45 min | | 20 Dec 11:35 | 20 Dec 11:38 | | | clean | df443b2 | og: tags on every page; sitemap.xml | also fixes the icon script path (coordinator ask) |
 | 1.3b Pause control for the demo clips (from #3) | done | T2 opus·high | 1.3 | code | 20 min | | 20 Dec 11:38 | 20 Dec 11:40 | | | clean | 55284a9 | headless: pause, reduced motion | WCAG 2.2.2; drops dead @import |
 | 1.4 Accessibility check in the build | done | T2 opus·high | 1.1, 1.2 | check | 40 min | | 20 Dec 11:40 | 20 Dec 11:42 | | | clean | 7f56e55 | baseline 12 img + 4 colors, now 0 and 0 | |
-| 1.5 Owner's look (screenshots and a preview card) | waiting | T1 sonnet·medium | 1.3, 1.4 | check/real | 15 min | | | | | | | | | |
+| 1.5 Owner's look (screenshots and a preview card) | done | T1 sonnet·medium | 1.3, 1.4 | check/real | 15 min | | 20 Dec 11:45 | 20 Dec 11:47 | | | yes | | card: "Yes, use the darker shades" | |
 | 1.6 Documentation | done | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | 20 Dec 11:44 | 20 Dec 11:45 | | | clean | 062a301 | grep og/alt in AGENTS.md | done before 1.5's verdict |
-| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | 20 Dec 11:47 | 20 Dec 11:52 | | | PASS, 6 should-fix fixed | d2c1469 | build 0/0, a11y 0/0, headless clip test | 4 nits left: long schematic alts, 4-digit hex, poster pages' own descriptions |
 
 ### Next launch
 
