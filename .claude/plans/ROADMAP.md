@@ -3,10 +3,10 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** #7 (P05 GitHub Pages Stage 2) in progress: site live on GitHub Pages over HTTPS, 17/17 old links forward; waits for Michael's look and the Read the Docs cancel (on or after 27 Dec); #8 done (PR #9)
-- **Next:** #2 (P02 Page weight Stage 1), started under Michael's 10:40 "move forward" while #7 waits
-- **Owner waits:** two bee photos (P04); look at the live site, cancel Read the Docs on or after 27 Dec (P05, row #7)
-- **Updated:** 20 Dec, 11:12, #7 live check passed; #8 done
+- **Now:** #7 (P05 GitHub Pages Stage 2) in progress: live on GitHub Pages over HTTPS, 17/17 old links forward, Michael's look done; waits only for the Read the Docs cancel (on or after 27 Dec); #2 done (PR #10)
+- **Next:** #3 (P02 Page weight Stage 2)
+- **Owner waits:** two bee photos (P04); cancel Read the Docs on or after 27 Dec (P05, row #7)
+- **Updated:** 20 Dec, 11:25, #7 live check and Michael's look done
 
 ## Sequence
 
@@ -15,7 +15,7 @@
 | 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | done (43269b2) |
 | 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed a week later | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md` | in progress |
 | 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `tools/make_redirects.py`, `.github/workflows/deploy.yml`, `AgeOfAgents/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | done (fd7b349) |
-| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
+| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | done (532d63d) |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
@@ -142,6 +142,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 20 Dec, 10:57: second exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40, relayed after #8 merged): row #2 runs while #7 stays open only for GitHub's HTTPS certificate and the Read the Docs cancellation. #2 edits only its own lines.
 - 20 Dec, 10:42: one-time exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40): row #8 runs while #7 stays open only for GitHub's HTTPS certificate and the Read the Docs cancellation. #7's thread may still edit its own row and P05; #8 edits only its own lines.
 - 20 Dec, 10:20: P06 approved by Michael (card "Approve, right after the GitHub switch"): row #8 runs right after #7 and before #2. A1 Latest line, A2 Software section at the top of Projects, A3 under Projects in the menu, A4 build now with demo coming soon.
 - 20 Dec, 10:10: P06 Age of Agents (from Michael's heads-up about his game's demo) drafted as proposed row #8, needing #7; listed last until Michael places it on the approval card. Planning only.

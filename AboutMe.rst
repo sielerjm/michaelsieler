@@ -4,7 +4,7 @@
 About Me
 ========
 
-.. figure:: Media/images/Headshot_MichaelSieler__2025.png
+.. figure:: Media/images/Headshot_MichaelSieler__2025.webp
    :align: center
    :alt: Photo of Michael
    :width: 30%
@@ -23,6 +23,7 @@ I received my bachelor's degree in Bioresource Research with options in Bioinfor
 Throughout my undergraduate studies I conducted research alongside Ph.D. students and post-docs as well as independently. These experiences catalyzed my interest in studying the gut microbiome, and led me to join the `Sharpton Lab <http://lab.sharpton.org>`_ for graduate school, where I completed my dissertation on how environmental context shapes zebrafish gut microbiome responses to stressors (e.g., antibiotics, heat stress, parasites).
 
 .. figure:: Media/images/MichaelGutSimulator.jpg
+   :target: _static/photos/MichaelGutSimulator__2400.jpg
    :align: center
    :alt: Michael with the gut simulator bioreactor system
    :width: 30%
@@ -35,6 +36,7 @@ What do you do now?
 I am a postdoctoral researcher in the `Liberti Lab <https://genev.unige.ch/research/laboratory/joanito-liberti>`_ in the Department of Genetics and Evolution at the University of Geneva. My work focuses on the social microbiome and gut microbiota-brain axis of eusocial bees to better understand how gut microbes influence host behavioral maturation.
 
 .. figure:: Media/images/LibertiLab.JPG
+   :target: _static/photos/LibertiLab__2400.jpg
    :align: center
    :alt: Liberti Lab group photo
    :width: 30%
@@ -65,6 +67,7 @@ The best way to reach me is by `email <mailto:Michael.SielerJr@UniGe.ch>`_ .
 - `Google Scholar <https://scholar.google.com/citations?user=XqblXigAAAAJ>`_
 
 .. figure:: Media/images/BumblebeeQRIce.JPG
+   :target: _static/photos/BumblebeeQRIce__2400.jpg
    :align: center
    :alt: Bumblebee with a tracking tag on crushed ice
    :width: 30%

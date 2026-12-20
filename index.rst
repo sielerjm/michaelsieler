@@ -3,7 +3,7 @@ Welcome!
 ########
 
 
-.. image:: Media/images/SofieandI__2025.png
+.. image:: Media/images/SofieandI__2025.webp
    :target: AboutMe.html
    :align: center
    :alt: Photo of Michael

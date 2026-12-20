@@ -54,10 +54,10 @@ Experimental Schematic Figure Designs
 
    <div class="swiper mySwiper">
        <div class="swiper-wrapper">
-           <div class="swiper-slide"><img src="../_static/schematics/Sieler2023__Schematic.png"></div>
-           <div class="swiper-slide"><img src="../_static/schematics/Hammer2024__Schematic.png"></div>
-           <div class="swiper-slide"><img src="../_static/schematics/Sieler2025__Schematic.png"></div>
-           <div class="swiper-slide"><img src="../_static/schematics/Sieler2026__Schematic.png"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Sieler2023__Schematic.webp"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Hammer2024__Schematic.webp"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Sieler2025__Schematic.webp"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Sieler2026__Schematic.webp"></div>
        </div>
        <div class="swiper-pagination"></div>
        <div class="swiper-button-next"></div>
@@ -95,12 +95,12 @@ GutMichaelBiome
 
    <div class="swiper mySwiper">
        <div class="swiper-wrapper">
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/GreetingsFrom_GutMicrobiome__FINAL.png"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EAT_FIBER.png"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/Petridish_Hand.png"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EatFiberTattoo.png"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/SocraFeces__FINAL.png"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/RolandTheFarter.png"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/GreetingsFrom_GutMicrobiome__FINAL.webp"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EAT_FIBER.webp"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/Petridish_Hand.webp"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EatFiberTattoo.webp"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/SocraFeces__FINAL.webp"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/RolandTheFarter.webp"></div>
        </div>
        <div class="swiper-pagination"></div>
        <div class="swiper-button-next"></div>
@@ -130,6 +130,7 @@ Ceramics
 """"""""
 
 .. image:: ../Media/images/CeramicPetriDish.jpg
+   :target: ../_static/photos/CeramicPetriDish__2400.jpg
    :align: center
    :alt: Ceramic petri dish
    :height: 300px
