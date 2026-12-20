@@ -3,8 +3,8 @@
 
 - **Goal:** michaelsieler.com is served free from GitHub Pages over HTTPS at short addresses (`www.michaelsieler.com/AboutMe.html`), every old `/en/latest/...` link still lands on the right page, the weekly publications update still goes live on its own, and Michael can cancel the $5/month Read the Docs plan.
 - **Status:** approved 20 Dec, 09:36 (Michael, card)
-- **Now:** `1.1` Deploy workflow (row #6, started 20 Dec 09:41, base 033c314)
-- **Next:** `1.2` Site files for Pages
+- **Now:** `1.2` Site files for Pages (row #6, started 20 Dec 09:41, base 033c314)
+- **Next:** `1.3` Old-address redirects
 - **Left:** 9 of 9 steps, about 4.5 h of work plus Michael's DNS change and a day for DNS and the certificate (manual estimate)
 - **Updated:** 20 Dec, 09:36, G1-G3 answered and plan approved, placed right after #1
 - **Roadmap:** #6 (GitHub Pages Stage 1), #7 (GitHub Pages Stage 2), after #1 and before #2
@@ -13,8 +13,8 @@
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Deploy workflow: build and publish to GitHub Pages | in progress | T2 opus·high | approval | code | 60 min | 20 Dec 09:41 | | | | | | | | |
-| 1.2 Site files for Pages: CNAME, .nojekyll, base URL, short links | todo | T2 opus·high | 1.1 | code | 40 min | | | | | | | | | |
+| 1.1 Deploy workflow: build and publish to GitHub Pages | done | T2 opus·high | approval | code | 60 min | 20 Dec 09:41 |  | 20 Dec 09:50 |  |  | clean |  | YAML parses; CI on the stage PR | deploy skipped (not failed) until Pages is on with GitHub Actions as source |
+| 1.2 Site files for Pages: CNAME, .nojekyll, base URL, short links | in progress | T2 opus·high | 1.1 | code | 40 min |  | 20 Dec 09:50 |  |  |  |  |  |  |  |
 | 1.3 Old-address redirects for every page | todo | T2 opus·high | 1.2 | code | 60 min | | | | | | | | | |
 | 1.4 Weekly publications update also redeploys | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | runs beside 1.3 (no shared file) |
 | 1.5 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.3, 1.4 | doc | 20 min | | | | | | | | | |
