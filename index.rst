@@ -11,13 +11,17 @@ Welcome!
 
 ------
 
-My name is Michael Sieler. I'm a microbiome data scientist. I earned my Ph.D. in the Sharpton Lab in the Department of Microbiology at Oregon State University in 2025.
+Hi, I'm Michael Sieler, a microbiome scientist who studies how gut microbes shape animal behavior.
 
-I am a postdoctoral researcher in the `Liberti Lab <https://genev.unige.ch/research/laboratory/joanito-liberti>`_ in the Department of Genetics and Evolution at the University of Geneva in Switzerland, investigating the social microbiome and gut microbiota–brain axis of eusocial bees.
+I'm a postdoctoral researcher in the `Liberti Lab <https://genev.unige.ch/research/laboratory/joanito-liberti>`_ at the University of Geneva, where I study the gut microbiota-brain axis of honeybees and bumblebees, including how gut microbes influence when young nurse bees mature into foragers. I earned my PhD in Microbiology at Oregon State University (`Sharpton Lab <http://lab.sharpton.org>`_, 2025), modeling how the zebrafish gut microbiome responds to heat, antibiotics and parasites.
 
-The purpose of this site is to provide a central space to share my `research <Publications/publications.html>`_ and `work <Experience/experience.html>`_ experience, and `projects <Projects/projects.html>`_. 
+Alongside research, I build things that make science playful: science games like `Flappy Poop <https://sielerjm.github.io/flappy-poop/>`_ and `Age of Agents <AgeOfAgents/index.html>`_, hands-on workshops in microbiome data analysis, and microbiome-themed art.
 
-Have a look around and don't hesitate to `reach out <mailto:Michael.SielerJr@UniGe.ch>`_ to me if you'd like to collaborate on a project!
+- **Research:** microbiome data science, multi-omics and longitudinal statistics in R and Python. See `Publications <Publications/publications.html>`_.
+- **Teaching:** microbiome data workshops for the NMDC and Columbia's SHARP boot camp, and co-instructor of Microbiome Analysis at the University of Geneva. See `Experience <Experience/experience.html>`_.
+- **Side projects:** games and creative work where science meets play. See `Projects <Projects/projects.html>`_.
+
+Want to talk about microbiomes, teaching or science games? Email me at `hello@michaelsieler.com <mailto:hello@michaelsieler.com>`_.
 
 ------
 
