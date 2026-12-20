@@ -2,18 +2,17 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
-- **Status:** draft
+- **Status:** approved 20 Dec, 08:59 (Michael, card)
 - **Now:** not started
 - **Next:** `1.1` Page-weight check and baseline
 - **Left:** 9 of 9 steps, about 5.5 h of work (manual estimate)
-- **Updated:** 20 Dec, 08:30
+- **Updated:** 20 Dec, 08:59, W1-W4 answered and plan approved
 - **Roadmap:** #2 (Page weight Stage 1), #3 (Page weight Stage 2)
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner answers W1-W4 and approves rows #2-#3 | waiting | | | | | | | | | | | | | |
 | 1.1 Page-weight check and baseline | todo | T2 opus·high | approval | check | 45 min | | | | | | | | | |
 | 1.2 Web-size photos on About Me and the homepage | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | |
 | 1.3 Web-size carousel images (Projects, Publications) | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | runs beside 1.2 (no shared file) |
@@ -33,19 +32,20 @@ New chat, `/model opus`, `/effort high`
 
 ## Choices for the owner (cards, one at a time)
 
-- **W1 Page budget.** (a, recommended) 3 MB first load for text pages, 8 MB for Projects and poster pages. (b) 5 MB and 15 MB. (c) No hard budget; just make them smaller.
-- **W2 Click-to-enlarge originals.** (a, recommended) Show a web-size image (about 1600 px wide) and keep click-to-enlarge to a 2400 px version; full camera originals stay in git history only. (b) Keep the full originals as the enlarge target. (c) Drop click-to-enlarge on photos.
-- **W3 Unused media (about 55 MB, list in the survey, F9).** (a, recommended) Move them to an `unused-media/` folder that Sphinx never publishes, so nothing is lost and the build shrinks. (b) Delete them from the tree (still in git history). (c) Leave them.
-- **W4 Poster video.** (a, recommended) Re-encode to about 5 MB and show a still with a play button (`preload="none"`). (b) Re-encode but keep autoplay. (c) Replace with a YouTube upload.
+- **W1 Page budget.** **Answer (20 Dec, 08:55): (b), 5 MB for text pages, 15 MB for Projects and poster pages.** (a, recommended) 3 MB first load for text pages, 8 MB for Projects and poster pages. (b) 5 MB and 15 MB. (c) No hard budget; just make them smaller.
+- **W2 Click-to-enlarge originals.** **Answer (20 Dec, 08:56): (a), a 2400 px web copy; originals stay in git history.** (a, recommended) Show a web-size image (about 1600 px wide) and keep click-to-enlarge to a 2400 px version; full camera originals stay in git history only. (b) Keep the full originals as the enlarge target. (c) Drop click-to-enlarge on photos.
+- **W3 Unused media (about 55 MB, list in the survey, F9).** **Answer (20 Dec, 08:56): (a), move to an unpublished `unused-media/` folder.** Note found after asking: Sphinx copies only referenced files from `Media/`, so the build shrinks only by the unused files under `_static/` (copied whole); the move mainly tidies the source tree. (a, recommended) Move them to an `unused-media/` folder that Sphinx never publishes, so nothing is lost and the build shrinks. (b) Delete them from the tree (still in git history). (c) Leave them.
+- **W4 Poster video.** **Answer (20 Dec, 08:58): (a), about 5 MB, still frame with play button, `preload="none"`.** (a, recommended) Re-encode to about 5 MB and show a still with a play button (`preload="none"`). (b) Re-encode but keep autoplay. (c) Replace with a YouTube upload.
 - **Placement** (approval card): (a, recommended) after #1, because the build check guards the many page edits. (b) First, if speed matters more than the broken Peer Review table.
 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 0 here, 0 in history (click to open)</summary>
+<summary>Done: 1 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers W1-W4 and approves rows #2-#3 | done | | | | | | 20 Dec 08:55 | 20 Dec 08:59 | | | W1 (b), W2 (a), W3 (a), W4 (a) | | cards | |
 
 </details>
 

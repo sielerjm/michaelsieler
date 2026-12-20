@@ -5,7 +5,7 @@ As of the roadmap's Card: 20 Dec, 08:30
 
 ## Waiting on you
 
-- answer P02 W1-W4, P03 A1-A3, P04 C1-C5
+- answer P03 A1-A3, P04 C1-C5
 
 ## Up next, in order
 
@@ -22,7 +22,7 @@ As of the roadmap's Card: 20 Dec, 08:30
 | Plan | Status | Next | Left |
 | --- | --- | --- | --- |
 | [P01 site-health](2026-12-20_P01_site-health.md) | approved 20 Dec, 08:53 (Michael, card) | `1.1` Makefile and build baseline (row #1, launching now) | 8 of 8 steps, about 4 h of work (manual estimate) |
-| [P02 page-weight](2026-12-20_P02_page-weight.md) | draft | `1.1` Page-weight check and baseline | 9 of 9 steps, about 5.5 h of work (manual estimate) |
+| [P02 page-weight](2026-12-20_P02_page-weight.md) | approved 20 Dec, 08:59 (Michael, card) | `1.1` Page-weight check and baseline | 9 of 9 steps, about 5.5 h of work (manual estimate) |
 | [P03 access-and-sharing](2026-12-20_P03_access-and-sharing.md) | draft | `1.1` Alt text for every carousel image | 6 of 6 steps, about 3 h of work (manual estimate) |
 | [P04 content-refresh](2026-12-20_P04_content-refresh.md) | draft | `wait:` Michael answers C1-C5 | 6 of 6 steps, about 3 h of work plus Michael's writing (manual estimate) |
 
