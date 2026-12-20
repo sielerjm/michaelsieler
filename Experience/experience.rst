@@ -112,6 +112,7 @@ Work
    * - **Microbiome Data Analytics Boot Camp** — Trainer
 
        - **Skills for Health and Research Professionals (SHARP), Columbia University**
+
          - "Planning, generating, and analyzing 16S rRNA gene sequencing surveys"
          - Supported workshop participants and lecturers in microbiome data analysis and pedagogy
      - 2025
@@ -125,10 +126,13 @@ Work
    * - **Pacific Northwest National Laboratory** — Ph.D. Bioinformatics Intern
 
        - **Projects:**
+
          - Batch effect correction algorithm (BECA) evaluation
+
            - Bioinformatically processed and analyzed 200+ lipidomic samples; evaluated 12 commonly used BECA methods using ground truth from a designed experiment
 
        - **Tools used:**
+
          - R
      - 2023–2024
 
@@ -177,6 +181,7 @@ Peer Review
    :widths: 80 20
 
    * - Hansson, B. *et al.* (2026). "Microbial signaling coordinates group oviposition and predator defense in migratory locusts"
+     - 2026
 
 
 Awards, Honors & Fellowships
@@ -233,11 +238,13 @@ Professional Affiliations and Service
    :widths: 80 20
 
    * - **Leidholdt Microbiology Summer Camp** — Camp Mentor	
+
        - Department of Microbiology, Oregon State University. Corvallis, OR.
        - Supervised 20 high school students from historically underrepresented backgrounds in learning laboratory techniques.
      - 2022, 2024, 2025
 
    * - **Food and Nutrition Special Interest Section** — Founding Section Member
+
        - Oregon Public Health Association. Portland, OR.
      - 2023–2025
 
@@ -245,6 +252,7 @@ Professional Affiliations and Service
      - 2022–Present
 
    * - **Microbiology Graduate Student Association** — President
+
        - Oregon State University. Corvallis, OR.
      - 2022–2023
 
@@ -300,6 +308,7 @@ Skills
    * - **Molecular Biology:**
 
         - Zebrafish husbandry
+
            - Germ-free derivation
         - DNA extraction
         - PCR amplification
