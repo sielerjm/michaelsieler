@@ -2,11 +2,11 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** `www.michaelsieler.com/AgeOfAgents/` is a normal site page that says what Age of Agents is, shows a screenshot and opens the read-only demo at `/AgeOfAgents/demo/`; the demo is copied in from the game's public demo repo at every deploy (a failed copy never stops the site from publishing), the game can start a redeploy, and the homepage, menu and Projects page all lead to it.
-- **Status:** draft 20 Dec, 10:10 (proposed row #8; waits for Michael's cards and approval)
+- **Status:** draft 20 Dec, 10:17; A1-A4 answered, waits for Michael's approval and placement
 - **Now:** planning only; nothing built
-- **Next:** Michael answers A1-A4, then approves the plan and its place in the order
-- **Left:** Stage 1 (wait for the demo repo, 1.1-1.5, owner's look, review)
-- **Updated:** 20 Dec, 10:10, drafted from Michael's heads-up and an audit of the site
+- **Next:** Michael approves the plan and its place in the order
+- **Left:** Stage 1 (1.1-1.5, owner's look, review)
+- **Updated:** 20 Dec, 10:17, A1-A4 answered
 - **Roadmap:** #8 (Age of Agents Stage 1), proposed after #7 (P05 Stage 2); where it sits among #2-#5 is the approval card's question
 
 ## Progress (resume here)
@@ -14,8 +14,8 @@
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | wait: owner answers A1-A4 and approves row #8 | todo | | | | | | 20 Dec 10:10 | | | | | | | cards, one at a time |
-| wait: the game publishes its demo repo (name confirmed, first build in it) | todo | | row #8 approved | | | | | | | | | | | D1; skipped if A4 (b) |
-| 1.1 Demo copy tool | todo | T2 opus·high | wait: demo repo | code | 45 min | | | | | | | | | |
+| wait: the game publishes its demo repo (name confirmed, first build in it) | dropped | | row #8 approved | | | | | | | | | | | A4 (b): not waited for; the row checks D1 and goes on either way |
+| 1.1 Demo copy tool | todo | T2 opus·high | approval | code | 45 min | | | | | | | | | |
 | 1.2 Deploy copies the demo in; lowercase address forwards | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | touches P05's deploy workflow; #7 must be done |
 | 1.3 Overview page with screenshot (draft wording) | todo | T2 opus·high | 1.2 | doc | 40 min | | | | | | | | | A3 |
 | 1.4 Ways in: homepage Latest, menu, Projects | todo | T1 sonnet·medium | 1.3 | doc | 25 min | | | | | | | | | A1, A2 |
@@ -27,15 +27,15 @@
 
 **#8 (P06 Age of Agents Stage 1)**
 New chat, `/model opus`, `/effort high`
-> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #8 is not runnable. First mark row #8 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P06 age-of-agents at .claude/plans/2026-12-20_P06_age-of-agents.md, Stage 1 only. Read the plan's top block, then only the Reference section of the step you are on. Check the demo repo named in D1 exists and has a built demo before step 1.1; if it does not, stop and say so (unless A4 is (b)). Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Show Michael the page on the pull request's built preview and get his yes on the wording before merging (C12). Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P06_age-of-agents.md 1 must print STAGE 1 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #8 (C3), merge as C12 says and republish the plans page. Stop with `BUILD CHECK: 0 errors, 0 warnings (budget 0)` and a live `curl -sI https://www.michaelsieler.com/AgeOfAgents/demo/` returning 200, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #8 is not runnable. First mark row #8 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P06 age-of-agents at .claude/plans/2026-12-20_P06_age-of-agents.md, Stage 1 only. Read the plan's top block, then only the Reference section of the step you are on. Check whether the demo repo named in D1 exists and has a built demo; per A4 (b), if it does not, go on: test 1.1 with a local sample tarball and write the page with "demo coming soon" and no screenshot. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Show Michael the page on the pull request's built preview and get his yes on the wording before merging (C12). Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P06_age-of-agents.md 1 must print STAGE 1 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #8 (C3), merge as C12 says and republish the plans page. Stop with `BUILD CHECK: 0 errors, 0 warnings (budget 0)` and a live `curl -sI https://www.michaelsieler.com/AgeOfAgents/` returning 200 (and `/AgeOfAgents/demo/` too if the demo exists), opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Choices for the owner (cards, one at a time)
 
-- **A1 How the homepage shows it.** (a, recommended) One more line in the Latest list, written like the others ("Dec 2026 — Project. 🎮 Age of Agents: ..."), linking to the page. Pro: matches the list as it is. Con: it scrolls away as newer items are added. (b) A small boxed card with the screenshot under Latest. Pro: it stands out. Con: a new look on the homepage, and it needs new styling.
-- **A2 Where it goes on the Projects page.** (a, recommended) A new entry at the top of "Creative", in the same shape as GutMichaelBiome and Virtual Fish (screenshot, two or three lines, "Tools used:" list, link). Pro: same pattern as the other entries. Con: a reader looking for research tools may miss it. (b) A new section "Software" above "Creative". Pro: easy to spot. Con: one entry under its own heading looks thin.
-- **A3 Where it sits in the side menu.** (a, recommended) Last in the main menu, after Projects. Pro: the four main pages keep their place. Con: least prominent. (b) Right after Projects as a sub-item of it. Con: Projects has no sub-pages today, so the menu gains a new pattern.
-- **A4 If the game's demo is not ready when this row comes up.** (a, recommended) The row waits until the demo repo has its first build. Pro: the page never shows a dead "Open the demo" link. Con: the site work waits on the game. (b) Build the page now with "demo coming soon" and add the link later. Con: a second small job later, and a page with nothing to open.
-- **Placement (approval card).** (a, recommended) Last, after #5: rows #2-#5 are ready and need nothing from the game, and under ROADMAP C1 a row waiting on the demo would hold up every row behind it. It can move up the day the demo exists. (b) Right after #7, before #2: the page goes up sooner, but the faster-pages, access and content rows wait for the game.
+- **A1 How the homepage shows it.** **Answer (20 Dec, 10:15): (a), one line in Latest like the others.** (a, recommended) One more line in the Latest list, written like the others ("Dec 2026 — Project. 🎮 Age of Agents: ..."), linking to the page. Pro: matches the list as it is. Con: it scrolls away as newer items are added. (b) A small boxed card with the screenshot under Latest. Pro: it stands out. Con: a new look on the homepage, and it needs new styling.
+- **A2 Where it goes on the Projects page.** **Answer (20 Dec, 10:16, Michael in words): a new "Software" section at the very top of the page, above Research-related.** (a, recommended) A new entry at the top of "Creative", in the same shape as GutMichaelBiome and Virtual Fish (screenshot, two or three lines, "Tools used:" list, link). Pro: same pattern as the other entries. Con: a reader looking for research tools may miss it. (b) A new section "Software" above "Creative". Pro: easy to spot. Con: one entry under its own heading looks thin.
+- **A3 Where it sits in the side menu.** **Answer (20 Dec, 10:16): (b), a sub-item under Projects** (a hidden toctree in `Projects/projects.rst` naming `../AgeOfAgents/index`). (a, recommended) Last in the main menu, after Projects. Pro: the four main pages keep their place. Con: least prominent. (b) Right after Projects as a sub-item of it. Con: Projects has no sub-pages today, so the menu gains a new pattern.
+- **A4 If the game's demo is not ready when this row comes up.** **Answer (20 Dec, 10:16): (b), build the page now with "demo coming soon".** The copy tool and deploy step still go in; they warn until the demo repo exists, then the next deploy copies the demo in. A small follow-up job (light mode) then swaps the note for the link and the screenshot. (a, recommended) The row waits until the demo repo has its first build. Pro: the page never shows a dead "Open the demo" link. Con: the site work waits on the game. (b) Build the page now with "demo coming soon" and add the link later. Con: a second small job later, and a page with nothing to open.
+- **Placement (approval card).** With A4 (b) the row no longer waits on the game, so nothing blocks it. (a, recommended) Right after #7, before #2: the page goes up soonest, and the speed and access rows that follow (#2-#4) then cover its screenshot and links too. Con: #2 starts about an hour later. (b) After #4, before #5. (c) Last, after #5: under ROADMAP C1 it would then also wait for #5's bee photos.
 - **Not cards (already decided in Michael's heads-up, 20 Dec):** the page address `/AgeOfAgents/`, the demo at `/AgeOfAgents/demo/`, the game never commits to this repo, a failed copy only warns, Michael writes or approves the wording (step 1.3 drafts it; the merge waits for his yes), and the lowercase `/ageofagents/` forward (item 4, cheap, planned as yes).
 
 ## Reference (below this line: agents read only the section of the step they are on)
@@ -52,11 +52,11 @@ New chat, `/model opus`, `/effort high`
 
 - **Created**: 2026-12-20
 - **Source**: Michael, 20 Dec 2026, a heads-up from his Age of Agents game project: "Please plan the site's part as a row that runs after P05 Stage 2 (GitHub Pages live at www.michaelsieler.com)". Items 1-4 of that note are this plan's scope.
-- **Done when**: (1) `https://www.michaelsieler.com/AgeOfAgents/` returns 200 and follows the AGENTS.md page template, with a screenshot (with `:alt:`) and an "Open the demo" link; (2) `https://www.michaelsieler.com/AgeOfAgents/demo/` returns 200 and opens the demo; (3) a deploy where the demo repo can't be reached still publishes the site, with a warning in the run summary; (4) a manual "Run workflow" of **Deploy to GitHub Pages** on `master` refreshes the demo; (5) the homepage, the side menu and the Projects page link to `/AgeOfAgents/`; (6) `/ageofagents/` forwards to `/AgeOfAgents/`; (7) Michael has said yes to the wording and the look.
+- **Done when**: (1) `https://www.michaelsieler.com/AgeOfAgents/` returns 200 and follows the AGENTS.md page template, with a screenshot (with `:alt:`) and an "Open the demo" link; (2) once the demo repo exists, `https://www.michaelsieler.com/AgeOfAgents/demo/` returns 200 and opens the demo (A4 (b): until then the page says coming soon); (3) a deploy where the demo repo can't be reached still publishes the site, with a warning in the run summary; (4) a manual "Run workflow" of **Deploy to GitHub Pages** on `master` refreshes the demo; (5) the homepage, the side menu and the Projects page link to `/AgeOfAgents/`; (6) `/ageofagents/` forwards to `/AgeOfAgents/`; (7) Michael has said yes to the wording and the look.
 - **Baseline commit**: the commit that closes the row before #8
 - **Whole-suite verification**: `python3 tools/build_check.py` and `python3 tools/redirect_check.py` (from P01 and P05)
 - **Estimates**: manual, no ledger
-- **Writes**: `tools/fetch_demo.py` (new), `.github/workflows/deploy.yml`, `_extra/ageofagents/index.html` (new), `AgeOfAgents/index.rst` (new), `Media/images/AgeOfAgents__demo.png` (new, web size), `index.rst` (Latest line, menu), `Projects/projects.rst`, `_static/css/custom.css` (only if A1 (b)), `AGENTS.md`, `README.md`
+- **Writes**: `tools/fetch_demo.py` (new), `.github/workflows/deploy.yml`, `_extra/ageofagents/index.html` (new), `AgeOfAgents/index.rst` (new), `Media/images/AgeOfAgents__demo.png` (new, web size), `index.rst` (Latest line), `Projects/projects.rst` (Software section, menu toctree), `AGENTS.md`, `README.md`
 - **Open item D1, the demo repo's name** (to confirm, not a design call): the heads-up says "likely `sielerjm/AgeOfAgents-demo`". It is set in one place (`DEMO_REPO` in `deploy.yml`), so a different name is a one-line change. The row's first step checks it exists, is public and holds a built demo (`index.html` at its root, plus the screenshot file the game names).
 
 ## Audit (20 Dec, of master `0de3606`)
@@ -100,13 +100,13 @@ New chat, `/model opus`, `/effort high`
 
 ### Step 1.3 — Overview page
 
-- **Change**: `AgeOfAgents/index.rst` in the AGENTS.md template (label `ageofagents-top`): what the game is (a game that shows agent work as a town), what the demo shows (this site's pages and its roadmap, read-only), the screenshot, and an "Open the demo" link to `demo/`. Wording drafted from the heads-up for Michael to edit or approve. Screenshot committed at web size (P02's limits).
+- **Change**: `AgeOfAgents/index.rst` in the AGENTS.md template (label `ageofagents-top`): what the game is (a game that shows agent work as a town), what the demo shows (this site's pages and its roadmap, read-only), the screenshot, and an "Open the demo" link to `demo/`. Wording drafted from the heads-up for Michael to edit or approve. Screenshot committed at web size (P02's limits) if the demo exists; otherwise (A4 (b)) the page says the demo is coming soon, with no link to `demo/` and no screenshot.
 - **Verify**: `python3 tools/build_check.py` prints 0 errors, 0 warnings; the link report shows no new broken link.
 - **Commit**: `content(step 1.3): add the Age of Agents page`
 
 ### Step 1.4 — Ways in
 
-- **Change**: per A1 (homepage Latest line or card), A3 (menu entry in `index.rst`'s toctree), A2 (Projects entry); each links to the page.
+- **Change**: A1, one dated line in the homepage Latest list; A2, a new `Software` section (`-` underline) at the top of `Projects/projects.rst` with an Age of Agents entry (screenshot if the demo exists, two or three lines, "Tools used:" list, link); A3, a hidden toctree in `Projects/projects.rst` with `../AgeOfAgents/index`, so the menu shows it under Projects. Each links to the page.
 - **Verify**: build check 0/0; the three links open `/AgeOfAgents/` in the built site.
 - **Commit**: `content(step 1.4): link the Age of Agents page from home, menu and Projects`
 
@@ -124,4 +124,5 @@ New chat, `/model opus`, `/effort high`
 
 ## Progress log
 
+- 20 Dec, 10:17: A1 (a) Latest line, A2 Software section at the top of Projects (in words), A3 (b) under Projects in the menu, A4 (b) build now with demo coming soon.
 - 20 Dec, 10:10: drafted (planning only, nothing built), from Michael's heads-up; proposed as row #8.

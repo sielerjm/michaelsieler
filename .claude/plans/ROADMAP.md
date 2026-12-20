@@ -18,7 +18,7 @@
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
-| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | waits, 1.1-1.5, Stage 1 review | #7, P06 approved, the game's demo repo published | opus · high | `tools/fetch_demo.py`, `.github/workflows/deploy.yml`, `_extra/ageofagents/`, `AgeOfAgents/`, `Media/images/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | proposed (placement on the approval card) |
+| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `.github/workflows/deploy.yml`, `_extra/ageofagents/`, `AgeOfAgents/`, `Media/images/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | proposed (placement on the approval card) |
 
 ## Progress (resume here)
 
@@ -80,7 +80,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | 1 stage | nothing (A1-A3 answered) | #4 |
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 1 stage | two bee photos | #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | approved | 2 stages | Pages and DNS clicks; cancel Read the Docs a week after | #6, #7 |
-| P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | draft | 1 stage | cards A1-A4 and approval; the game's demo repo | #8 |
+| P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | draft | 1 stage | approval and placement (A1-A4 answered) | #8 |
 
 ## Conventions (shared by every plan; they override plan-specific concurrency text)
 
