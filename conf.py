@@ -32,6 +32,8 @@ extensions = [
     #"sphinx_design",
     "sphinx_tabs.tabs",
     "sphinxcontrib.icon",
+    "sphinxext.opengraph",
+    "sphinx_sitemap",
 ]
 
 comments_config = {
@@ -100,6 +102,23 @@ html_extra_path = ['_extra']
 import os
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "https://www.michaelsieler.com/")
 
+# -- Link previews (sphinxext-opengraph) and sitemap (sphinx-sitemap) --------
+# Previews always name the live address, even while Read the Docs still builds
+# a copy. The card image is the logo on a white 1200 x 630 card (P03 A2).
+ogp_site_url = "https://www.michaelsieler.com/"
+ogp_site_name = "Michael Sieler"
+ogp_image = "https://www.michaelsieler.com/_static/social/preview-card.png"
+ogp_image_alt = "Michael Sieler logo: the letters M.S. on circuit lines, ringed by Research, Projects, Blog"
+ogp_type = "website"
+ogp_social_cards = {"enable": False}
+ogp_custom_meta_tags = [
+    '<meta name="twitter:card" content="summary_large_image" />',
+]
+
+# The sitemap lists every page at the live address; robots.txt points to it.
+sitemap_url_scheme = "{link}"
+sitemap_excludes = ["search.html", "genindex.html", "Publications/openalex.html"]
+
 # Signal generative-AI crawlers not to use page content for training
 html_meta = {
     "robots": "noai, noimageai",
@@ -129,3 +148,39 @@ linkcheck_ignore = [r'https://www\.linkedin\.com/.*']
 linkcheck_timeout = 20
 linkcheck_retries = 2
 linkcheck_anchors = False
+
+
+# -- Icon script fix ----------------------------------------------------------
+# sphinxcontrib.icon adds Font Awesome by its path on the build machine
+# (/usr/local/lib/...), which no visitor can load. The theme already ships
+# Font Awesome, so drop those two files from every page.
+def _drop_icon_files(app, pagename, templatename, context, doctree):
+    for key in ("script_files", "css_files"):
+        files = context.get(key)
+        if files:
+            context[key] = [
+                f for f in files
+                if "sphinxcontrib/icon" not in str(getattr(f, "filename", f)).replace("\\", "/")
+            ]
+
+
+# Link-preview descriptions: skip images and captions, so a preview starts with
+# the page's first sentence rather than a photo's alt text ("Photo of Michael")
+# or "Click on poster to enlarge."
+def _skip_images_in_descriptions():
+    from docutils import nodes
+    from sphinxext.opengraph import _description_parser as dp
+
+    visit = dp.DescriptionParser.dispatch_visit
+
+    def dispatch_visit(self, node):
+        if not self.stop and isinstance(node, (nodes.image, nodes.caption, nodes.legend)):
+            raise nodes.SkipNode
+        return visit(self, node)
+
+    dp.DescriptionParser.dispatch_visit = dispatch_visit
+
+
+def setup(app):
+    app.connect("html-page-context", _drop_icon_files)
+    _skip_images_in_descriptions()

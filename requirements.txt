@@ -11,6 +11,8 @@ sphinx
 #sphinx-rtd-theme==0.5.2
 sphinx-book-theme==1.3.0
 sphinx-tabs
+sphinxext-opengraph==0.13.0
+sphinx-sitemap==2.9.1
 
 # Testing packages below
 

@@ -25,3 +25,6 @@ Disallow: /
 # Everyone else — normal search + social previews (facebookexternalhit, Googlebot, Bingbot)
 User-agent: *
 Allow: /
+
+# Sitemap of every page (sphinx-sitemap)
+Sitemap: https://www.michaelsieler.com/sitemap.xml
