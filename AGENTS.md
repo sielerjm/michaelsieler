@@ -88,7 +88,7 @@ Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`,
 
 ## Links and downloads
 
-- Internal site links: relative paths (`Publications/publications.html`, `../Experience/experience.html`), not `https://michaelsieler.com/en/latest/...`
+- Internal site links: relative paths (`Publications/publications.html`, `../Experience/experience.html`), not full `https://www.michaelsieler.com/...` addresses
 - Email: `mailto:Michael.SielerJr@UniGe.ch`
 - `:download:` for PDFs — CSS already adds the download icon; do not also prefix `:icon:`fa-solid fa-download``
 - `:icon:`fa-solid fa-download`` only on HTML poster-page links in `Publications/publications.rst`

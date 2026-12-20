@@ -17,5 +17,5 @@ Every pull request is built and checked automatically (GitHub Actions, "Build ch
 If you find an error please let us know [here](https://github.com/sielerjm/michaelsieler/issues) and if you'd like to contribute please get in touch [here](mailto:Michael.SielerJr@UniGe.ch). Thanks!
 
 <p align="center">
-  <img src="https://michaelsieler.com/en/latest/_static/MS_Logo_Clr-WhBG-200px.png" alt="Site Logo">
+  <img src="Media/logo/MS_Logo_Clr-WhBG-200px.png" alt="Site Logo">
 </p>
