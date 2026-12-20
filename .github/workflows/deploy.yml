@@ -26,6 +26,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # The game's public demo repository (plan P06, D1). The deploy copies its
+  # default branch into /AgeOfAgents/demo/. To refresh the demo, the game runs
+  # this workflow (workflow_dispatch on master).
+  DEMO_REPO: sielerjm/AgeOfAgents-demo
+
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -55,6 +61,17 @@ jobs:
         run: |
           python3 tools/make_redirects.py
           python3 tools/redirect_check.py | tee -a build-check.txt
+
+      # After the redirects, so the demo's files get no /en/latest/ stubs.
+      # A missing or broken demo only warns: the site still publishes.
+      - name: Copy in the Age of Agents demo
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/fetch_demo.py --repo "$DEMO_REPO" | tee -a build-check.txt
+          if grep -q '^DEMO: skipped' build-check.txt; then
+            echo "::warning title=Age of Agents demo::$(grep '^DEMO:' build-check.txt)"
+          fi
 
       - name: Check the built site
         run: |
