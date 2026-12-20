@@ -3,8 +3,8 @@
 
 - **Goal:** michaelsieler.com is served free from GitHub Pages over HTTPS at short addresses (`www.michaelsieler.com/AboutMe.html`), every old `/en/latest/...` link still lands on the right page, the weekly publications update still goes live on its own, and Michael can cancel the $5/month Read the Docs plan.
 - **Status:** approved 20 Dec, 09:36 (Michael, card)
-- **Now:** `1.4` Weekly update redeploys (row #6, started 20 Dec 09:41, base 033c314)
-- **Next:** `1.5` Documentation
+- **Now:** Stage 1 review (row #6, started 20 Dec 09:41, base 033c314)
+- **Next:** wait: owner turns on Pages and changes DNS (row #7)
 - **Left:** 9 of 9 steps, about 4.5 h of work plus Michael's DNS change and a day for DNS and the certificate (manual estimate)
 - **Updated:** 20 Dec, 09:36, G1-G3 answered and plan approved, placed right after #1
 - **Roadmap:** #6 (GitHub Pages Stage 1), #7 (GitHub Pages Stage 2), after #1 and before #2
@@ -13,12 +13,12 @@
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Deploy workflow: build and publish to GitHub Pages | done | T2 opus·high | approval | code | 60 min |  | 20 Dec 09:41 | 20 Dec 09:50 |  |  | clean |  | YAML parses; CI on the stage PR | deploy skipped (not failed) until Pages is on with GitHub Actions as source |
-| 1.2 Site files for Pages: CNAME, .nojekyll, base URL, short links | done | T2 opus·high | 1.1 | code | 40 min |  | 20 Dec 09:50 | 20 Dec 10:00 |  |  | clean |  | build check 0/0; CNAME and .nojekyll built; en/latest grep clean | README logo now a repo path; html_baseurl keeps Read the Docs' own address while it still builds |
-| 1.3 Old-address redirects for every page | done | T2 opus·high | 1.2 | code | 60 min |  | 20 Dec 10:00 | 20 Dec 10:15 |  |  | clean |  | REDIRECTS: 17/17 pages; 16/17 and exit 1 with one stub removed; --live against a local server 17/17; browser keeps #section | also /en/ forwards home; PDFs and images at old addresses are not forwarded |
-| 1.4 Weekly publications update also redeploys | in progress | T2 opus·high | 1.1 | code | 30 min |  | 20 Dec 10:15 |  |  |  |  |  |  | runs beside 1.3 (no shared file) |
-| 1.5 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.3, 1.4 | doc | 20 min | | | | | | | | | |
-| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min | | | | | | | | | |
+| 1.1 Deploy workflow: build and publish to GitHub Pages | done | T2 opus·high | approval | code | 60 min |  | 20 Dec 09:41 | 20 Dec 09:50 |  |  | clean | 546ea19 | YAML parses; CI on the stage PR | deploy skipped (not failed) until Pages is on with GitHub Actions as source |
+| 1.2 Site files for Pages: CNAME, .nojekyll, base URL, short links | done | T2 opus·high | 1.1 | code | 40 min |  | 20 Dec 09:50 | 20 Dec 10:00 |  |  | clean | 556f133 | build check 0/0; CNAME and .nojekyll built; en/latest grep clean | README logo now a repo path; html_baseurl keeps Read the Docs' own address while it still builds |
+| 1.3 Old-address redirects for every page | done | T2 opus·high | 1.2 | code | 60 min |  | 20 Dec 10:00 | 20 Dec 10:15 |  |  | clean | 08965d0 | REDIRECTS: 17/17 pages; 16/17 and exit 1 with one stub removed; --live against a local server 17/17; browser keeps #section | also /en/ forwards home; PDFs and images at old addresses are not forwarded |
+| 1.4 Weekly publications update also redeploys | done | T2 opus·high | 1.1 | code | 30 min |  | 20 Dec 10:15 | 20 Dec 09:45 |  |  | clean | bfda5fc | manual sync run on the branch (run 50603196562): bot pushed c3981c9, deploy built c3981c9, 0/0, deploy skipped (Pages off) | a manual run always redeploys; deploy takes the pushed commit as ref |
+| 1.5 Documentation | done | T1 doc-sync (sonnet·medium) | 1.3, 1.4 | doc | 20 min |  | 20 Dec 09:46 | 20 Dec 09:50 |  |  | clean |  | Read the Docs grep shows only the transition notes |  |
+| gate: Stage 1 review | in progress | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min |  | 20 Dec 09:50 |  |  |  |  |  |  |  |
 | wait: owner turns on Pages and changes DNS (exact clicks given) | todo | | Stage 1 merged | | | | | | | | | | | |
 | 2.1 Cutover check: HTTPS, every page, every redirect | todo | T2 opus·high | wait: DNS | check/real | 45 min | | | | | | | | | |
 | 2.2 Owner's look on the live site | todo | T1 sonnet·medium | 2.1 | check/real | 15 min | | | | | | | | | |
