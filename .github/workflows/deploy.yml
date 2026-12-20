@@ -18,7 +18,7 @@ on:
   workflow_call:
     inputs:
       ref:
-        description: Commit to build (the weekly update passes the commit it just pushed)
+        description: Branch or commit to build (the weekly update passes its branch, so the bot's commit is included)
         type: string
         required: false
         default: ""
@@ -73,7 +73,8 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _build/html
 
@@ -99,7 +100,8 @@ jobs:
 
   deploy:
     needs: [build, pages-ready]
-    if: needs.pages-ready.outputs.ready == 'true'
+    # Pages only accepts deploys from master (its github-pages environment).
+    if: needs.pages-ready.outputs.ready == 'true' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       pages: write

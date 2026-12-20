@@ -3,9 +3,9 @@
 
 - **Goal:** michaelsieler.com is served free from GitHub Pages over HTTPS at short addresses (`www.michaelsieler.com/AboutMe.html`), every old `/en/latest/...` link still lands on the right page, the weekly publications update still goes live on its own, and Michael can cancel the $5/month Read the Docs plan.
 - **Status:** approved 20 Dec, 09:36 (Michael, card)
-- **Now:** Stage 1 review (row #6, started 20 Dec 09:41, base 033c314)
+- **Now:** Stage 1 done (row #6), waiting for the PR checks and merge
 - **Next:** wait: owner turns on Pages and changes DNS (row #7)
-- **Left:** 9 of 9 steps, about 4.5 h of work plus Michael's DNS change and a day for DNS and the certificate (manual estimate)
+- **Left:** Stage 2 (2.1-2.3 and review), after Michael turns on Pages and changes DNS
 - **Updated:** 20 Dec, 09:36, G1-G3 answered and plan approved, placed right after #1
 - **Roadmap:** #6 (GitHub Pages Stage 1), #7 (GitHub Pages Stage 2), after #1 and before #2
 
@@ -18,7 +18,7 @@
 | 1.3 Old-address redirects for every page | done | T2 opus·high | 1.2 | code | 60 min |  | 20 Dec 10:00 | 20 Dec 10:15 |  |  | clean | 08965d0 | REDIRECTS: 17/17 pages; 16/17 and exit 1 with one stub removed; --live against a local server 17/17; browser keeps #section | also /en/ forwards home; PDFs and images at old addresses are not forwarded |
 | 1.4 Weekly publications update also redeploys | done | T2 opus·high | 1.1 | code | 30 min |  | 20 Dec 10:15 | 20 Dec 09:45 |  |  | clean | bfda5fc | manual sync run on the branch (run 50603196562): bot pushed c3981c9, deploy built c3981c9, 0/0, deploy skipped (Pages off) | a manual run always redeploys; deploy takes the pushed commit as ref |
 | 1.5 Documentation | done | T1 doc-sync (sonnet·medium) | 1.3, 1.4 | doc | 20 min |  | 20 Dec 09:46 | 20 Dec 09:50 |  |  | clean |  | Read the Docs grep shows only the transition notes |  |
-| gate: Stage 1 review | in progress | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min |  | 20 Dec 09:50 |  |  |  |  |  |  |  |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min |  | 20 Dec 09:50 | 20 Dec 10:05 |  |  | pass with fixes |  | fable·high reviewer: 0 blockers; fixed branch-tip deploy ref, master-only deploy, no PR artifact upload, 404 forwarding for PDFs/images/en/stable, query kept, --base normalised; custom-domain click noted for Stage 2 |  |
 | wait: owner turns on Pages and changes DNS (exact clicks given) | todo | | Stage 1 merged | | | | | | | | | | | |
 | 2.1 Cutover check: HTTPS, every page, every redirect | todo | T2 opus·high | wait: DNS | check/real | 45 min | | | | | | | | | |
 | 2.2 Owner's look on the live site | todo | T1 sonnet·medium | 2.1 | check/real | 15 min | | | | | | | | | |
@@ -73,6 +73,9 @@ New chat, `/model opus`, `/effort high`
 - GitHub Pages cannot send real server redirects; old addresses get small HTML pages with an instant refresh and a canonical link, which search engines follow.
 - Step 1.2's short links overlap P04 step 1.7: if this plan is approved, P04 step 1.7 and its Read the Docs wait row are dropped (recorded in P04).
 - The domain registrar (where `michaelsieler.com` is registered) is separate; its yearly fee is unchanged.
+- **Stage 2 owner clicks must include the custom domain** (Stage 1 review, 20 Dec): with "GitHub Actions" as the Pages source, `_extra/CNAME` does not set the domain; Michael types `www.michaelsieler.com` in Settings > Pages > Custom domain, then ticks "Enforce HTTPS" once the certificate is ready.
+- Old links to PDFs, images and `/en/stable/` have no stub of their own: the site's `404.html` (written by `make_redirects.py`) strips `/en/<version>/` and forwards them. Row #7's live check should try one old PDF link.
+- The Stage 1 PR also carries one weekly OpenAlex update (`c3981c9`, from 1.4's manual test run); it is the script's own output, the same change Monday's run would make (C8).
 
 ## Steps
 

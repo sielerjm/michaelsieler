@@ -71,9 +71,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--site", default=str(ROOT / "_build" / "html"))
     ap.add_argument("--live", action="store_true", help="check the real site")
-    ap.add_argument("--base", default=BASE_URL, help="site address for --live (default: %(default)s)")
+    ap.add_argument("--base", default=BASE_URL, help="site address for --live; use the www address (default: %(default)s)")
     args = ap.parse_args()
     site = Path(args.site)
+    args.base = args.base.rstrip("/") + "/"
     pages = site_pages(site)
     if not pages:
         print(f"no built pages in {site}; build the site first", file=sys.stderr)

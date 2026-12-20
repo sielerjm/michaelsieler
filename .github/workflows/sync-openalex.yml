@@ -19,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
-      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -46,7 +45,6 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: sync
@@ -57,4 +55,4 @@ jobs:
       id-token: write
     uses: ./.github/workflows/deploy.yml
     with:
-      ref: ${{ needs.sync.outputs.sha }}
+      ref: ${{ github.ref_name }}  # the branch tip, which includes the bot's commit

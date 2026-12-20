@@ -27,10 +27,27 @@ TEMPLATE = """<!DOCTYPE html>
 <title>Moved: {title}</title>
 <link rel="canonical" href="{canonical}">
 <meta http-equiv="refresh" content="0; url={target}">
-<script>location.replace({target_js} + location.hash);</script>
+<script>location.replace({target_js} + location.search + location.hash);</script>
 </head>
 <body>
 <p>This page has moved to <a href="{target}">{canonical}</a>.</p>
+</body>
+</html>
+"""
+
+
+NOT_FOUND = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found</title>
+<script>
+var m = location.pathname.match(/^\/en\/[^\/]+\/(.*)$/);
+if (m) location.replace("/" + m[1] + location.search + location.hash);
+</script>
+</head>
+<body>
+<p>Page not found. Go to the <a href="/">home page</a>.</p>
 </body>
 </html>
 """
@@ -41,7 +58,7 @@ def site_pages(site):
     pages = []
     for p in sorted(site.rglob("*.html")):
         rel = p.relative_to(site)
-        if rel.parts[0].startswith("_") or rel.parts[0] == OLD.parts[0]:
+        if rel.parts[0].startswith("_") or rel.parts[0] == OLD.parts[0] or rel.as_posix() == "404.html":
             continue
         pages.append(rel)
     return pages
@@ -83,6 +100,10 @@ def main():
     # The bare /en/ used to forward to /en/latest/; send it home too.
     (site / "en" / "index.html").write_text(TEMPLATE.format(
         title="en/", canonical=BASE_URL, target="../", target_js='"../"'))
+    # Anything else under an old /en/<version>/ address (PDFs, images, pages
+    # added later) lands on the site's "not found" page, which forwards it.
+    if not (site / "404.html").exists():
+        (site / "404.html").write_text(NOT_FOUND)
     print(f"wrote {len(pages)} forwarding pages under {site / OLD}")
     return 0
 
