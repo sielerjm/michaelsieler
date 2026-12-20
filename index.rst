@@ -17,7 +17,7 @@ Hi, I'm Michael Sieler, a microbiome scientist who studies how gut microbes shap
 
 I'm a postdoctoral researcher in the `Liberti Lab <https://genev.unige.ch/research/laboratory/joanito-liberti>`_ at the University of Geneva, where I study the gut microbiota-brain axis of honeybees and bumblebees, including how gut microbes influence when young nurse bees mature into foragers. I earned my PhD in Microbiology at Oregon State University (`Sharpton Lab <http://lab.sharpton.org>`_, 2025), modeling how the zebrafish gut microbiome responds to heat, antibiotics and parasites.
 
-Alongside research, I build things that make science playful: science games like `Flappy Poop <https://sielerjm.github.io/flappy-poop/>`_ and `Age of Agents <AgeOfAgents/index.html>`_, hands-on workshops in microbiome data analysis, and microbiome-themed art.
+Alongside research, I build things that make science-y playful: science games like `Flappy Poop <https://sielerjm.github.io/flappy-poop/>`_ and `Age of Agents <AgeOfAgents/index.html>`_, hands-on workshops in microbiome data analysis, and microbiome-themed art.
 
 - **Research:** microbiome data science, multi-omics and longitudinal statistics in R and Python. See `Publications <Publications/publications.html>`_.
 - **Teaching:** microbiome data workshops for the NMDC and Columbia's SHARP boot camp, and co-instructor of Microbiome Analysis at the University of Geneva. See `Experience <Experience/experience.html>`_.
