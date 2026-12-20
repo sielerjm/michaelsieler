@@ -4,7 +4,7 @@
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
 - **Now:** #7 (P05 GitHub Pages Stage 2) in progress: live check of the new address
-- **Next:** #2 (P02 Page weight Stage 1) once #7 is done
+- **Next:** #8 (P06 Age of Agents Stage 1) once #7 is done, then #2
 - **Owner waits:** two bee photos (P04); tick Enforce HTTPS, look at the live site, cancel Read the Docs a week after (P05, row #7)
 - **Updated:** 20 Dec, 10:05, row #7 running
 
@@ -14,6 +14,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | done (43269b2) |
 | 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed a week later | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md` | in progress |
+| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `.github/workflows/deploy.yml`, `_extra/ageofagents/`, `AgeOfAgents/`, `Media/images/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | todo |
 | 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
@@ -61,6 +62,7 @@
 One row is one chat (one stage per session, C6). Build rows run in order (C1). The owner changes the order, not a session (Maintenance).
 
 **Why this order**
+- #8 right after #7 (Michael, 20 Dec, 10:20): the Age of Agents page goes up soonest, and #2-#4 then cover its screenshot and links.
 - #6-#7 right after #1 (Michael, 20 Dec): moving to GitHub Pages stops the Read the Docs fee soonest and fixes the final address that #4's link previews use.
 - #1 first: it fixes the one visible break (the Peer Review table), and its pull-request build check then guards every later row.
 - #2-#3 before #4: both rewrite the carousel markup in `Projects/projects.rst` and `Publications/publications.rst`; alt text lands once, on the final files.
@@ -79,6 +81,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | 1 stage | nothing (A1-A3 answered) | #4 |
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 1 stage | two bee photos | #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | approved | 2 stages | Pages and DNS clicks; cancel Read the Docs a week after | #6, #7 |
+| P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | approved | 1 stage | nothing (A1-A4 answered); its wording at the owner's look | #8 |
 
 ## Conventions (shared by every plan; they override plan-specific concurrency text)
 
@@ -106,6 +109,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | `Publications/publications.rst` | #1 (regenerated block), #2 and #4 (Swiper markup only) | C8; the OpenAlex block is only ever changed by the script |
 | `AGENTS.md` | #1, #3, #4, #5 | each row edits only its own section |
 | `Media/images/`, `AboutMe.rst`, `index.rst` | #2, #5 | order; #5 follows #2's web-size rules |
+| `.github/workflows/deploy.yml`, `index.rst`, `Projects/projects.rst` | #6 and #8; #2-#5 and #8 | order; #8 runs right after #7, and #2-#5 write on top of its lines |
 
 ## Owner decisions, by round
 
@@ -137,6 +141,8 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 20 Dec, 10:20: P06 approved by Michael (card "Approve, right after the GitHub switch"): row #8 runs right after #7 and before #2. A1 Latest line, A2 Software section at the top of Projects, A3 under Projects in the menu, A4 build now with demo coming soon.
+- 20 Dec, 10:10: P06 Age of Agents (from Michael's heads-up about his game's demo) drafted as proposed row #8, needing #7; listed last until Michael places it on the approval card. Planning only.
 - 20 Dec, 09:51: conventions aligned with the 20 Dec checkpointed-planning and roadmap-setup skills on Michael's yes ("yes all"): C8 plan layout added, protected content moved to C9 (none to protect), C9 split into C10 plans page and C12 merge policy (merge commits, threads merge), C11 running marker and done-row check added (`tools/check_stage_done.py`), old C10 (side-by-side steps, fewer checks per step) dropped; launch blocks for #2, #4, #5, #7 rewritten.
 - 20 Dec, 09:38: C9 changed on Michael's word ("yeah go for it"): threads merge their own PRs after checks and review; rows auto-launch.
 - 20 Dec, 09:36: P05 (GitHub Pages, from Michael's 09:23 ask to stop paying for Read the Docs) approved by Michael (card "Approve, right after #1"): G1 www.michaelsieler.com main, G2 forward every old address, G3 cancel a week after the switch. Rows #6-#7 added after #1; #2 now needs #6. P04 step 1.7 dropped (P05 does it).
