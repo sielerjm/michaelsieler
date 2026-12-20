@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _postdoc-top:
 
 Postdoctoral Fellowship
 =======================
@@ -147,6 +149,8 @@ Download Resume & CV
 
 ------
 
-Return to `top`_.
+Return to `top <postdoc-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

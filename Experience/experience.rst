@@ -1,4 +1,4 @@
-.. _Top:
+.. _experience-top:
 
 
 Experience
@@ -338,6 +338,8 @@ Download Resume & CV
 
 ------
 
-Return to `top`_.
+Return to `top <experience-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

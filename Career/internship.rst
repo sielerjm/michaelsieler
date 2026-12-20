@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _internship-top:
 
 
 Industry & Data Science Experience
@@ -64,6 +66,8 @@ Download Resume & CV
 
 ------
 
-Return to `top`_.
+Return to `top <internship-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

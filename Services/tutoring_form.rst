@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _tutoring-form-top:
 
 
 Tutoring Inquiry
@@ -11,6 +13,8 @@ Tutoring Inquiry
 
 ------
 
-Return to `top`_.
+Return to `top <tutoring-form-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

@@ -1,4 +1,4 @@
-.. _Top:
+.. _projects-top:
 
 
 Projects
@@ -142,6 +142,8 @@ Tools used:
 
 ------
 
-Return to `top`_.
+Return to `top <projects-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

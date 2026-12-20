@@ -1,4 +1,4 @@
-.. _Top:
+.. _publications-top:
 
 
 Publications
@@ -167,7 +167,7 @@ Conference Posters
 .. list-table::
    :widths: 80 20
 
-   * - "Unraveling how gut microbiota influence nurse-to-forager behavioral emergence in honeybees." *XX International Congress of the International Union for the Study of Social Insects (IUSSI).* :icon:`fas fa-download` `Poster <../Publications/Presentations/IUSSI_Poster2026.html>`_
+   * - "Unraveling how gut microbiota influence nurse-to-forager behavioral emergence in honeybees." *XX International Congress of the International Union for the Study of Social Insects (IUSSI).* :icon:`fa-solid fa-download` `Poster <../Publications/Presentations/IUSSI_Poster2026.html>`_
 
        - **Michael J. Sieler Jr.**, *et al.*
      - 2026
@@ -185,13 +185,13 @@ Conference Posters
      - 2025
 
        Corvallis, OR
-   * - "The human gut microbiome at the intersection of public health and social equity". *Oregon Public Health Association.* :icon:`fas fa-download` `Poster <../Publications/Presentations/OPHA_Poster2024.html>`_
+   * - "The human gut microbiome at the intersection of public health and social equity". *Oregon Public Health Association.* :icon:`fa-solid fa-download` `Poster <../Publications/Presentations/OPHA_Poster2024.html>`_
 
        - **Michael J. Sieler Jr.**
      - 2024
      
        Corvallis, OR
-   * - "How do external environmental factors impact the gut microbiome to influence host health?" *ARCS Foundation.* :icon:`fas fa-download` `Poster <../Publications/Presentations/ARCS_Poster2022.html>`_
+   * - "How do external environmental factors impact the gut microbiome to influence host health?" *ARCS Foundation.* :icon:`fa-solid fa-download` `Poster <../Publications/Presentations/ARCS_Poster2022.html>`_
 
        - **Michael J. Sieler Jr.**, *et al.*
      - 2022
@@ -302,6 +302,8 @@ Undergraduate Thesis
 
 ------
 
-Return to `top`_.
+Return to `top <publications-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

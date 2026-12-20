@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _opha-poster2024-top:
 
 
 OPHA 80th Annual Conference 2024
@@ -110,6 +112,8 @@ Many thanks goes to everyone who provided feedback and encouraged me to make thi
 
 ------
 
-Return to `top`_.
+Return to `top <opha-poster2024-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

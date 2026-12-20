@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _tutoring-top:
 
 
 Tutoring
@@ -73,6 +75,8 @@ Download Resume & CV
 
 ------
 
-Return to `top`_.
+Return to `top <tutoring-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

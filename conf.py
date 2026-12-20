@@ -45,7 +45,7 @@ templates_path = ['_templates']
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'private']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'private', 'Archive', '.venv', 'out']
 
 
 # -- Options for HTML output -------------------------------------------------
@@ -61,7 +61,6 @@ html_theme = "sphinx_book_theme"
 
 html_theme_options = {
     "use_sidenotes": True,
-    "logo_only": True,
     "show_toc_level": 2,
 #    "announcement": (
 #        "🔍👨🏻‍🔬 Seeking <b><a class='reference internal' href = 'https://michaelsieler.com/en/latest/Career/postdoc.html'>postdoctoral</a></b> opportunities. 🧑🏻‍💻🧬📊"
