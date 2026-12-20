@@ -15,7 +15,7 @@ Software
 --------
 
 Age of Agents
-"
+"""""""""""""
 
 `Age of Agents <../AgeOfAgents/index.html>`_ is a game I am building that draws research work as a living town, seen from above like a city in a strategy game. Plans become districts, files become buildings, and the AI agents helping with the work are the townspeople. A read-only demo, showing this website as a town, is coming soon.
 
