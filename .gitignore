@@ -160,3 +160,9 @@ ResumeCV/~$chaelSielerResume.docx
 
 # Local-only notes (not published)
 private/
+
+# Plans page output (tools/publish_plans.py)
+out/
+
+# macOS folder metadata
+.DS_Store

@@ -1,0 +1,142 @@
+# Roadmap: michaelsieler.com plans in one build order
+<!-- plan-layout: card v1 -->
+
+- **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10), starting from the 20 Dec 2026 site survey.
+- **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
+- **Now:** none in progress; P01 Stage 1 done (PR #4, waiting for Michael's merge)
+- **Next:** #6 (P05 GitHub Pages Stage 1), runnable now (built on P01's branch)
+- **Owner waits:** merge PR #4; two bee photos (P04); Pages and DNS clicks (P05, row #7)
+- **Updated:** 20 Dec, 09:36, P03-P05 approved; P05 placed after #1
+
+## Sequence
+
+| # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | todo |
+| 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed a week later | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md` | todo |
+| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
+| 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
+| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
+| 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
+
+## Progress (resume here)
+
+| Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner approves the roadmap and each plan's cards | waiting | | R.1 | | | | 20 Dec 08:30 | | | | | | | |
+
+## Reference (below this line: agents read only the section of the step they are on)
+
+<details>
+<summary>Done: 2 here, 0 in history (click to open)</summary>
+
+| Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R.1 Survey the site and bootstrap this roadmap | done | T2 opus·high | | doc/plan | 60 min | | 20 Dec 07:30 | 20 Dec 08:30 | | | clean | | build log, page-weight pass, 4 plans drafted | survey in 2026-12-20_site-survey.md |
+
+| # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | done (deea2c4) |
+
+</details>
+
+## Plan facts
+
+- **Created**: 20 Dec 2026 (with the first plans, snapshot `a37b8d1`)
+- **Status**: approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
+- **What it decides**: the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10, which override plan-specific concurrency text).
+- **What it does not decide**: the steps, checks and owner questions inside each plan. Those stay in the plan files.
+- **Ids**: Convention ids are C1-C10, cited as "ROADMAP C3". Plan-local ids (1.1, H1, W2) are different things.
+- **Evidence**: `2026-12-20_site-survey.md`; a clean Sphinx build of `a37b8d1`; a headless page-weight pass at phone size.
+- **Rules**: `checkpointed-planning` skill and the "How to build a checkpointed roadmap" guide Michael supplied on 20 Dec 2026.
+
+## Progress log
+
+- **Now:** #1 done (deea2c4, PR #4 open).
+- **Next:** #6 (P05 Stage 1); then #7 when Michael can do the DNS switch; #2 after #6.
+- **Updated:** 20 Dec, 09:36
+
+## Sequence notes
+
+One row is one chat (one stage per session, C6). Build rows run in order (C1). The owner changes the order, not a session (Maintenance).
+
+**Why this order**
+- #6-#7 right after #1 (Michael, 20 Dec): moving to GitHub Pages stops the Read the Docs fee soonest and fixes the final address that #4's link previews use.
+- #1 first: it fixes the one visible break (the Peer Review table), and its pull-request build check then guards every later row.
+- #2-#3 before #4: both rewrite the carousel markup in `Projects/projects.rst` and `Publications/publications.rst`; alt text lands once, on the final files.
+- #5 last: it waits on files and wording only Michael can supply. It shares no build-critical file with #2-#4 except `Projects/projects.rst`, `AboutMe.rst` and `index.rst` (see Conflict map).
+
+**If the owner chooses differently**
+- #5 can run right after #1 if the content matters more than speed; then #2 resizes the new bee photos too.
+- #4 can run before #2; #2 must then keep every `alt` it finds when it rewrites `<img>` tags.
+
+## Plans
+
+| P | Plan | State | Left | Owner waits | Sequence rows |
+| --- | --- | --- | --- | --- | --- |
+| P01 | [2026-12-20_P01_site-health.md](2026-12-20_P01_site-health.md) | approved | 1 stage | nothing (H1-H3 answered) | #1 |
+| P02 | [2026-12-20_P02_page-weight.md](2026-12-20_P02_page-weight.md) | approved | 2 stages | nothing (W1-W4 answered) | #2, #3 |
+| P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | 1 stage | nothing (A1-A3 answered) | #4 |
+| P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 1 stage | two bee photos | #5 |
+| P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | approved | 2 stages | Pages and DNS clicks; cancel Read the Docs a week after | #6, #7 |
+
+## Conventions (shared by every plan; they override plan-specific concurrency text)
+
+- **C1 When a row may run.** A row is runnable when (1) the roadmap and its plan are approved, (2) every row in its Needs is `done`, (3) no other chat is building in this repo, and (4) every earlier build row is `done`, `parked` or `dropped`. Every launch prompt opens with "stop if ROADMAP C1 says this row is not runnable".
+- **C2 Preflight.** The first step of every stage: `git status --short` is clean, `python3 tools/build_check.py` passes (before row #1 lands: `sphinx-build -b html -E . _build/html` succeeds; record the error and warning counts), and HEAD is recorded as the stage's baseline.
+- **C3 Commits by path, and the State commit.** Stage files by name only (`git add -- <paths>`); never `git add -A`, `git add .`, `git commit -a` or `git stash`. At the stage stop, after the review, the chat sets its own row's State to `done (<stop commit>)` in a separate commit that holds only `.claude/plans/ROADMAP.md`.
+- **C4 Single-use resources.** The local preview server port, the headless browser runs, and any connection to Michael's computer are used by one chat at a time. A chat stops any server it started.
+- **C5 Owner edits.** Michael may fill in any plan's choices at any time. The owning chat commits them first, after preflight.
+- **C6 Routing and launches.** One stage per chat. Every launch block names the model and effort. Every subagent is launched with its model named.
+- **C7 No cross-plan edits.** A finding about a file another plan owns is passed to that plan, which handles it in its own next planning step.
+- **C8 Protected content.** Never hand-edit between the `OPENALEX:START` and `OPENALEX:END` markers in `Publications/publications.rst` (the weekly bot owns it; change `scripts/sync_openalex_publications.py` instead). Never edit `Archive/` or `_build/` except where a plan's approved choice moves a page into `Archive/`. Never commit `_build/`, `.venv`, `.env` or secrets. `AGENTS.md`'s palette, fonts and theme change only on an owner's card.
+- **C9 Branches, merges and the plans page.** Build rows work on a branch and open a pull request to `master`. Since 20 Dec 09:38 (Michael: "yeah go for it"), each row's thread merges its own pull request (merge commit) once the build check and the stage review pass, and the next runnable row launches on its own; Michael is asked only for design calls and steps that need his hands (DNS, photos). Every merge to `master` goes live at once. This overrides `AGENTS.md`'s "push to master" for roadmap rows. Republish the plans page at every stage start and stop with `python3 tools/publish_plans.py`, then publish `out/plans/index.html` as a new version of the plans-page artifact (slug `4fccb67e-9f00-4281-b925-fd32ee150d87`, also in project memory).
+- **C10 Efficient stages.** (a) Steps marked `runs beside <id> (no shared file)` may run together; the supervising chat commits them in step order. (b) Each step runs only the checks it touches; the whole build check runs at preflight and before the stage review. (c) A chat reads the plan's top block, the Conventions and only its own step's Reference section, never the whole plan.
+
+## Conflict map
+
+| File or resource | Rows that write it | Kept safe by |
+| --- | --- | --- |
+| `conf.py` | #1, #3, #4, #5 | order; each row edits a different setting (#1 Swiper pin and excludes, #3 excludes, #4 extensions, #5 banner) |
+| `Projects/projects.rst` | #2, #3, #4, #5 | order; #4 adds alt to the final markup |
+| `Publications/publications.rst` | #1 (regenerated block), #2 and #4 (Swiper markup only) | C8; the OpenAlex block is only ever changed by the script |
+| `AGENTS.md` | #1, #3, #4, #5 | each row edits only its own section |
+| `Media/images/`, `AboutMe.rst`, `index.rst` | #2, #5 | order; #5 follows #2's web-size rules |
+
+## Owner decisions, by round
+
+**Round 1 (with the approval)**
+
+| Plan | Item | Recommended |
+| --- | --- | --- |
+| roadmap | **Approve** this roadmap and its order #1-#5 | — |
+| P01 | H1 Archive pages, H2 check strictness, H3 link check | H1 (a), H2 (a), H3 (a) |
+| P02 | W1 budget, W2 enlarge originals, W3 unused media, W4 poster video | all (a) |
+| P03 | A1 link colors, A2 preview image, A3 sitemap | all (a) |
+| P04 | C1 Services, C2 Career, C3 resume and CV, C4 Latest, C5 address | C1 (c), C2 (a), C3 (a), C4 (a), C5 (b) |
+
+## Outside the program
+
+- Read the Docs settings (pull-request previews, single-version URL, redirects for retired pages) are changed by Michael in the Read the Docs dashboard; plans note where they help.
+- Ideas not yet planned, for Michael to promote to a plan or drop: a short "Research" overview page for the bee work; a talks list fed from a data file; a dark-mode check of the custom CSS.
+
+## Finished plans
+
+| P | Plan in `archive/` | Closed | Evidence |
+| --- | --- | --- | --- |
+
+## Maintenance
+
+1. A session edits only its own plan file, the files its step names, and its own Sequence row's State cell, through the C3 State commit.
+2. Moving, adding or dropping rows is Michael's decision, recorded as one dated Changelog line.
+3. Closing a plan: Status `closed <date>`; grep for inbound links; `git mv` the file into `archive/`; move its line from Plans to Finished plans.
+
+## Changelog
+
+- 20 Dec, 09:38: C9 changed on Michael's word ("yeah go for it"): threads merge their own PRs after checks and review; rows auto-launch.
+- 20 Dec, 09:36: P05 (GitHub Pages, from Michael's 09:23 ask to stop paying for Read the Docs) approved by Michael (card "Approve, right after #1"): G1 www.michaelsieler.com main, G2 forward every old address, G3 cancel a week after the switch. Rows #6-#7 added after #1; #2 now needs #6. P04 step 1.7 dropped (P05 does it).
+- 20 Dec, 09:23: P03 approved (A1 (a), A2 (b) logo only, A3 (a)) and P04 approved (C1 (c), C2 (a), C3 (b) keep PDFs, C4 (a), C5 shorten) by Michael (cards).
+- 20 Dec, 08:59: P02 approved by Michael (card): W1 (b) 5 MB / 15 MB, W2 (a), W3 (a), W4 (a).
+- 20 Dec, 08:53: P01 approved by Michael (card), H1 (a), H2 (a), H3 link check on every change (report only) and every two weeks; row #1 runnable.
+- 20 Dec, 08:43: roadmap and order #1-#5 approved by Michael (card "Approve as drafted"); rows now `todo`, each still needs its plan approved (C1).
+- 20 Dec, 08:30: created as a draft from the site survey, with plans P01-P04 and rows #1-#5 proposed.

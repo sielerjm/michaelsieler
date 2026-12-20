@@ -45,7 +45,7 @@ templates_path = ['_templates']
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'private']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', 'private', 'Archive', '.venv', 'out']
 
 
 # -- Options for HTML output -------------------------------------------------
@@ -61,7 +61,6 @@ html_theme = "sphinx_book_theme"
 
 html_theme_options = {
     "use_sidenotes": True,
-    "logo_only": True,
     "show_toc_level": 2,
 #    "announcement": (
 #        "🔍👨🏻‍🔬 Seeking <b><a class='reference internal' href = 'https://michaelsieler.com/en/latest/Career/postdoc.html'>postdoctoral</a></b> opportunities. 🧑🏻‍💻🧬📊"
@@ -103,11 +102,11 @@ html_meta = {
 # or fully qualified paths (eg. https://...)
 html_css_files = [
     'css/custom.css',
-    'https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css',
+    'https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.css',
 ]
 
 html_js_files = [
-    'https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js',
+    'https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js',
     'js/swiper-init.js',
     'js/sidebar-toggles.js',
 ]
@@ -115,3 +114,11 @@ html_js_files = [
 # -- Favicon -----------------------------------------------------------------
 
 html_favicon = 'favicon.ico'
+
+# -- Link check (sphinx-build -b linkcheck; run by .github/workflows/) --------
+# Report-only check of outside links. LinkedIn refuses automated requests,
+# so its links would always look broken.
+linkcheck_ignore = [r'https://www\.linkedin\.com/.*']
+linkcheck_timeout = 20
+linkcheck_retries = 2
+linkcheck_anchors = False

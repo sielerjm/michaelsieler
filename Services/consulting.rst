@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _consulting-top:
 
 
 Consulting
@@ -55,6 +57,8 @@ Download Resume & CV
 
 ------
 
-Return to `top`_.
+Return to `top <consulting-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

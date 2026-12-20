@@ -1,4 +1,4 @@
-.. _Top:
+.. _aboutme-top:
 
 
 About Me
@@ -72,6 +72,8 @@ The best way to reach me is by `email <mailto:Michael.SielerJr@UniGe.ch>`_ .
 
 ------
 
-Return to `top`_.
+Return to `top <aboutme-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />
