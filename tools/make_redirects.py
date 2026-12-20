@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "https://www.michaelsieler.com/"
 OLD = Path("en") / "latest"
+# Written after the build by tools/fetch_demo.py; never on the old site.
+NOT_PAGES = (("AgeOfAgents", "demo"), ("ageofagents",))
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -60,6 +62,8 @@ def site_pages(site):
         rel = p.relative_to(site)
         if rel.parts[0].startswith("_") or rel.parts[0] == OLD.parts[0] or rel.as_posix() == "404.html":
             continue
+        if rel.parts[:2] == NOT_PAGES[0] or rel.parts[:1] == NOT_PAGES[1]:
+            continue  # the game's demo and the lowercase forward (tools/fetch_demo.py)
         pages.append(rel)
     return pages
 

@@ -24,6 +24,7 @@ Have a look around and don't hesitate to `reach out <mailto:Michael.SielerJr@Uni
 Latest
 ======
 
+- **Dec 2026 — Project.** 🎮 `Age of Agents <AgeOfAgents/index.html>`_: a game I'm building that draws research work and its AI agents as a living town. Demo coming soon.
 - **Jul 2026 — Poster.** 💬 `Unraveling how gut microbiota influence nurse-to-forager behavioral emergence in honeybees <Publications/Presentations/IUSSI_Poster2026.html>`_ (IUSSI, Freiburg).
 - **2026 — Appointment.** 💼 Postdoctoral researcher in the `Liberti Lab <https://genev.unige.ch/research/laboratory/joanito-liberti>`_, University of Geneva. See `Experience <Experience/experience.html>`_.
 - **2026 — Preprint.** 📃 `Historical contingency shapes zebrafish host-microbiome responses to a subsequent biotic challenge <https://doi.org/10.64898/2026.07.05.734762>`_.
