@@ -87,6 +87,20 @@ a:active {
     margin: 0 auto;
 }
 
+/* Looping demo clips on Projects (replace the old GIFs; 300px tall like the carousels) */
+
+.media-demo-link {
+    display: block;
+    text-align: center;
+}
+
+.media-demo {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 300px;
+}
+
 /* Circular portraits (match About Me headshot) */
 
 img.about-circle,

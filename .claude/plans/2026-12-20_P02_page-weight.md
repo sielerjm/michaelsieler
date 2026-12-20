@@ -3,7 +3,7 @@
 
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
 - **Status:** approved 20 Dec, 08:59 (Michael, card)
-- **Now:** Stage 1 done (row #2); Stage 2 not started
+- **Now:** Stage 2 running (row #3); 2.1 done
 - **Next:** row #3, `2.1` GIF demos to looping video
 - **Left:** 4 of 9 steps (Stage 2), about 2.5 h of work (manual estimate)
 - **Updated:** 20 Dec, 11:08, Stage 1 done, Michael approved the look
@@ -13,7 +13,7 @@
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2.1 GIF demos to looping video | todo | T2 opus·high | Stage 1 | code | 45 min | | | | | | | | | |
+| 2.1 GIF demos to looping video | done | T2 opus·high | Stage 1 | code | 45 min | | 20 Dec 11:10 | 20 Dec 11:20 | 10 min | | clean | | Projects 23.8 -> 5.3 MB; both clips play muted and looping in headless Chromium at 390 px and 1280 px (WebM picked, MP4 fallback); build check 0/0; ffmpeg 6.1.1 | 2 GIFs (19.5 MB) to 960 px WebM + MP4 (1.9 MB all) with JPEG still; small `.media-demo` class in `custom.css` (300 px tall like the carousels, fits a phone); GIFs move out in 2.3 |
 | 2.2 IUSSI poster video: smaller, no autoplay download | todo | T2 opus·high | Stage 1 | code | 40 min | | | | | | | | | runs beside 2.1 (no shared file) |
 | 2.3 Unused media out of the published site | todo | T2 opus·high | 2.1, 2.2 | code | 40 min | | | | | | | | | W3 decides; safety check |
 | 2.4 Documentation and final page-weight report | todo | T1 doc-sync (sonnet·medium) | 2.3 | doc | 20 min | | | | | | | | | |
