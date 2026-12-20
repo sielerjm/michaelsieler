@@ -1,5 +1,5 @@
 # Build the site on every pull request and every push to master, the same
-# way Read the Docs does (Python 3.12, requirements.txt), and fail when the
+# way the deploy does (Python 3.12, requirements.txt), and fail when the
 # build has an error or more warnings than tools/build_check.py allows,
 # or when tools/a11y_check.py finds an image without alt text or a link
 # color too faint to read.
