@@ -46,11 +46,11 @@ Peer-Reviewed Publications
      - 2023
    * - `"Early enteric and hepatic responses to ingestion of polystyrene nanospheres from water in C57BL/6 mice" <https://doi.org/10.3389/frwa.2022.925781>`_ *Frontiers in Water* :download:`PDF <../Media/publications/Szule2022_FrontWater.pdf>`
 
-       - Joseph A. Szule, Lawrence R. Curtis, Thomas J. Sharpton, Christiane V. Löhr, Susanne M. Brander, Stacey L. Harper, Jamie M. Pennington, Sara J. Hutton, **Michael J. Sieler Jr.**, Kristin D. Kasschau
+       - Joseph A. Szule, Lawrence R. Curtis, Thomas J. Sharpton, Christiane V. Löhr, Susanne M. Brander, Stacey Lynn Harper, Jamie M. Pennington, Sara J. Hutton, **Michael J. Sieler Jr.**, Kristin D. Kasschau
      - 2022
    * - `"Revealing General Patterns of Microbiomes That Transcend Systems: Potential and Challenges of Deep Transfer Learning" <https://doi.org/10.1128/msystems.01058-21>`_ *mSystems* :download:`PDF <../Media/publications/David2022_mSystems.pdf>`
 
-       - Maude M. David, Christine A. Tataru, Quintin Pope, Lydia J. Baker, Mary K. English, Hannah E. Epstein, Austin J. Hammer, Michael L. Kent, **Michael J. Sieler Jr.**, Ryan Mueller, Thomas J. Sharpton, Fiona Tomás, Rebecca L. Vega Thurber, Xiaoli Z. Fern
+       - Maude M. David, Christine A. Tataru, Quintin Pope, Lydia J. Baker, Mary K. English, Hannah E. Epstein, Austin J. Hammer, Michael L. Kent, **Michael J. Sieler Jr.**, Ryan S. Mueller, Thomas J. Sharpton, Fiona Tomás, Rebecca L. Vega Thurber, Xiaoli Z. Fern
      - 2022
    * - `"Phylogenetic Integration Reveals the Zebrafish Core Microbiome and Its Sensitivity to Environmental Exposures" <https://doi.org/10.3390/toxics9010010>`_ *Toxics* :download:`PDF <../Media/publications/Sharpton2021_Toxics.pdf>`
 
@@ -296,7 +296,7 @@ Undergraduate Thesis
 
 .. OPENALEX-SYNC:START
 
-*Peer-reviewed papers and preprints are synced automatically from* `OpenAlex <https://openalex.org/>`_ *once a week* (`ORCID <https://orcid.org/0000-0002-8332-3408>`_). *Last synced: 2026-11-30 18:27 UTC.*
+*Peer-reviewed papers and preprints are synced automatically from* `OpenAlex <https://openalex.org/>`_ *once a week* (`ORCID <https://orcid.org/0000-0002-8332-3408>`_). *Last synced: 2026-12-20 08:42 UTC.*
 
 .. OPENALEX-SYNC:END
 
