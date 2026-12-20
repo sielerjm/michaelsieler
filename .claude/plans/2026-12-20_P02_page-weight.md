@@ -1,0 +1,131 @@
+# Plan P02: Fast pages on a phone
+<!-- plan-layout: card v1 -->
+
+- **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
+- **Status:** draft
+- **Now:** not started
+- **Next:** `1.1` Page-weight check and baseline
+- **Left:** 9 of 9 steps, about 5.5 h of work (manual estimate)
+- **Updated:** 20 Dec, 08:30
+- **Roadmap:** #2 (Page weight Stage 1), #3 (Page weight Stage 2)
+
+## Progress (resume here)
+
+| Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers W1-W4 and approves rows #2-#3 | waiting | | | | | | | | | | | | | |
+| 1.1 Page-weight check and baseline | todo | T2 opus·high | approval | check | 45 min | | | | | | | | | |
+| 1.2 Web-size photos on About Me and the homepage | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | |
+| 1.3 Web-size carousel images (Projects, Publications) | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | runs beside 1.2 (no shared file) |
+| 1.4 Owner's look at Stage 1 (screenshots) | todo | T1 sonnet·medium | 1.2, 1.3 | check/real | 15 min | | | | | | | | | phone screenshots |
+| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.4 | gate | 15 min | | | | | | | | | |
+| 2.1 GIF demos to looping video | todo | T2 opus·high | Stage 1 | code | 45 min | | | | | | | | | |
+| 2.2 IUSSI poster video: smaller, no autoplay download | todo | T2 opus·high | Stage 1 | code | 40 min | | | | | | | | | runs beside 2.1 (no shared file) |
+| 2.3 Unused media out of the published site | todo | T2 opus·high | 2.1, 2.2 | code | 40 min | | | | | | | | | W3 decides; safety check |
+| 2.4 Documentation and final page-weight report | todo | T1 doc-sync (sonnet·medium) | 2.3 | doc | 20 min | | | | | | | | | |
+| gate: Stage 2 review | todo | independent reviewer (fable·high), stage mode | 2.4 | gate | 15 min | | | | | | | | | |
+
+### Next launch
+
+**#2 (Page weight Stage 1)**
+New chat, `/model opus`, `/effort high`
+> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #2 is not runnable. First mark row #2 in progress (small PR) and republish the plans page (C9). Resume plan P02 at .claude/plans/2026-12-20_P02_page-weight.md, Stage 1 only (1.1-1.4, Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #2, republish the plans page, and stop with `PAGE WEIGHT: n/n pages under budget` and the owner's verdict on the phone screenshots.
+
+## Choices for the owner (cards, one at a time)
+
+- **W1 Page budget.** (a, recommended) 3 MB first load for text pages, 8 MB for Projects and poster pages. (b) 5 MB and 15 MB. (c) No hard budget; just make them smaller.
+- **W2 Click-to-enlarge originals.** (a, recommended) Show a web-size image (about 1600 px wide) and keep click-to-enlarge to a 2400 px version; full camera originals stay in git history only. (b) Keep the full originals as the enlarge target. (c) Drop click-to-enlarge on photos.
+- **W3 Unused media (about 55 MB, list in the survey, F9).** (a, recommended) Move them to an `unused-media/` folder that Sphinx never publishes, so nothing is lost and the build shrinks. (b) Delete them from the tree (still in git history). (c) Leave them.
+- **W4 Poster video.** (a, recommended) Re-encode to about 5 MB and show a still with a play button (`preload="none"`). (b) Re-encode but keep autoplay. (c) Replace with a YouTube upload.
+- **Placement** (approval card): (a, recommended) after #1, because the build check guards the many page edits. (b) First, if speed matters more than the broken Peer Review table.
+
+## Reference (below this line: agents read only the section of the step they are on)
+
+<details>
+<summary>Done: 0 here, 0 in history (click to open)</summary>
+
+| Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+</details>
+
+## Plan facts
+
+- **Created**: 2026-12-20, from the site survey (findings F6-F9)
+- **Source**: Michael, 20 Dec 2026: "do a survey of the website, and build a roadmap for the project's future plans"
+- **Done when**: (1) `python3 tools/page_weight.py` (headless Chromium, 390 x 844, built site) prints `PAGE WEIGHT: n/n pages under budget` for Home, About Me, Experience, Publications, Projects and every poster page; (2) the built HTML folder is at least 100 MB smaller than the 212 MB baseline; (3) Michael has looked at the phone screenshots and said the images look fine.
+- **Baseline commit**: the commit that closes row #1
+- **Whole-suite verification**: `python3 tools/build_check.py` (from P01) and `python3 tools/page_weight.py`
+- **Baseline page weights (20 Dec)**: Home 4.4 MB, About Me 14.4 MB, Experience 4.6 MB, Publications 5.4 MB, Projects 54.5 MB, IUSSI poster 7.5 MB before the video streams (58 MB file)
+- **Estimates**: manual, no ledger
+- **Writes**: `Media/images/`, `Media/gifs/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `_static/videos/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper markup only, outside the OpenAlex markers), `Publications/Presentations/IUSSI_Poster2026.rst`, `tools/page_weight.py`, `conf.py` (exclude list), `AGENTS.md`
+
+## Documents to update in the final step
+
+- `AGENTS.md` image table (web sizes, video instead of GIF, where originals live)
+
+## Risks and notes
+
+- Resizing replaces files git still holds, so every original stays recoverable from history; W3 (b) is the only step that removes files from the tree, and it gets a safety check and its own `wait:` row.
+- Image tools (Pillow, ffmpeg) must be installed in the building session; record versions in the step's Verify.
+- Swiper markup in `Publications/publications.rst` sits outside the OpenAlex markers; never touch the marked block.
+
+## Steps
+
+### Step 1.1 — Page-weight check and baseline
+
+- **Change**: `tools/page_weight.py` builds nothing; it opens each page of `_build/html` in headless Chromium at 390 x 844, sums response bytes for 3 s, and prints one line per page plus `PAGE WEIGHT: k/n pages under budget`.
+- **Verify**: on the baseline build it prints Projects at about 55 MB and fails (exit 1).
+- **Commit**: `test(step 1.1): measure page weight on a phone viewport`
+
+### Step 1.2 — Web-size photos on About Me and the homepage
+
+- **Change**: resize the photos named in F7 (and any homepage photo above 300 KB) per W2; update the `.rst` references.
+- **Verify**: About Me under its budget; images still sharp at 2x in a screenshot.
+- **Commit**: `perf(step 1.2): serve web-size photos on About Me`
+
+### Step 1.3 — Web-size carousel images
+
+- **Change**: resize the schematics and gutmichaelbiome art (the 15 MB PNG first); add `alt` only if P03 has not yet (P03 owns alt text; leave it otherwise).
+- **Verify**: carousels still slide; Projects weight drops by at least 15 MB.
+- **Commit**: `perf(step 1.3): serve web-size carousel images`
+
+### Step 1.4 — Owner's look
+
+- **Change**: none; phone-size screenshots of About Me, Projects, Publications posted to the owner.
+- **Verify**: the owner's verdict.
+
+### Step 2.1 — GIF demos to looping video
+
+- **Change**: convert the two GIFs to MP4 (H.264) and WebM, shown with `autoplay muted loop playsinline` in a `.media-block`, poster frame as a still.
+- **Verify**: Projects under budget; videos play in Chromium headless.
+- **Commit**: `perf(step 2.1): replace demo GIFs with short videos`
+
+### Step 2.2 — IUSSI poster video
+
+- **Change**: per W4.
+- **Verify**: poster page under budget; the video plays on click.
+- **Commit**: `perf(step 2.2): stop autoplaying the 58 MB poster video`
+
+### Step 2.3 — Unused media out of the published site
+
+- **Change**: per W3, with a dry-run list first.
+- **Safety check**: lost: nothing (git history keeps every file); backup: git history; undo: `git revert`; dry run: the reference scan lists only the F9 files; OK: its own `wait:` row if W3 is (b).
+- **Verify**: build check passes; no page references a moved file; built folder size recorded.
+- **Commit**: `chore(step 2.3): keep unused media out of the published site`
+
+### Step 2.4 — Documentation and final report
+
+- **Change**: update `AGENTS.md`'s image and media table.
+- **Verify**: the final `page_weight.py` output is pasted in the plan's Completion summary.
+- **Commit**: `docs(step 2.4): document web-size media rules`
+
+## Launch prompts
+
+**#3 (Page weight Stage 2)**
+New chat, `/model opus`, `/effort high`
+> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #3 is not runnable. First mark row #3 in progress (small PR) and republish the plans page (C9). Resume plan P02 at .claude/plans/2026-12-20_P02_page-weight.md, Stage 2 only (2.1-2.4, Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #3, republish the plans page, and stop with `PAGE WEIGHT: n/n pages under budget`.
+
+## Completion summary
+
+## Progress log

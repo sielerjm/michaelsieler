@@ -1,0 +1,110 @@
+# Plan P03: Readable for everyone, good link previews
+<!-- plan-layout: card v1 -->
+
+- **Goal:** Every image has alt text, link colors meet the WCAG AA contrast for text, and sharing a page on LinkedIn or Slack shows a title, a description and an image; search engines get a sitemap.
+- **Status:** draft
+- **Now:** not started
+- **Next:** `1.1` Alt text for every carousel image
+- **Left:** 6 of 6 steps, about 3 h of work (manual estimate)
+- **Updated:** 20 Dec, 08:30
+- **Roadmap:** #4 (Access and sharing Stage 1)
+
+## Progress (resume here)
+
+| Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers A1-A3 and approves row #4 | waiting | | | | | | | | | | | | | |
+| 1.1 Alt text for every carousel image | todo | T2 opus·high | approval | code | 30 min | | | | | | | | | owner checks the wording |
+| 1.2 Link colors that pass AA | todo | T3 opus·high | approval | code/ui | 45 min | | | | | | | | | A1 decides; design judgment stays with the owner |
+| 1.3 Link previews (OpenGraph) and a sitemap | todo | T2 opus·high | approval | code | 45 min | | | | | | | | | runs beside 1.1 (no shared file) |
+| 1.4 Accessibility check in the build | todo | T2 opus·high | 1.1, 1.2 | check | 40 min | | | | | | | | | |
+| 1.5 Owner's look (screenshots and a preview card) | todo | T1 sonnet·medium | 1.3, 1.4 | check/real | 15 min | | | | | | | | | |
+| 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
+| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
+
+### Next launch
+
+**#4 (Access and sharing Stage 1)**
+New chat, `/model opus`, `/effort high`
+> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #4 is not runnable. First mark row #4 in progress (small PR) and republish the plans page (C9). Resume plan P03 at .claude/plans/2026-12-20_P03_access-and-sharing.md, Stage 1 only (1.1-1.6, Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #4, republish the plans page, and stop with `A11Y CHECK: 0 images without alt, 0 contrast failures` and the owner's verdict on the new link colors.
+
+## Choices for the owner (cards, one at a time)
+
+- **A1 Link colors.** The palette in `AGENTS.md` is a house rule, so this is yours. (a, recommended) Keep the ColorBrewer hues but use darker shades for link text only (e.g. green `#137a5c`, orange `#b34e02`), which pass 4.5:1; banners and accents keep today's colors. (b) Underline every link and keep the colors (underline makes color contrast less critical, but the text itself still reads faint). (c) Leave the colors.
+- **A2 Preview image.** (a, recommended) One site-wide card image (logo plus name) and the page's first image where it has one. (b) The logo only. (c) Your headshot.
+- **A3 Sitemap.** (a, recommended) Add `sphinx-sitemap` and list it in `robots.txt`, which keeps the AI opt-out as it is. (b) No sitemap.
+- **Placement** (approval card): (a, recommended) after #3, because #2-#3 rewrite the same carousel markup and this plan's alt text lands on the final files. (b) Before #2, then #2 keeps the alt text when it resizes.
+
+## Reference (below this line: agents read only the section of the step they are on)
+
+<details>
+<summary>Done: 0 here, 0 in history (click to open)</summary>
+
+| Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+</details>
+
+## Plan facts
+
+- **Created**: 2026-12-20, from the site survey (findings F10-F12)
+- **Source**: Michael, 20 Dec 2026: "do a survey of the website, and build a roadmap for the project's future plans"
+- **Done when**: (1) `python3 tools/a11y_check.py` on the built site prints `A11Y CHECK: 0 images without alt, 0 contrast failures`; (2) the built `index.html` has `og:title`, `og:description` and `og:image`; (3) `_build/html/sitemap.xml` exists if A3 is (a); (4) Michael has seen the new link colors and said yes.
+- **Baseline commit**: the commit that closes row #3
+- **Whole-suite verification**: `python3 tools/build_check.py`, `python3 tools/page_weight.py`, `python3 tools/a11y_check.py`
+- **Estimates**: manual, no ledger
+- **Writes**: `Projects/projects.rst`, `Publications/publications.rst` (Swiper markup only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md`
+
+## Documents to update in the final step
+
+- `AGENTS.md` (palette with link shades, alt text rule for Swiper slides, OpenGraph and sitemap)
+
+## Risks and notes
+
+- Alt text describes Michael's own figures; the building session drafts it and the owner corrects wording in 1.5.
+- `sphinxext-opengraph` needs `ogp_site_url`; it must be the canonical `https://michaelsieler.com/en/latest/` (or whatever H-question in P04 settles on URLs).
+
+## Steps
+
+### Step 1.1 — Alt text for every carousel image
+
+- **Change**: add a short `alt` to each `<img>` in the Projects and Publications Swipers, and `:alt:` to the commented Spotify figure.
+- **Verify**: `grep -c '<img [^>]*alt=' ` equals the number of `<img` tags in both files.
+- **Commit**: `a11y(step 1.1): describe every carousel image`
+
+### Step 1.2 — Link colors that pass AA
+
+- **Change**: per A1, in `_static/css/custom.css` only.
+- **Verify**: contrast of each link color on white at least 4.5:1, computed by `a11y_check.py`.
+- **Commit**: `a11y(step 1.2): darken link text to pass WCAG AA`
+
+### Step 1.3 — Link previews and a sitemap
+
+- **Change**: add `sphinxext-opengraph` (and `sphinx-sitemap` per A3) to `requirements.txt` and `conf.py`; set the site URL, description and image per A2.
+- **Verify**: the meta tags appear in the built `index.html` and one inner page.
+- **Commit**: `feat(step 1.3): add link previews and a sitemap`
+
+### Step 1.4 — Accessibility check in the build
+
+- **Change**: `tools/a11y_check.py` scans built HTML for `<img>` without `alt` and computes link-color contrast from `custom.css`; the P01 workflow runs it.
+- **Verify**: on the baseline it reports 13 images and 2 colors; after 1.1-1.2 it reports 0 and 0.
+- **Commit**: `ci(step 1.4): check alt text and link contrast on every build`
+
+### Step 1.5 — Owner's look
+
+- **Change**: none; screenshots of a page with links, and a rendered preview card from the OpenGraph tags.
+- **Verify**: the owner's verdict.
+
+### Step 1.6 — Documentation
+
+- **Change**: update `AGENTS.md` per the list above.
+- **Verify**: `grep -n "og:\|alt" AGENTS.md` shows the new rules.
+- **Commit**: `docs(step 1.6): document link shades, alt text and previews`
+
+## Launch prompts
+
+The next one sits under "Next launch" at the top.
+
+## Completion summary
+
+## Progress log
