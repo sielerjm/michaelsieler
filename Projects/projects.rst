@@ -6,6 +6,11 @@ Projects
 
 Below are some extra-curricular projects I have worked on that showcase how I combine art and science to communicate my research to both scientific and broader audiences.
 
+.. toctree::
+   :hidden:
+
+   ../AgeOfAgents/index
+
 Research-related
 ----------------
 
