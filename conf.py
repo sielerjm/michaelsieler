@@ -114,3 +114,11 @@ html_js_files = [
 # -- Favicon -----------------------------------------------------------------
 
 html_favicon = 'favicon.ico'
+
+# -- Link check (sphinx-build -b linkcheck; run by .github/workflows/) --------
+# Report-only check of outside links. LinkedIn refuses automated requests,
+# so its links would always look broken.
+linkcheck_ignore = [r'https://www\.linkedin\.com/.*']
+linkcheck_timeout = 20
+linkcheck_retries = 2
+linkcheck_anchors = False

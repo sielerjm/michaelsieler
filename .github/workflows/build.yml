@@ -1,0 +1,75 @@
+# Build the site on every pull request and every push to master, the same
+# way Read the Docs does (Python 3.12, requirements.txt), and fail when the
+# build has an error or more warnings than tools/build_check.py allows.
+# A second job checks outside links and only reports them (never fails).
+
+name: Build check
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Build and check
+        run: |
+          set -o pipefail
+          python3 tools/build_check.py | tee build-check.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### Site build'
+            echo
+            echo '```'
+            cat build-check.txt 2>/dev/null || echo 'build did not run'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  links:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Check outside links (report only)
+        run: python3 -m sphinx -b linkcheck -q . _build/linkcheck || true
+
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo '### Outside links'
+            echo
+            python3 tools/link_report.py
+          } >> "$GITHUB_STEP_SUMMARY"
