@@ -3,17 +3,17 @@
 
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
 - **Status:** approved 20 Dec, 08:59 (Michael, card)
-- **Now:** not started
-- **Next:** `1.1` Page-weight check and baseline
-- **Left:** 9 of 9 steps, about 5.5 h of work (manual estimate)
-- **Updated:** 20 Dec, 08:59, W1-W4 answered and plan approved
+- **Now:** Stage 1 running (row #2)
+- **Next:** `1.2` and `1.3` web-size images
+- **Left:** 8 of 9 steps, about 5.5 h of work (manual estimate)
+- **Updated:** 20 Dec, 11:07, step 1.1 done
 - **Roadmap:** #2 (Page weight Stage 1), #3 (Page weight Stage 2)
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Page-weight check and baseline | todo | T2 opus·high | approval | check | 45 min | | | | | | | | | |
+| 1.1 Page-weight check and baseline | done | T2 opus·high | approval | check | 45 min | | 20 Dec 10:58 | 20 Dec 11:07 | 9 min | | clean | | `page_weight.py` on the 6fe2961 build: 6/9 under budget, exit 1 (Home 2.9, About Me 12.8, Experience 3.0, Publications 3.8, Projects 52.9, Age of Agents 2.5, ARCS 7.8, IUSSI 8.6, OPHA 15.1 MB); built folder 212 MB; Playwright 1.66.1 (Python), Pillow 13.0.0 | OPHA poster page is 0.1 MB over (11.9 MB PNG): passed to Stage 2 (2.2) |
 | 1.2 Web-size photos on About Me and the homepage | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | |
 | 1.3 Web-size carousel images (Projects, Publications) | todo | T2 opus·high | 1.1 | code | 45 min | | | | | | | | | runs beside 1.2 (no shared file) |
 | 1.4 Owner's look at Stage 1 (screenshots) | todo | T1 sonnet·medium | 1.2, 1.3 | check/real | 15 min | | | | | | | | | phone screenshots |
