@@ -43,10 +43,27 @@ jobs:
           set -o pipefail
           python3 tools/build_check.py | tee build-check.txt
 
+      - name: Forward every old /en/latest/ address
+        run: |
+          python3 tools/make_redirects.py
+          python3 tools/redirect_check.py | tee -a build-check.txt
+
       - name: Check the built site
         run: |
           test -f _build/html/index.html
+          test -f _build/html/CNAME
           du -sh _build/html
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### Site build for GitHub Pages'
+            echo
+            echo '```'
+            cat build-check.txt 2>/dev/null || echo 'build did not run'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v5
         with:
