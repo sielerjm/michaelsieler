@@ -4,7 +4,7 @@
 - **Goal:** Every page reads as current for a Geneva postdoc: Services and Career pages kept, rewritten or retired by Michael's choice, an up-to-date resume and CV, the new bee photos in place, the homepage Latest list showing the newest work, and (Stage 2) the homepage intro, tab title and About Me answers rewritten from Michael's 20 Dec draft: researcher first, side projects clearly visible.
 - **Status:** Stage 1 approved 20 Dec, 09:23 (Michael, card); Stage 2 approved 20 Dec, 11:35 (Michael, card "Approve, right after videos"), D1-D4 answered
 - **Now:** not started
-- **Next:** Stage 2 (row #9, homepage and About text) right after #3; needs only the hello@ forward confirmed (Flappy Poop address given); Stage 1 (row #5) after #4, needs the two bee photos
+- **Next:** Stage 2 (row #9, homepage and About text) right after #3; runnable now (Michael 11:48: test the hello@ forward later, at step 2.4); Stage 1 (row #5) after #4, needs the two bee photos
 - **Left:** Stage 1: 6 of 6 steps, about 3 h plus Michael's writing; Stage 2: 5 steps and its review, about 1 h 50 min plus Michael's look (manual estimates)
 - **Updated:** 20 Dec, 11:36, Stage 2 approved (row #9 after #3)
 - **Roadmap:** #5 (Content refresh Stage 1); #9 (Content refresh Stage 2: homepage and About text, right after #3); step 1.7 dropped 20 Dec 09:36 because P05 (GitHub Pages) shortens the addresses
@@ -20,7 +20,7 @@
 | 1.5 Owner's look | todo | T1 sonnet·medium | 1.1-1.4 | check/real | 15 min | | | | | | | | | |
 | 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
-| wait: owner confirms hello@michaelsieler.com forwards (test mail arrived) | waiting | | | | | | 20 Dec 11:34 | | | | | | | forwarder saved at Namecheap 11:41; Flappy Poop address given (D3). Personal email never on the site |
+| wait: owner confirms hello@michaelsieler.com forwards (test mail arrived) | dropped | | | | | | 20 Dec 11:34 | 20 Dec 11:48 | | | | | | Michael 11:48: "we'll test later, keep moving"; the test moves to step 2.4 (owner's look) |
 | 2.1 Tab title | todo | T1 sonnet·medium | approval | code | 20 min | | | | | | | | | D1 |
 | 2.2 Homepage intro | todo | T2 opus·high | 2.1 | doc | 30 min | | | | | | | | | D2, D3, D4; Michael's draft wording verbatim |
 | 2.3 About Me answers | todo | T1 sonnet·medium | 2.2 | doc | 20 min | | | | | | | | | D4 |
@@ -117,7 +117,7 @@ New chat, `/model opus`, `/effort high`
 ### Step 2.4 — Owner's look
 
 - **Change**: none; desktop and phone screenshots of the homepage and About Me, plus the tab title, into project files.
-- **Verify**: Michael's yes. Wording changes he asks for are made here, then he looks again.
+- **Verify**: Michael's yes, and his word that a test mail to hello@michaelsieler.com arrived (deferred here from the wait row, 11:48). Wording changes he asks for are made here, then he looks again.
 
 ### Step 2.5 — Documentation
 
