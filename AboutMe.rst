@@ -46,19 +46,19 @@ I am a postdoctoral researcher in the `Liberti Lab <https://genev.unige.ch/resea
 What do you want to do next?
 ----------------------------
 
-I aim to deepen our understanding of how ecological context, gut microbiome communities and animal host sociality intersect to influence each other across multiple biological scales (e.g., individual and social groups to populations and ecosystems).
+I want to keep doing rigorous microbiome science and to keep making that science easier and more fun to learn. I'm most excited by work that joins the two: interactive tools, games and training that help people understand and use microbiome data.
 
 
 What is this site for?
 ----------------------
 
-The goal of this site is to provide a central location to share my `research and work experience <Experience/experience.html>`_ and connect with others interested in collaborating with me.
+It's a home for my `research <Publications/publications.html>`_, my `teaching <Experience/experience.html>`_, and the `side projects <Projects/projects.html>`_ where my creativity meets science.
 
 
 How can I contact you?
 ----------------------
 
-The best way to reach me is by `email <mailto:Michael.SielerJr@UniGe.ch>`_ .
+Email is best: `hello@michaelsieler.com <mailto:hello@michaelsieler.com>`_. I'm always happy to talk about microbiome research, teaching, or building science games.
 
 **You can also find me here:**
 
