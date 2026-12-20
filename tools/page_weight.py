@@ -12,7 +12,11 @@ that time).  Prints one line per page and ends with:
 
 Budgets (Michael's choice W1 (b), 20 Dec 2026): 15 MB for Projects and the
 poster pages, 5 MB for every other page.  Exit status is 1 when any page is
-over its budget or cannot be opened; otherwise 0.
+over its budget, missing, or cannot be opened; otherwise 0.
+
+The local server does not compress files the way GitHub Pages does, so the
+theme's scripts and styles count at full size here (about 2.5 MB a page): the
+figures are a little higher than a real phone would download.
 
 Needs Playwright for Python (`pip install playwright`, then
 `playwright install chromium`).  To use a Chromium that is already installed,
@@ -60,7 +64,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def page_list(site):
-    pages = [p for p in PAGES if (site / p[1]).exists()]
+    pages = list(PAGES)
     for poster in sorted((site / POSTER_DIR).glob("*.html")):
         rel = poster.relative_to(site).as_posix()
         pages.append((f"Poster {poster.stem}", rel, MEDIA_BUDGET))
@@ -88,7 +92,10 @@ def measure(browser, url, wait_ms):
 
     cdp.on("Network.dataReceived", on_data)
     cdp.on("Network.loadingFinished", on_done)
-    page.goto(url, wait_until="load", timeout=120_000)
+    response = page.goto(url, wait_until="load", timeout=120_000)
+    if response is None or response.status >= 400:
+        context.close()
+        raise RuntimeError(f"HTTP {response.status if response else 'no response'}")
     page.wait_for_timeout(wait_ms)
     total = sum(max(streamed.get(r, 0), finished.get(r, 0))
                 for r in set(streamed) | set(finished))
@@ -139,6 +146,7 @@ def main():
             browser.close()
     finally:
         server.shutdown()
+        server.server_close()
 
     print(f"PAGE WEIGHT: {under}/{len(pages)} pages under budget")
     return 0 if under == len(pages) else 1

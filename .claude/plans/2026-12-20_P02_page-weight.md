@@ -4,20 +4,20 @@
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
 - **Status:** approved 20 Dec, 08:59 (Michael, card)
 - **Now:** Stage 1 running (row #2)
-- **Next:** `1.4` owner's look at phone screenshots
-- **Left:** 6 of 9 steps, about 5.5 h of work (manual estimate)
-- **Updated:** 20 Dec, 11:30, step 1.3 done
+- **Next:** Michael's verdict on the phone screenshots (1.4), then merge
+- **Left:** 5 of 9 steps, about 5.5 h of work (manual estimate)
+- **Updated:** 20 Dec, 11:50, Stage 1 review passed with fixes
 - **Roadmap:** #2 (Page weight Stage 1), #3 (Page weight Stage 2)
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Page-weight check and baseline | done | T2 opus·high | approval | check | 45 min | | 20 Dec 10:58 | 20 Dec 11:07 | 9 min | | clean | | `page_weight.py` on the 6fe2961 build: 6/9 under budget, exit 1 (Home 2.9, About Me 12.8, Experience 3.0, Publications 3.8, Projects 52.9, Age of Agents 2.5, ARCS 7.8, IUSSI 8.6, OPHA 15.1 MB); built folder 212 MB; Playwright 1.66.1 (Python), Pillow 13.0.0 | OPHA poster page is 0.1 MB over (11.9 MB PNG): passed to Stage 2 (2.2) |
+| 1.1 Page-weight check and baseline | done | T2 opus·high | approval | check | 45 min | | 20 Dec 10:58 | 20 Dec 11:07 | 9 min | | clean | | `page_weight.py` on the 6fe2961 build: 6/9 under budget, exit 1 (Home 2.9, About Me 12.8, Experience 3.0, Publications 3.8, Projects 52.9, Age of Agents 2.5, ARCS 7.8, IUSSI 8.6, OPHA 15.1 MB); built folder 212 MB; Playwright 1.66.1 (Python), Pillow 13.0.0 | OPHA poster page is 0.1 MB over (11.9 MB PNG): added to Step 2.2 |
 | 1.2 Web-size photos on About Me and the homepage | done | T2 opus·high | 1.1 | code | 45 min | | 20 Dec 11:08 | 20 Dec 11:20 | 12 min | | clean | | About Me 12.8 -> 3.5 MB, Home 2.9 -> 2.6 MB; build check 0/0 | 3 photos at 1600 px (JPEG q82, metadata stripped), click-to-enlarge to `_static/photos/*__2400.jpg` (W2); 2 round 500 px PNGs to WebP (keeps the transparent corners) |
 | 1.3 Web-size carousel images (Projects, Publications) | done | T2 opus·high | 1.1 | code | 45 min | | 20 Dec 11:21 | 20 Dec 11:30 | 9 min | | clean | | Projects 50.4 -> 23.8 MB (-26.6 MB; the rest is the two GIFs, Stage 2); built folder 212 -> 178 MB; build check 0/0 | 10 carousel PNGs to WebP within 1600 x 800 (twice the 300 px carousel height); Ceramics photo 1600 px with enlarge to `_static/photos/` (W2); `_static/pubs/` already small (61 and 110 KB), left as is |
-| 1.4 Owner's look at Stage 1 (screenshots) | todo | T1 sonnet·medium | 1.2, 1.3 | check/real | 15 min | | | | | | | | | phone screenshots |
-| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.4 | gate | 15 min | | | | | | | | | |
+| 1.4 Owner's look at Stage 1 (screenshots) | waiting | T1 sonnet·medium | 1.2, 1.3 | check/real | 15 min | | 20 Dec 11:31 | | 5 min | | | | 6 phone screenshots (390 x 844 at 2x, carousels sliding) posted with a card | waits for Michael's verdict |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.4 | gate | 15 min | | 20 Dec 11:36 | 20 Dec 11:50 | 14 min | | pass with fixes: 3 should-fix, 3 nits; fixed: colour profiles, page_weight missing/404 pages, server close, gzip note; OPHA moved into 2.2 | | build check 0/0; page_weight 7/9 | not fixed: Career/Services not measured (orphan pages; P04 rewrites them); out of scope: icon script with a local path on every page (pre-existing, passed to the coordinator as a small job) |
 | 2.1 GIF demos to looping video | todo | T2 opus·high | Stage 1 | code | 45 min | | | | | | | | | |
 | 2.2 IUSSI poster video: smaller, no autoplay download | todo | T2 opus·high | Stage 1 | code | 40 min | | | | | | | | | runs beside 2.1 (no shared file) |
 | 2.3 Unused media out of the published site | todo | T2 opus·high | 2.1, 2.2 | code | 40 min | | | | | | | | | W3 decides; safety check |
@@ -103,7 +103,7 @@ New chat, `/model opus`, `/effort high`
 
 ### Step 2.2 — IUSSI poster video
 
-- **Change**: per W4.
+- **Change**: per W4. Also the OPHA poster page (15.1 MB, 0.1 MB over; found in 1.1): a 2400 px web copy of `Media/presentations/OPHA_Poster2024.png` as its image and enlarge target (W2), so row #3 also writes `Media/presentations/` and `Publications/Presentations/OPHA_Poster2024.rst`.
 - **Verify**: poster page under budget; the video plays on click.
 - **Commit**: `perf(step 2.2): stop autoplaying the 58 MB poster video`
 
