@@ -26,9 +26,9 @@
 
 ### Next launch
 
-**#2 (Page weight Stage 1)**
+**#2 (P02 Page weight Stage 1)**
 New chat, `/model opus`, `/effort high`
-> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #2 is not runnable. First mark row #2 in progress (small PR) and republish the plans page (C9). Resume plan P02 at .claude/plans/2026-12-20_P02_page-weight.md, Stage 1 only (1.1-1.4, Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #2, republish the plans page, and stop with `PAGE WEIGHT: n/n pages under budget` and the owner's verdict on the phone screenshots.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #2 is not runnable. First mark row #2 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P02 page-weight at .claude/plans/2026-12-20_P02_page-weight.md, Stage 1 only (1.1-1.4, gate: Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P02_page-weight.md 1 must print STAGE 1 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #2 (C3), merge as C12 says and republish the plans page. Stop with `PAGE WEIGHT: n/n pages under budget` and Michael's verdict on the phone screenshots, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Choices for the owner (cards, one at a time)
 
@@ -122,9 +122,9 @@ New chat, `/model opus`, `/effort high`
 
 ## Launch prompts
 
-**#3 (Page weight Stage 2)**
+**#3 (P02 Page weight Stage 2)**
 New chat, `/model opus`, `/effort high`
-> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #3 is not runnable. First mark row #3 in progress (small PR) and republish the plans page (C9). Resume plan P02 at .claude/plans/2026-12-20_P02_page-weight.md, Stage 2 only (2.1-2.4, Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #3, republish the plans page, and stop with `PAGE WEIGHT: n/n pages under budget`.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #3 is not runnable. First mark row #3 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P02 page-weight at .claude/plans/2026-12-20_P02_page-weight.md, Stage 2 only (2.1-2.4, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P02_page-weight.md 2 must print STAGE 2 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #3 (C3), merge as C12 says and republish the plans page. Stop with `PAGE WEIGHT: n/n pages under budget` and the final page-weight report, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Completion summary
 

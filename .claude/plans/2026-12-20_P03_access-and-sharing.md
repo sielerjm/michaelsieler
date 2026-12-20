@@ -23,9 +23,9 @@
 
 ### Next launch
 
-**#4 (Access and sharing Stage 1)**
+**#4 (P03 Access and sharing Stage 1)**
 New chat, `/model opus`, `/effort high`
-> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #4 is not runnable. First mark row #4 in progress (small PR) and republish the plans page (C9). Resume plan P03 at .claude/plans/2026-12-20_P03_access-and-sharing.md, Stage 1 only (1.1-1.6, Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #4, republish the plans page, and stop with `A11Y CHECK: 0 images without alt, 0 contrast failures` and the owner's verdict on the new link colors.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #4 is not runnable. First mark row #4 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P03 access-and-sharing at .claude/plans/2026-12-20_P03_access-and-sharing.md, Stage 1 only (1.1-1.6, gate: Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P03_access-and-sharing.md 1 must print STAGE 1 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #4 (C3), merge as C12 says and republish the plans page. Stop with `A11Y CHECK: 0 images without alt, 0 contrast failures` and Michael's verdict on the new link colors, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Choices for the owner (cards, one at a time)
 

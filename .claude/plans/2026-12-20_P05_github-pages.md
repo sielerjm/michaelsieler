@@ -28,9 +28,9 @@
 
 ### Next launch
 
-**#6 (GitHub Pages Stage 1)**
+**#7 (P05 GitHub Pages Stage 2)**
 New chat, `/model opus`, `/effort high`
-> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #6 is not runnable. First mark row #6 in progress (small PR) and republish the plans page (C9). Resume plan P05 at .claude/plans/2026-12-20_P05_github-pages.md, Stage 1 only (1.1-1.5, Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #6, republish the plans page, and stop with the deploy workflow green on the PR (build only, no deploy until merge) and `REDIRECTS: n/n pages` from the redirect check. Give Michael his Pages and DNS steps as exact clicks, one per line, in plain words.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #7 is not runnable. First mark row #7 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P05 github-pages at .claude/plans/2026-12-20_P05_github-pages.md, Stage 2 only (its wait rows, 2.1-2.3, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Give Michael the Pages and DNS steps first as exact clicks, one per line in plain words, checked against GitHub's current docs, and wait for him. Then run the cutover check, get his look, and wait for his Read the Docs cancellation per G3 before removing the config. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P05_github-pages.md 2 must print STAGE 2 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #7 (C3), merge as C12 says and republish the plans page. Stop with `REDIRECTS: n/n pages` from the live site, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Choices for the owner (cards, one at a time)
 
@@ -127,9 +127,9 @@ New chat, `/model opus`, `/effort high`
 
 ## Launch prompts
 
-**#7 (GitHub Pages Stage 2)**
+**#7 (P05 GitHub Pages Stage 2)**
 New chat, `/model opus`, `/effort high`
-> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #7 is not runnable. First mark row #7 in progress (small PR) and republish the plans page (C9). Resume plan P05 at .claude/plans/2026-12-20_P05_github-pages.md, Stage 2 only (its wait rows, 2.1-2.3, Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Give Michael the Pages and DNS steps as exact clicks first, checked against GitHub's current docs, and wait for him. Then run the cutover check, get his look, wait for his Read the Docs cancellation per G3, remove the config, run the stage review, make the State commit for row #7, republish the plans page, and stop with `REDIRECTS: n/n pages` from the live site.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #7 is not runnable. First mark row #7 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P05 github-pages at .claude/plans/2026-12-20_P05_github-pages.md, Stage 2 only (its wait rows, 2.1-2.3, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Give Michael the Pages and DNS steps first as exact clicks, one per line in plain words, checked against GitHub's current docs, and wait for him. Then run the cutover check, get his look, and wait for his Read the Docs cancellation per G3 before removing the config. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P05_github-pages.md 2 must print STAGE 2 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #7 (C3), merge as C12 says and republish the plans page. Stop with `REDIRECTS: n/n pages` from the live site, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Completion summary
 
