@@ -1,6 +1,8 @@
 # Weekly OpenAlex sync for the live Publications page.
 # Only commits Publications/publications.rst (the marked OpenAlex blocks).
 # In-prep, talks, and Other are never rewritten.
+# The bot's own push cannot start other workflows, so when the list changed
+# (or on a manual run) this workflow calls the GitHub Pages deploy itself.
 
 name: Sync OpenAlex publications
 
@@ -15,6 +17,8 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -28,13 +32,27 @@ jobs:
         run: python scripts/sync_openalex_publications.py
 
       - name: Commit if publications changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Publications/publications.rst
           if git diff --staged --quiet; then
             echo "No changes to Publications/publications.rst"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Update OpenAlex publications"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ github.ref_name }}  # the branch tip, which includes the bot's commit

@@ -1,0 +1,114 @@
+# Build the site and publish it to GitHub Pages.
+#
+# - Push to master, a manual run, or a call from another workflow (the weekly
+#   OpenAlex update, whose own push cannot start this one): build, then deploy.
+# - Pull request: build only, so a broken page is caught before it is merged.
+#
+# The deploy job runs only once Pages is switched on for this repository with
+# "GitHub Actions" as its source (Settings > Pages). Until then it is skipped,
+# not failed, and the summary says why.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Branch or commit to build (the weekly update passes its branch, so the bot's commit is included)
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Build and check
+        run: |
+          set -o pipefail
+          python3 tools/build_check.py | tee build-check.txt
+
+      - name: Forward every old /en/latest/ address
+        run: |
+          python3 tools/make_redirects.py
+          python3 tools/redirect_check.py | tee -a build-check.txt
+
+      - name: Check the built site
+        run: |
+          test -f _build/html/index.html
+          test -f _build/html/CNAME
+          du -sh _build/html
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### Site build for GitHub Pages'
+            echo
+            echo '```'
+            cat build-check.txt 2>/dev/null || echo 'build did not run'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _build/html
+
+  pages-ready:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$source" = "workflow" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages is not switched on with 'GitHub Actions' as its source yet: built, not deployed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    needs: [build, pages-ready]
+    # Pages only accepts deploys from master (its github-pages environment).
+    if: needs.pages-ready.outputs.ready == 'true' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

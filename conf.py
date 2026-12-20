@@ -63,8 +63,8 @@ html_theme_options = {
     "use_sidenotes": True,
     "show_toc_level": 2,
 #    "announcement": (
-#        "🔍👨🏻‍🔬 Seeking <b><a class='reference internal' href = 'https://michaelsieler.com/en/latest/Career/postdoc.html'>postdoctoral</a></b> opportunities. 🧑🏻‍💻🧬📊"
-#        #"📖🎓 Now offering <b><a class='reference internal' href = 'https://michaelsieler.com/en/latest/Services/tutoring.html'>tutoring</a></b> and <b><a class='reference #internal' href = 'https://michaelsieler.com/en/latest/Services/consulting.html'>consulting</a></b> services 📝📚"
+#        "🔍👨🏻‍🔬 Seeking <b><a class='reference internal' href = 'https://www.michaelsieler.com/Career/postdoc.html'>postdoctoral</a></b> opportunities. 🧑🏻‍💻🧬📊"
+#        #"📖🎓 Now offering <b><a class='reference internal' href = 'https://www.michaelsieler.com/Services/tutoring.html'>tutoring</a></b> and <b><a class='reference #internal' href = 'https://www.michaelsieler.com/Services/consulting.html'>consulting</a></b> services 📝📚"
 #    ),
 }
 
@@ -90,8 +90,15 @@ master_doc = 'index'
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
-# Extra files copied to the HTML root (e.g. robots.txt for Read the Docs)
+# Extra files copied to the HTML root: robots.txt, and for GitHub Pages the
+# CNAME (the site's address) and .nojekyll (serve _static/ as it is).
 html_extra_path = ['_extra']
+
+# The site's address, used for canonical links. www.michaelsieler.com is the
+# main address (GitHub Pages). While Read the Docs still builds the site, it
+# keeps its own address so canonical links never point at a page not yet served.
+import os
+html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "https://www.michaelsieler.com/")
 
 # Signal generative-AI crawlers not to use page content for training
 html_meta = {

@@ -1,6 +1,6 @@
 # Agent instructions — michaelsieler.com
 
-Sphinx Book Theme personal site (`.rst` sources, Read the Docs). Match existing page patterns; do not invent a parallel layout.
+Sphinx Book Theme personal site (`.rst` sources, published by GitHub Pages at `www.michaelsieler.com`; Read the Docs serves it until the DNS switch). Match existing page patterns; do not invent a parallel layout.
 
 Do not edit `Archive/`, `_build/`, or `.venv`. `Archive/` is kept in git but left out of the build (`exclude_patterns` in `conf.py`).
 
@@ -17,6 +17,7 @@ After every **major task** (a finished user request ready for the live site, not
 - Build locally: `pip install -r requirements.txt`, then `make html` (output in `_build/html`).
 - Before every commit that changes a page, run `python3 tools/build_check.py`. It builds from scratch and must print `BUILD CHECK: 0 errors, 0 warnings (budget 0)`; it exits 1 on any error or on more warnings than the budget. Fix the warning rather than raising `BUDGET`.
 - The **Build check** workflow runs the same check on every pull request and push to `master`, plus a link check that only reports dead outside links. **Link report** runs every second Monday and keeps one "Broken outside links" issue current.
+- **Deploy to GitHub Pages** builds every pull request and publishes every push to `master` (the weekly OpenAlex update calls it too, since the bot's push starts no workflows). After the build it runs `tools/make_redirects.py`, which writes a forwarding page at every old `/en/latest/<page>.html`; `python3 tools/redirect_check.py` must print `REDIRECTS: n/n pages` (`--live` checks the real site). The site's address is set in the repository's Settings > Pages (custom domain); `_extra/CNAME` repeats it.
 - Swiper is pinned to a major version (`swiper@14`) in `conf.py`; change it on purpose, and check the carousels after.
 
 ## Page template
@@ -88,7 +89,7 @@ Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`,
 
 ## Links and downloads
 
-- Internal site links: relative paths (`Publications/publications.html`, `../Experience/experience.html`), not `https://michaelsieler.com/en/latest/...`
+- Internal site links: relative paths (`Publications/publications.html`, `../Experience/experience.html`), not full `https://www.michaelsieler.com/...` addresses
 - Email: `mailto:Michael.SielerJr@UniGe.ch`
 - `:download:` for PDFs — CSS already adds the download icon; do not also prefix `:icon:`fa-solid fa-download``
 - `:icon:`fa-solid fa-download`` only on HTML poster-page links in `Publications/publications.rst`
