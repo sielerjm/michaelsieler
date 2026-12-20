@@ -26,7 +26,7 @@
 | 2.3 About Me answers | done | T1 sonnet·medium | 2.2 | doc | 20 min | | 20 Dec 11:53 | 20 Dec 11:54 | | | clean | 7f8d338 | only hello@ address on homepage and About Me | D4 |
 | 2.4 Owner's look | in progress | T1 sonnet·medium | 2.1-2.3 | check/real | 15 min | | 20 Dec 11:56 | | | | | | screenshots in project files `homepage-about-preview/`; also the hello@ forward test | merge waits for his yes (C12) |
 | 2.5 Documentation | done | T1 doc-sync (sonnet·medium) | 2.4 | doc | 10 min | | 20 Dec 11:55 | 20 Dec 11:55 | | | clean | e6a1414 | AGENTS.md Email and Homepage notes match the build | done before the look; redone if wording changes |
-| gate: Stage 2 review | todo | independent reviewer (fable·high), stage mode | 2.5 | gate | 15 min | | | | | | | | | |
+| gate: Stage 2 review | done | independent reviewer (fable·high), stage mode | 2.5 | gate | 15 min | | 20 Dec 11:58 | 20 Dec 12:01 | | | PASS, 1 should-fix fixed, 4 nits | 71a413a | text word for word, titles, address, links, AGENTS.md rules | homepage og:title now the D1 line; Flappy Poop wording and forward test wait on 2.4 |
 
 ### Next launch
 
