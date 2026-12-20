@@ -23,9 +23,9 @@
 
 ### Next launch
 
-**#5 (Content refresh Stage 1)**
+**#5 (P04 Content refresh Stage 1)**
 New chat, `/model opus`, `/effort high`
-> Read AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #5 is not runnable. First mark row #5 in progress (small PR) and republish the plans page (C9). Resume plan P04 at .claude/plans/2026-12-20_P04_content-refresh.md, Stage 1 only (1.1-1.6, Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Follow the Routes and the ROADMAP Conventions, verify and commit each step, run the stage review, make the State commit for row #5, republish the plans page, and stop with a clean build check and the owner's verdict on each changed page.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #5 is not runnable. First mark row #5 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P04 content-refresh at .claude/plans/2026-12-20_P04_content-refresh.md, Stage 1 only (1.1-1.7, gate: Stage 1 review). Read the plan's top block, then only the Reference section of the step you are on. Run preflight (C2), follow the Routes and the ROADMAP Conventions, and keep the Card and the Progress table current. Close each step with plan_timing.py --close where it exists (else the skill's fallback), then plan_layout.py tidy and check, and commit by path. Run the stage review and close its gate: row the same way; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P04_content-refresh.md 1 must print STAGE 1 DONE (C11(b)). Move the finished stage with plan_layout.py history, make the State commit for row #5 (C3), merge as C12 says and republish the plans page. Stop with a clean build check and Michael's verdict on each changed page, opening the stop message with its plain Done / Needs you / Next lines and ending with the next row's launch block.
 
 ## Choices for the owner (cards, one at a time)
 

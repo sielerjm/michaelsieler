@@ -6,9 +6,11 @@ Do not edit `Archive/`, `_build/`, or `.venv`. `Archive/` is kept in git but lef
 
 ## Git
 
-After every **major task** (a finished user request ready for the live site, not mid-exploration), commit and `git push` to the current branch (`master`).
+Every merge to `master` goes live, so work reaches `master` only through a pull request:
 
-- Short, sentence-case, why-focused commit messages
+- **Roadmap rows** (`.claude/plans/ROADMAP.md`): a branch and a pull request per stage, merged with a merge commit by the row's own thread once the build check and the stage review pass (ROADMAP C12). A stage that waits for Michael's look or hands merges only after he answers.
+- **Small jobs** (a typo, a link, a one-page tweak): a branch, `python3 tools/build_check.py`, a pull request; no plan and no roadmap row.
+- Short, sentence-case, why-focused commit messages. Plan steps use the plan's own `type(step n): ...` messages, and fixes asked for by a stage review start with `audit:`, so the reviews' yield can be counted.
 - Do not commit `_build/`, `.venv`, `.env`, Office lockfiles, or secrets
 - Do not force-push
 
