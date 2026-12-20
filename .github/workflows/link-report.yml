@@ -6,7 +6,7 @@ name: Link report
 
 on:
   schedule:
-    - cron: "0 7 * * 1"   # every Monday; even ISO weeks only (see first step)
+    - cron: "0 7 * * 1"   # every Monday; every second week only (see first step)
   workflow_dispatch:
 
 permissions:
@@ -20,11 +20,12 @@ jobs:
       - name: Run only every second week
         id: week
         run: |
-          week=$((10#$(date -u +%V)))
+          # Whole weeks since 1 Jan 1970: alternates exactly, even across year ends.
+          week=$(( $(date -u +%s) / 604800 ))
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((week % 2)) -eq 0 ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Odd ISO week $week: skipping."
+            echo "Off week: skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -53,6 +54,10 @@ jobs:
           TITLE: Broken outside links
         run: |
           count=$(cat count.txt)
+          if [ "$count" -lt 0 ]; then
+            echo "The link check did not run; leaving the issue as it is."
+            exit 1
+          fi
           number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
                    --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
           {

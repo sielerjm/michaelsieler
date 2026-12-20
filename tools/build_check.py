@@ -14,6 +14,7 @@ Usage: python3 tools/build_check.py [--budget N] [--log PATH]
 """
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,9 @@ def main():
     ap.add_argument("--log", help="also write the full build output here")
     args = ap.parse_args()
 
+    # Start from an empty output folder so pages removed from the build
+    # (such as Archive/) do not linger in _build/html.
+    shutil.rmtree(ROOT / "_build" / "html", ignore_errors=True)
     cmd = [sys.executable, "-m", "sphinx", "-b", "html", "-E",
            str(ROOT), str(ROOT / "_build" / "html")]
     proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
