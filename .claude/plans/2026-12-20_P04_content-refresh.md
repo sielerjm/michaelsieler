@@ -17,8 +17,8 @@
 | 1.1 Services and Career pages per C1-C2 | todo | T2 opus·high | approval | doc | 45 min | | | | | | | | | owner reviews wording |
 | 1.3 Bee photos on About Me and Projects | todo | T2 opus·high | files | doc | 30 min | | | | | | | | | P02 web-size rules apply |
 | 1.4 Homepage Latest and banner | todo | T1 sonnet·medium | 1.1 | doc | 20 min | | | | | | | | | C4, C5 |
-| wait: owner switches Read the Docs to single version and adds the redirect | waiting | | 1.4 | | | | | | | | | | | session gives exact clicks; see Step 1.7 |
-| 1.7 Shorter addresses: update links and check redirects | todo | T2 opus·high | wait: Read the Docs switch | code | 30 min | | | | | | | | | |
+| wait: owner switches Read the Docs to single version and adds the redirect | waiting | | 1.4 | | | | | | | | | | | session gives exact clicks; see Step 1.7. Dropped if P05 (GitHub Pages) is approved: P05 step 1.2 shortens the addresses and Read the Docs goes away |
+| 1.7 Shorter addresses: update links and check redirects | todo | T2 opus·high | wait: Read the Docs switch | code | 30 min | | | | | | | | | dropped if P05 is approved (P05 1.2-1.3 do this on GitHub Pages) |
 | 1.5 Owner's look | todo | T1 sonnet·medium | 1.1-1.4, 1.7 | check/real | 15 min | | | | | | | | | |
 | 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5, 1.7 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
