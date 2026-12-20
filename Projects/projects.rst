@@ -34,9 +34,10 @@ Microbiome Diversity R Shiny App
 
 .. raw:: html
 
-   <a class="media-demo-link" href="https://michael-sieler.shinyapps.io/MicrobiomeDiversityShinyApp/">
-     <video class="media-demo" autoplay muted loop playsinline preload="metadata"
-            poster="../_static/videos/MicrobiomeRshinyApp.poster.jpg" aria-label="Microbiome Diversity R Shiny App demo">
+   <a class="media-demo-link" href="https://michael-sieler.shinyapps.io/MicrobiomeDiversityShinyApp/"
+      aria-label="Open the Microbiome Diversity R Shiny App (demo clip)">
+     <video class="media-demo" autoplay muted loop playsinline
+            poster="../_static/videos/MicrobiomeRshinyApp.poster.jpg">
        <source src="../_static/videos/MicrobiomeRshinyApp.webm" type="video/webm">
        <source src="../_static/videos/MicrobiomeRshinyApp.mp4" type="video/mp4">
      </video>
@@ -73,6 +74,9 @@ Microbiome research experiments can be complicated involving multiple and combin
 
 Gut Microbiome Centered Framework
 """"""""""""""""""""""""""""""""""
+
+.. The enlarge target below exists because the OPHA poster page shows the same
+   file (Media/presentations/OPHA_Poster2024__2400.jpg); keep the two in step.
 
 .. image:: ../Media/presentations/OPHA_Poster2024__web.jpg
    :target: ../_images/OPHA_Poster2024__2400.jpg
@@ -118,9 +122,10 @@ Virtual Fish
 
 .. raw:: html
 
-   <a class="media-demo-link" href="https://github.com/OSU-Edu-Games/Virtual-Fish">
-     <video class="media-demo" autoplay muted loop playsinline preload="metadata"
-            poster="../_static/videos/VirtualFish-Demo.poster.jpg" aria-label="Virtual Fish game demo">
+   <a class="media-demo-link" href="https://github.com/OSU-Edu-Games/Virtual-Fish"
+      aria-label="Open Virtual Fish on GitHub (game demo clip)">
+     <video class="media-demo" autoplay muted loop playsinline
+            poster="../_static/videos/VirtualFish-Demo.poster.jpg">
        <source src="../_static/videos/VirtualFish-Demo.webm" type="video/webm">
        <source src="../_static/videos/VirtualFish-Demo.mp4" type="video/mp4">
      </video>

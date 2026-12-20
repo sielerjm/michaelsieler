@@ -75,7 +75,7 @@ Always include `:alt:`.
 |---|---|---|---|
 | Portraits / section photos | `.. image::` or `.. figure::` | `:align: center`, `:width: 30%` | |
 | Schematic figures | `.. figure::` | `:align: center`, `:width: 50%` | |
-| Poster detail pages | `.. image::` | `:align: center`, `:width: 90%` | Show a 2400 px web copy (`<name>__2400.jpg`) and `:target:` that same image (not a hardcoded michaelsieler.com URL), never the print file. Caption: `Click on poster to enlarge.` plus `:download:` when a PDF exists |
+| Poster detail pages | `.. image::` | `:align: center`, `:width: 90%` | `:target:` the image itself (not a hardcoded michaelsieler.com URL). A print file over about 3 MB gets a 2400 px web copy (`<name>__2400.jpg`, as OPHA has) shown and enlarged instead; ARCS (5 MB) and IUSSI (3 MB) still show their PNGs, within budget. Caption: `Click on poster to enlarge.` plus `:download:` when a PDF exists |
 | Project demos (screen recordings) | `.. raw:: html` | `.media-demo` class (300 px tall, fits a phone) | No GIFs: a WebM + MP4 pair in `_static/videos/` (about 960 px wide), `autoplay muted loop playsinline`, `poster=` a JPEG still, WebM `<source>` first |
 | YouTube | `.. raw:: html` | `.video-container` wrapper | |
 | Local `<video>` (posters, long clips) | `.. raw:: html` | `.media-block` class | No inline `style=`. `controls preload="none"` with a `poster=` still, no autoplay, so nothing downloads until play is pressed; WebM + MP4 `<source>`s, a few MB each |
@@ -83,7 +83,7 @@ Always include `:alt:`.
 Web sizes (P02, page budget 5 MB for text pages and 15 MB for Projects and poster pages; `python3 tools/page_weight.py` checks it):
 
 - Photos: a 1600 px display copy and a 2400 px click-to-enlarge copy in `_static/photos/`, converted to sRGB, metadata stripped. Carousel art: WebP within 1600 x 800.
-- Camera and print originals are not published: they stay in git history, or in `unused-media/`, which Sphinx never copies. A file no page uses goes there (`git mv`, same path below it), not under `_static/`, which is published whole.
+- Camera and print originals are not published: they stay in git history, or in `unused-media/`, which Sphinx never copies. A file no page uses goes there (`git mv`, same path below it), not under `_static/`, which is published whole. Exception: a file under `_static/` that may be linked from outside (for example `_static/pdfs/`) stays, since moving it breaks that address.
 
 Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`, `_static/js/swiper-init.js`). Do not copy-paste Swiper `<style>`, `<link>`, or `<script>` into pages.
 
@@ -108,7 +108,7 @@ Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`,
 - **Experience:** list-tables, dated right column, resume downloads at the bottom
 - **Publications:** citation list-tables; Swiper at top; poster rows link to `Publications/Presentations/` pages. Peer-reviewed and preprint rows are filled by `scripts/sync_openalex_publications.py` between `OPENALEX` markers; in-prep, talks, and Other stay manual. Do not hand-edit the marked blocks.
 - **OpenAlex stub:** `Publications/openalex.rst` is an orphan redirect to the live Publications page; do not add it to the homepage toctree.
-- **Projects:** `:height: 300px` media; Swiper for multi-image sets; "Tools used:" hyphen lists
+- **Projects:** `:height: 300px` images, `.media-demo` demo clips; Swiper for multi-image sets; "Tools used:" hyphen lists
 - **Presentations:** poster template above (90% image, click-to-enlarge, optional PDF)
 - **Age of Agents:** `AgeOfAgents/index.rst` (label `ageofagents-top`), in the menu through the hidden toctree in `Projects/projects.rst`. `AgeOfAgents/demo/` is copied in at deploy and never built or edited here; its screenshot, once the demo exists, is committed at web size as `Media/images/AgeOfAgents__demo.png` and the deploy swaps in the demo's newer copy. Do not link the game's own repository (private).
 - **Homepage:** unique `#` title, 30% photo, hidden toctrees — do not add Career/Services to the nav unless asked

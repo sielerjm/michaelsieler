@@ -3,10 +3,10 @@
 
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
 - **Status:** approved 20 Dec, 08:59 (Michael, card)
-- **Now:** Stage 2 running (row #3); 2.1-2.4 done, stage review next
-- **Next:** row #3, `2.1` GIF demos to looping video
-- **Left:** 4 of 9 steps (Stage 2), about 2.5 h of work (manual estimate)
-- **Updated:** 20 Dec, 11:08, Stage 1 done, Michael approved the look
+- **Now:** Stage 2 (row #3): 2.1-2.4 done, review passed with fixes
+- **Next:** Michael's look at the phone screenshots, then merge; row #4 (P03) after
+- **Left:** nothing in this plan once row #3 merges
+- **Updated:** 20 Dec, 11:58, Stage 2 review passed with fixes
 - **Roadmap:** #2 (Page weight Stage 1), #3 (Page weight Stage 2)
 
 ## Progress (resume here)
@@ -15,9 +15,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2.1 GIF demos to looping video | done | T2 opus·high | Stage 1 | code | 45 min | | 20 Dec 11:10 | 20 Dec 11:20 | 10 min | | clean | | Projects 23.8 -> 5.3 MB; both clips play muted and looping in headless Chromium at 390 px and 1280 px (WebM picked, MP4 fallback); build check 0/0; ffmpeg 6.1.1 | 2 GIFs (19.5 MB) to 960 px WebM + MP4 (1.9 MB all) with JPEG still; small `.media-demo` class in `custom.css` (300 px tall like the carousels, fits a phone); GIFs move out in 2.3 |
 | 2.2 IUSSI poster video: smaller, no autoplay download | done | T2 opus·high | Stage 1 | code | 40 min | | 20 Dec 11:20 | 20 Dec 11:35 | 15 min | | clean | | IUSSI page 8.0 -> 6.2 MB with no video bytes until play is pressed, then the WebM plays (headless Chromium, 390 px); OPHA 15.1 -> 3.3 MB; `PAGE WEIGHT: 9/9`; build check 0/0 | W4: 58 MB video to 900 px WebM (4.4 MB) + MP4 (4.8 MB), still frame, `preload="none"`, no autoplay; WebM added because Chromium without H.264 skipped the MP4. OPHA: 2400 px sRGB JPEG (0.7 MB) shown and enlarged (W2) |
-| 2.3 Unused media out of the published site | done | T2 opus·high | 2.1, 2.2 | code | 40 min | | 20 Dec 11:35 | 20 Dec 11:45 | 10 min | | clean | | reference scan before and after: no page, template, CSS or JS names a moved file; build check 0/0; built folder 178 -> 86 MB; `REDIRECTS: 18/18`; `PAGE WEIGHT: 9/9` | W3 (a): 19 files (about 82 MB) `git mv`'d to `unused-media/` (paths mirrored, README, in `exclude_patterns`); the 12.5 MB `_static/presentations/` copy of the OPHA print PNG removed (same bytes as the moved one) and the Projects poster now enlarges to the 2400 px copy. Kept on purpose: 4 images only `Archive/` uses (Archive rule) and the ARCS and OPHA poster PDFs (AGENTS.md's poster template offers PDF downloads) |
+| 2.3 Unused media out of the published site | done | T2 opus·high | 2.1, 2.2 | code | 40 min | | 20 Dec 11:35 | 20 Dec 11:45 | 10 min | | clean | | reference scan before and after: no page, template, CSS or JS names a moved file; build check 0/0; built folder 178 -> 86 MB (90 MB after the review kept the redirect PDF); `REDIRECTS: 18/18`; `PAGE WEIGHT: 9/9` | W3 (a): 19 files (about 82 MB; the review later put the `_static/pdfs/` redirect PDF back) `git mv`'d to `unused-media/` (paths mirrored, README, in `exclude_patterns`); the 12.5 MB `_static/presentations/` copy of the OPHA print PNG removed (same bytes as the moved one) and the Projects poster now enlarges to the 2400 px copy. Kept on purpose: 4 images only `Archive/` uses (Archive rule) and the ARCS and OPHA poster PDFs (AGENTS.md's poster template offers PDF downloads) |
 | 2.4 Documentation and final page-weight report | done | T1 doc-sync (sonnet·medium) | 2.3 | doc | 20 min | | 20 Dec 11:45 | 20 Dec 11:50 | 5 min | | clean | | build check 0/0; `PAGE WEIGHT: 9/9 pages under budget` pasted in the Completion summary | AGENTS.md image table: poster web copies, demo clips instead of GIFs, click-to-play videos, web sizes and where originals live; run in the main session |
-| gate: Stage 2 review | todo | independent reviewer (fable·high), stage mode | 2.4 | gate | 15 min | | | | | | | | | |
+| gate: Stage 2 review | done | independent reviewer (fable·high), stage mode | 2.4 | gate | 15 min | | 20 Dec 11:50 | 20 Dec 11:58 | 8 min | | pass with fixes: 0 must-fix, 4 should-fix, 6 nits; fixed: AGENTS.md poster rule matches ARCS and IUSSI, `_static/pdfs/` redirect PDF put back (public address may be linked from outside), demo links named on the `<a>`, plan Card; nits: AGENTS.md Projects line, `preload` dropped, comment on the OPHA enlarge target | | build check 0/0; `PAGE WEIGHT: 9/9`; built folder 90 MB | not fixed: looping demo clips have no pause (WCAG 2.2.2; the GIFs had the same) and no width/height on `<video>`: passed to P03 (row #4, accessibility); deleted `_static/presentations/OPHA_Poster2024.png` address kept deleted (only Projects linked it, since Oct 2026) |
 
 ### Next launch
 
@@ -58,7 +58,7 @@ New chat, `/model opus`, `/effort high`
 - **Whole-suite verification**: `python3 tools/build_check.py` (from P01) and `python3 tools/page_weight.py`
 - **Baseline page weights (20 Dec)**: Home 4.4 MB, About Me 14.4 MB, Experience 4.6 MB, Publications 5.4 MB, Projects 54.5 MB, IUSSI poster 7.5 MB before the video streams (58 MB file)
 - **Estimates**: manual, no ledger
-- **Writes**: `Media/images/`, `Media/gifs/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `_static/videos/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper markup only, outside the OpenAlex markers), `Publications/Presentations/IUSSI_Poster2026.rst`, `tools/page_weight.py`, `conf.py` (exclude list), `AGENTS.md`
+- **Writes**: `Media/images/`, `Media/gifs/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `_static/videos/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper markup only, outside the OpenAlex markers), `Publications/Presentations/IUSSI_Poster2026.rst`, `tools/page_weight.py`, `conf.py` (exclude list), `AGENTS.md`; row #3 also `Media/presentations/`, `Publications/Presentations/OPHA_Poster2024.rst`, `_static/css/custom.css` (`.media-demo`), `unused-media/`
 
 ## Documents to update in the final step
 
@@ -97,7 +97,7 @@ New chat, `/model opus`, `/effort high`
 
 ### Step 2.1 — GIF demos to looping video
 
-- **Change**: convert the two GIFs to MP4 (H.264) and WebM, shown with `autoplay muted loop playsinline` in a `.media-block`, poster frame as a still.
+- **Change**: convert the two GIFs to MP4 (H.264) and WebM, shown with `autoplay muted loop playsinline` in a `.media-block` (built as `.media-demo`, 300 px tall), poster frame as a still.
 - **Verify**: Projects under budget; videos play in Chromium headless.
 - **Commit**: `perf(step 2.1): replace demo GIFs with short videos`
 
@@ -141,7 +141,7 @@ ok    Poster OPHA_Poster2024          3.3 MB  (budget 15 MB)  Publications/Prese
 PAGE WEIGHT: 9/9 pages under budget
 ```
 
-Built HTML folder: 212 MB (baseline) -> 178 MB (Stage 1) -> 86 MB (Stage 2), 126 MB smaller. Projects 54.5 -> 5.3 MB, About Me 14.4 -> 3.5 MB, OPHA poster 15.1 -> 3.3 MB; the IUSSI poster video (58 MB) now downloads 4.4 MB, and only when play is pressed.
+Built HTML folder: 212 MB (baseline) -> 178 MB (Stage 1) -> 90 MB (Stage 2, after the review put one 3.5 MB PDF back), 122 MB smaller. Projects 54.5 -> 5.3 MB, About Me 14.4 -> 3.5 MB, OPHA poster 15.1 -> 3.3 MB; the IUSSI poster video (58 MB) now downloads 4.4 MB, and only when play is pressed.
 
 ## Progress log
 
