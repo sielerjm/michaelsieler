@@ -2,20 +2,18 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** `www.michaelsieler.com/AgeOfAgents/` is a normal site page that says what Age of Agents is, shows a screenshot and opens the read-only demo at `/AgeOfAgents/demo/`; the demo is copied in from the game's public demo repo at every deploy (a failed copy never stops the site from publishing), the game can start a redeploy, and the homepage, menu and Projects page all lead to it.
-- **Status:** draft 20 Dec, 10:17; A1-A4 answered, waits for Michael's approval and placement
-- **Now:** planning only; nothing built
-- **Next:** Michael approves the plan and its place in the order
+- **Status:** approved 20 Dec, 10:20 (Michael, card "Approve, right after the GitHub switch")
+- **Now:** approved; nothing built
+- **Next:** row #8 launches when #7 is done (1.1 Demo copy tool)
 - **Left:** Stage 1 (1.1-1.5, owner's look, review)
-- **Updated:** 20 Dec, 10:17, A1-A4 answered
-- **Roadmap:** #8 (Age of Agents Stage 1), proposed after #7 (P05 Stage 2); where it sits among #2-#5 is the approval card's question
+- **Updated:** 20 Dec, 10:20, approved and placed right after #7
+- **Roadmap:** #8 (Age of Agents Stage 1), right after #7 (P05 Stage 2), before #2
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner answers A1-A4 and approves row #8 | todo | | | | | | 20 Dec 10:10 | | | | | | | cards, one at a time |
-| wait: the game publishes its demo repo (name confirmed, first build in it) | dropped | | row #8 approved | | | | | | | | | | | A4 (b): not waited for; the row checks D1 and goes on either way |
-| 1.1 Demo copy tool | todo | T2 opus·high | approval | code | 45 min | | | | | | | | | |
+| 1.1 Demo copy tool | todo | T2 opus·high | #7 done | code | 45 min | | | | | | | | | |
 | 1.2 Deploy copies the demo in; lowercase address forwards | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | touches P05's deploy workflow; #7 must be done |
 | 1.3 Overview page with screenshot (draft wording) | todo | T2 opus·high | 1.2 | doc | 40 min | | | | | | | | | A3 |
 | 1.4 Ways in: homepage Latest, menu, Projects | todo | T1 sonnet·medium | 1.3 | doc | 25 min | | | | | | | | | A1, A2 |
@@ -35,16 +33,18 @@ New chat, `/model opus`, `/effort high`
 - **A2 Where it goes on the Projects page.** **Answer (20 Dec, 10:16, Michael in words): a new "Software" section at the very top of the page, above Research-related.** (a, recommended) A new entry at the top of "Creative", in the same shape as GutMichaelBiome and Virtual Fish (screenshot, two or three lines, "Tools used:" list, link). Pro: same pattern as the other entries. Con: a reader looking for research tools may miss it. (b) A new section "Software" above "Creative". Pro: easy to spot. Con: one entry under its own heading looks thin.
 - **A3 Where it sits in the side menu.** **Answer (20 Dec, 10:16): (b), a sub-item under Projects** (a hidden toctree in `Projects/projects.rst` naming `../AgeOfAgents/index`). (a, recommended) Last in the main menu, after Projects. Pro: the four main pages keep their place. Con: least prominent. (b) Right after Projects as a sub-item of it. Con: Projects has no sub-pages today, so the menu gains a new pattern.
 - **A4 If the game's demo is not ready when this row comes up.** **Answer (20 Dec, 10:16): (b), build the page now with "demo coming soon".** The copy tool and deploy step still go in; they warn until the demo repo exists, then the next deploy copies the demo in. A small follow-up job (light mode) then swaps the note for the link and the screenshot. (a, recommended) The row waits until the demo repo has its first build. Pro: the page never shows a dead "Open the demo" link. Con: the site work waits on the game. (b) Build the page now with "demo coming soon" and add the link later. Con: a second small job later, and a page with nothing to open.
-- **Placement (approval card).** With A4 (b) the row no longer waits on the game, so nothing blocks it. (a, recommended) Right after #7, before #2: the page goes up soonest, and the speed and access rows that follow (#2-#4) then cover its screenshot and links too. Con: #2 starts about an hour later. (b) After #4, before #5. (c) Last, after #5: under ROADMAP C1 it would then also wait for #5's bee photos.
+- **Placement (approval card).** **Answer (20 Dec, 10:20): (a), right after #7, before #2.** With A4 (b) the row no longer waits on the game, so nothing blocks it. (a, recommended) Right after #7, before #2: the page goes up soonest, and the speed and access rows that follow (#2-#4) then cover its screenshot and links too. Con: #2 starts about an hour later. (b) After #4, before #5. (c) Last, after #5: under ROADMAP C1 it would then also wait for #5's bee photos.
 - **Not cards (already decided in Michael's heads-up, 20 Dec):** the page address `/AgeOfAgents/`, the demo at `/AgeOfAgents/demo/`, the game never commits to this repo, a failed copy only warns, Michael writes or approves the wording (step 1.3 drafts it; the merge waits for his yes), and the lowercase `/ageofagents/` forward (item 4, cheap, planned as yes).
 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 0 here, 0 in history (click to open)</summary>
+<summary>Done: 2 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers A1-A4 and approves row #8 | done | | | | | | 20 Dec 10:10 | 20 Dec 10:20 | | | A1 (a), A2 Software at top, A3 (b), A4 (b), right after #7 | | cards | |
+| wait: the game publishes its demo repo (name confirmed, first build in it) | dropped | | row #8 approved | | | | | | | | | | | A4 (b): not waited for; the row checks D1 and goes on either way |
 
 </details>
 
@@ -78,8 +78,8 @@ New chat, `/model opus`, `/effort high`
 
 ## Risks and notes
 
-- **Row #7 is running** and owns `deploy.yml`'s neighborhood until it is done; this plan edits that file only in step 1.2, after #7 is done (C1 order).
-- **Conflict map additions:** `index.rst` (#2, #5, #8), `Projects/projects.rst` (#2-#5, #8), `.github/workflows/deploy.yml` (#6, #8), `AGENTS.md` (#1, #3-#5, #8). Order keeps them safe; #8 writes on top of #5's Latest list and #3-#4's Projects markup.
+- **Row #7 must be done first** (C1 order); this plan edits `deploy.yml` only in step 1.2.
+- **Conflict map additions:** `index.rst` (#2, #5, #8), `Projects/projects.rst` (#2-#5, #8), `.github/workflows/deploy.yml` (#6, #8), `AGENTS.md` (#1, #3-#5, #8). Order keeps them safe; #8 runs before #2-#5, so they write on top of its Latest line, Software section and screenshot.
 - **A bad demo build goes live with the next deploy.** The site cannot check the game's output beyond "it unpacks, has `index.html`, is under the size cap"; the game owns its demo's quality.
 - **Untrusted archive.** The copy tool unpacks only regular files, refuses links and any path that leaves `AgeOfAgents/demo/`, and never runs anything from the demo.
 - **Weekly OpenAlex redeploys** also copy the latest demo, which is wanted.
@@ -124,5 +124,6 @@ New chat, `/model opus`, `/effort high`
 
 ## Progress log
 
+- 20 Dec, 10:20: approved, placed right after #7.
 - 20 Dec, 10:17: A1 (a) Latest line, A2 Software section at the top of Projects (in words), A3 (b) under Projects in the menu, A4 (b) build now with demo coming soon.
 - 20 Dec, 10:10: drafted (planning only, nothing built), from Michael's heads-up; proposed as row #8.
