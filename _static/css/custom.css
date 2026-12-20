@@ -108,3 +108,8 @@ img.about-circle,
     display: block;
     margin: 0 auto;
 }
+.swiper-caption {
+    text-align: center;
+    font-size: 0.9em;
+    margin: 0.5em 3em 2.5em;
+}
