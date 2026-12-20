@@ -4,9 +4,9 @@
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
 - **Now:** #4 done (071790f, merged by its thread); #7 live on GitHub Pages, waits only for the Read the Docs cancel (on or after 27 Dec)
-- **Next:** #5 (P04 Content refresh Stage 1) once Michael's photos are in; #7 finishes after the Read the Docs cancellation
-- **Owner waits:** two bee photos (P04); cancel Read the Docs on or after 27 Dec (P05, row #7)
-- **Updated:** 20 Dec, 11:53, row #4 done
+- **Next:** #9 (P04 Stage 2: homepage and About text), runnable once Michael sends the Flappy Poop address and confirms hello@michaelsieler.com forwards; then #5; #7 finishes after the Read the Docs cancellation
+- **Owner waits:** Flappy Poop address and the hello@ forward (P04 Stage 2, row #9); two bee photos (P04); cancel Read the Docs on or after 27 Dec (P05, row #7)
+- **Updated:** 20 Dec, 11:55, row #4 done (ran before #9, which waits on Michael); 11:36 row #9 added after #3
 
 ## Sequence
 
@@ -17,6 +17,7 @@
 | 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `tools/make_redirects.py`, `.github/workflows/deploy.yml`, `AgeOfAgents/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | done (fd7b349) |
 | 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | done (532d63d) |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `Media/presentations/`, `Publications/Presentations/OPHA_Poster2024.rst`, `_static/css/custom.css` (`.media-demo` only), `conf.py`, unused media (W3), `AGENTS.md` | done (3ef93af) |
+| 9 | P04 Content refresh Stage 2: homepage intro, tab title and About Me answers from Michael's 20 Dec draft | 2.1-2.5, Stage 2 review | #3, Flappy Poop address, hello@ forward working | opus · high | `index.rst`, `AboutMe.rst`, `_templates/layout.html` or `conf.py` (title only), `Projects/projects.rst` (one entry, if D3 (a)), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | done (071790f) |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
 
@@ -62,6 +63,7 @@
 One row is one chat (one stage per session, C6). Build rows run in order (C1). The owner changes the order, not a session (Maintenance).
 
 **Why this order**
+- #9 right after #3 (Michael, 20 Dec, 11:35): the new homepage and About text needs no photos, and #4's link previews then quote the new title and intro.
 - #8 right after #7 (Michael, 20 Dec, 10:20): the Age of Agents page goes up soonest, and #2-#4 then cover its screenshot and links.
 - #6-#7 right after #1 (Michael, 20 Dec): moving to GitHub Pages stops the Read the Docs fee soonest and fixes the final address that #4's link previews use.
 - #1 first: it fixes the one visible break (the Peer Review table), and its pull-request build check then guards every later row.
@@ -79,7 +81,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | P01 | [2026-12-20_P01_site-health.md](2026-12-20_P01_site-health.md) | approved | 1 stage | nothing (H1-H3 answered) | #1 |
 | P02 | [2026-12-20_P02_page-weight.md](2026-12-20_P02_page-weight.md) | approved | none (both stages done) | nothing (W1-W4 answered) | #2, #3 |
 | P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | none (Stage 1 done) | nothing (A1-A3 answered) | #4 |
-| P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 1 stage | two bee photos | #5 |
+| P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 2 stages | Stage 2: Flappy Poop address, hello@ forward; Stage 1: two bee photos | #9, #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | approved | 2 stages | Pages and DNS clicks; cancel Read the Docs a week after | #6, #7 |
 | P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | approved | 1 stage | nothing (A1-A4 answered); its wording at the owner's look | #8 |
 
@@ -108,7 +110,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | `Projects/projects.rst` | #2, #3, #4, #5 | order; #4 adds alt to the final markup |
 | `Publications/publications.rst` | #1 (regenerated block), #2 and #4 (Swiper markup only) | C8; the OpenAlex block is only ever changed by the script |
 | `AGENTS.md` | #1, #3, #4, #5 | each row edits only its own section |
-| `Media/images/`, `AboutMe.rst`, `index.rst` | #2, #5 | order; #5 follows #2's web-size rules |
+| `Media/images/`, `AboutMe.rst`, `index.rst` | #2, #9, #5 | order; #5 follows #2's web-size rules; #9 rewrites only the intro and three About answers, #5 only Latest and photos |
 | `.github/workflows/deploy.yml`, `index.rst`, `Projects/projects.rst` | #6 and #8; #2-#5 and #8 | order; #8 runs right after #7, and #2-#5 write on top of its lines |
 
 ## Owner decisions, by round
@@ -142,7 +144,9 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
-- 20 Dec, 11:35: fourth exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40, relayed after #3 merged): row #4 runs while #7 stays open only for the Read the Docs cancellation. #4 edits only its own lines; its Writes now include `Projects/projects.rst` demo-clip pause control (handed over by #3) and `.github/workflows/` (runs the new check); it also fixes the icon script path every page loads (pre-existing bug).
+- 20 Dec, 11:35: fourth exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40, relayed after #3 merged): row #4 runs (before #9, which waits on Michael's Flappy Poop address and email forward) while #7 stays open only for the Read the Docs cancellation. #4 edits only its own lines; its Writes now include `Projects/projects.rst` demo-clip pause control (handed over by #3) and `.github/workflows/` (runs the new check); it also fixes the icon script path every page loads (pre-existing bug).
+- 20 Dec, 11:35: P04 Stage 2 approved by Michael (card "Approve, right after videos"): row #9 runs right after #3, before #4. D1 homepage tab only ("Michael Sieler: microbiome scientist"), D2 keep Welcome!, D3 link Flappy Poop and add it to Projects, D4 hello@ address on his domain (his personal email never on the site).
+- 20 Dec, 11:30: P04 Stage 2 (homepage intro, tab title, About Me answers, from Michael's 20 Dec draft) drafted as proposed row #9, listed after #3 until Michael places it on the approval card. Folded into P04 rather than a new plan: same goal and pages. Planning only.
 - 20 Dec, 11:10: third exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40, relayed after #2 merged): row #3 runs while #7 stays open only for Michael's last look at the live site and the Read the Docs cancellation. #3 edits only its own lines; its Writes now include `Media/presentations/` and `Publications/Presentations/OPHA_Poster2024.rst` (P02 step 2.2 covers the OPHA poster page), and `_static/css/custom.css` for one new class (`.media-demo`, the demo clips).
 - 20 Dec, 10:57: second exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40, relayed after #8 merged): row #2 runs while #7 stays open only for GitHub's HTTPS certificate and the Read the Docs cancellation. #2 edits only its own lines.
 - 20 Dec, 10:42: one-time exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40): row #8 runs while #7 stays open only for GitHub's HTTPS certificate and the Read the Docs cancellation. #7's thread may still edit its own row and P05; #8 edits only its own lines.
