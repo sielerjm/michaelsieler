@@ -2,7 +2,7 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** Every page reads as current for a Geneva postdoc: Services and Career pages kept, rewritten or retired by Michael's choice, an up-to-date resume and CV, the new bee photos in place, the homepage Latest list showing the newest work, and (Stage 2) the homepage intro, tab title and About Me answers rewritten from Michael's 20 Dec draft: researcher first, side projects clearly visible.
-- **Status:** Stage 1 approved 20 Dec, 09:23 (Michael, card); Stage 2 draft, added 20 Dec 11:30 from Michael's homepage and About draft, waiting for D1-D4, his email and approval
+- **Status:** Stage 1 approved 20 Dec, 09:23 (Michael, card); Stage 2 draft, added 20 Dec 11:30 from Michael's homepage and About draft, waiting for D4 (contact address), the Flappy Poop address and approval
 - **Now:** not started
 - **Next:** Stage 2 (row #9, homepage and About text) once approved, proposed right after #3; Stage 1 (row #5) after #4, needs the two bee photos
 - **Left:** Stage 1: 6 of 6 steps, about 3 h plus Michael's writing; Stage 2: 5 steps and its review, about 1 h 50 min plus Michael's look (manual estimates)
@@ -20,7 +20,7 @@
 | 1.5 Owner's look | todo | T1 sonnet·medium | 1.1-1.4 | check/real | 15 min | | | | | | | | | |
 | 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
-| wait: owner answers D1-D4, gives the personal email and the Flappy Poop address, and approves Stage 2 | waiting | | | | | | 20 Dec 11:30 | | | | | | | cards in the planning thread; the email is not written in any plan file |
+| wait: owner answers D1-D4, gives the Flappy Poop address, and approves Stage 2 | waiting | | | | | | 20 Dec 11:30 | | | | | | | cards in the planning thread; Michael's personal email never goes on the site (11:33) |
 | 2.1 Tab title | todo | T1 sonnet·medium | approval | code | 20 min | | | | | | | | | D1 |
 | 2.2 Homepage intro | todo | T2 opus·high | 2.1 | doc | 30 min | | | | | | | | | D2, D3, D4; Michael's draft wording verbatim |
 | 2.3 About Me answers | todo | T1 sonnet·medium | 2.2 | doc | 20 min | | | | | | | | | D4 |
@@ -32,7 +32,7 @@
 
 **#9 (P04 Content refresh Stage 2: homepage and About text)**
 New chat, `/model opus`, `/effort high`
-> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #9 is not runnable. First mark row #9 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P04 content-refresh at .claude/plans/2026-12-20_P04_content-refresh.md, Stage 2 only (2.1-2.5, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Michael's draft text is in Step 2.2 and 2.3; use his words as written. His personal email is in his reply in the planning thread "Plan the homepage and About rewrite"; read it there or ask him, and write it only into the pages (never a plan, memory, commit message or PR text). Run preflight (C2), follow the Routes and the ROADMAP Conventions, keep the Card and the Progress table current, and commit by path. Run the stage review; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P04_content-refresh.md 2 must print STAGE 2 DONE (C11(b)). Merge only after Michael's yes on the look (C12), make the State commit for row #9 (C3) and republish the plans page. Stop with the plain Done / Needs you / Next lines and the next row's launch block.
+> Read CLAUDE.md, AGENTS.md and .claude/plans/ROADMAP.md first; stop if ROADMAP C1 says row #9 is not runnable. First mark row #9 running as ROADMAP C11(a) says and republish the plans page (C10). Resume plan P04 content-refresh at .claude/plans/2026-12-20_P04_content-refresh.md, Stage 2 only (2.1-2.5, gate: Stage 2 review). Read the plan's top block, then only the Reference section of the step you are on. Michael's draft text is in Step 2.2 and 2.3; use his words as written. The contact address is D4's answer; Michael's personal email never goes on the site. The Flappy Poop address is in his reply in the planning thread "Plan the homepage and About rewrite". Run preflight (C2), follow the Routes and the ROADMAP Conventions, keep the Card and the Progress table current, and commit by path. Run the stage review; python3 -I tools/check_stage_done.py .claude/plans/2026-12-20_P04_content-refresh.md 2 must print STAGE 2 DONE (C11(b)). Merge only after Michael's yes on the look (C12), make the State commit for row #9 (C3) and republish the plans page. Stop with the plain Done / Needs you / Next lines and the next row's launch block.
 
 **#5 (P04 Content refresh Stage 1)**
 New chat, `/model opus`, `/effort high`
@@ -48,8 +48,8 @@ New chat, `/model opus`, `/effort high`
 - **D1 Browser tab title.** **Wording (20 Dec 11:25, Michael): "Michael Sieler: microbiome scientist"** (he dropped "science game builder" from his draft). Scope: **Answer (20 Dec, 11:26): (a), homepage tab only.** (a, recommended) Only the homepage's tab shows the full line; other tabs stay "About Me — Michael Sieler". Pro: search results and the home tab carry the new tagline, other tabs stay short. Con: needs a small change to the page template. (b) Every tab ends in the full line. Pro: one setting. Con: long, cut-off tabs ("Publications — Michael Sieler: microbiome scientist").
 - **D2 Homepage heading.** The big heading now says "Welcome!". **Answer (20 Dec, 11:30): (b), keep "Welcome!".** (a, recommended) Change it to "Michael Sieler", so the intro's "Hi, I'm Michael Sieler…" follows the name. Pro: visitors and search engines see the name first. Con: the name then shows twice near the top. (b) Keep "Welcome!". (c) "Hi, I'm Michael" as the heading, and the intro starts at "I'm a microbiome scientist…".
 - **D3 Flappy Poop.** No page or link for it exists on the site yet. **Answer (20 Dec, 11:30): (a), link it and add a Projects entry; Michael gives the web address.** (a, recommended) Michael gives its web address; the intro links it, and the session adds a short Projects entry (name, one line, link). (b) Mention it without a link. (c) Leave it out of the intro until it has a page.
-- **D4 Which email where.** (a, recommended) The personal email replaces the University of Geneva address on the homepage and About Me only; Experience keeps the university address in its CV header. Pro: matches the draft; the CV page stays formal. Con: two addresses on the site. (b) Personal email everywhere. (c) Personal email only where the draft says, and the homepage's old "reach out" link is dropped. Note: the repo is public, so the address is visible in the page source either way.
-- **Placement** (Stage 2 approval card): (a, recommended) row #9 right after #3, before #4: it needs no files from Michael except his email, and #4's link previews then quote the new title and intro. (b) With Stage 1 at #5, which waits on the bee photos.
+- **D4 Contact address.** Michael, 20 Dec 11:33: his personal email does not go on the site. Which address the homepage and About Me show instead: (a, recommended) an address on his own domain (for example hello@michaelsieler.com) that Namecheap forwards to an inbox he picks; one-time setup by Michael at Namecheap. Pro: private inbox stays hidden, survives job changes. Con: his setup step. (b) Keep `Michael.SielerJr@UniGe.ch`. Pro: nothing to set up. Con: work mail, changes if he leaves Geneva. (c) A contact form through an outside service. Pro: no address shown. Con: another account, spam. Experience keeps the university address in its CV header either way.
+- **Placement** (Stage 2 approval card): (a, recommended) row #9 right after #3, before #4: it needs nothing from Michael but the Flappy Poop address (and, for D4 (a), the forward set up), and #4's link previews then quote the new title and intro. (b) With Stage 1 at #5, which waits on the bee photos.
 - **Placement** (approval card, Stage 1): (a, recommended) last, because it waits on your files and writing; it shares no build-critical file with #1-#4 and could run beside them if you prefer.
 
 ## Reference (below this line: agents read only the section of the step they are on)
@@ -70,7 +70,7 @@ New chat, `/model opus`, `/effort high`
 
 - **Created**: 2026-12-20, from the site survey (finding F13)
 - **Source**: Michael, 20 Dec 2026: "do a survey of the website, and build a roadmap for the project's future plans"
-- **Done when (Stage 2)**: (1) `python3 tools/build_check.py` passes; (2) the homepage and About Me text match Michael's draft word for word, with the [personal email] filled in and no brackets left; (3) the homepage tab shows "Michael Sieler: microbiome scientist" (tested 20 Dec: a `htmltitle` block override in `_templates/layout.html` gives exactly that title on the homepage and leaves About Me as "About Me — Michael Sieler"); (4) Michael has seen both pages and said yes.
+- **Done when (Stage 2)**: (1) `python3 tools/build_check.py` passes; (2) the homepage and About Me text match Michael's draft word for word, with [personal email] replaced by the D4 address and no brackets left; (3) the homepage tab shows "Michael Sieler: microbiome scientist" (tested 20 Dec: a `htmltitle` block override in `_templates/layout.html` gives exactly that title on the homepage and leaves About Me as "About Me — Michael Sieler"); (4) Michael has seen both pages and said yes.
 - **Done when (Stage 1)**: (1) `python3 tools/build_check.py` passes; (2) no built page that stays in the site mentions "Oregon State" in a present-tense offering (grep check written in 1.1); (3) the resume and CV download links resolve to the new PDFs; (4) Michael has read each changed page and said yes.
 - **Baseline commit**: the commit that closes row #4
 - **Estimates**: manual, no ledger
@@ -81,7 +81,7 @@ New chat, `/model opus`, `/effort high`
 - Moving pages to `Archive/` breaks any outside link to them; Read the Docs redirects (owner setting) or a stub page can keep old URLs alive.
 - This plan's wording is Michael's to approve; sessions draft, he decides.
 - Stage 2 runs before Stage 1 (it needs no photos). Both write `index.rst` and `AboutMe.rst`: Stage 1 later touches only Latest and the photos, so it writes on top of Stage 2's text.
-- The personal email lives only in the two pages. The repo is public, so it is still visible to anyone reading the source; spam filters, not hiding, are the defense.
+- Michael's personal email never goes on the site, in a plan, in memory or in a commit (Michael, 20 Dec 11:33). With D4 (a), check the forward delivers (Michael sends a test) before the stage merges.
 - For P03 (row #4, C7): its `og:description` and site description should come from the new intro's first sentence, and `og:title` from D1. Passed to P03's thread at its next planning step.
 
 ## Steps
@@ -99,7 +99,7 @@ New chat, `/model opus`, `/effort high`
   - "I'm a postdoctoral researcher in the Liberti Lab at the University of Geneva, where I study the gut microbiota-brain axis of honeybees and bumblebees, including how gut microbes influence when young nurse bees mature into foragers. I earned my PhD in Microbiology at Oregon State University (Sharpton Lab, 2025), modeling how the zebrafish gut microbiome responds to heat, antibiotics and parasites."
   - "Alongside research, I build things that make science playful: science games like Flappy Poop and Age of Agents, hands-on workshops in microbiome data analysis, and microbiome-themed art."
   - Bullets (`-`): "**Research:** microbiome data science, multi-omics and longitudinal statistics in R and Python. See Publications." / "**Teaching:** microbiome data workshops for the NMDC and Columbia's SHARP boot camp, and co-instructor of Microbiome Analysis at the University of Geneva. See Experience." / "**Side projects:** games and creative work where science meets play. See Projects."
-  - "Want to talk about microbiomes, teaching or science games? Email me at [personal email]."
+  - "Want to talk about microbiomes, teaching or science games? Email me at [personal email]." ([personal email] = the D4 address.)
   - Links: Liberti Lab and Sharpton Lab (existing URLs), Age of Agents → `AgeOfAgents/index.html`, Flappy Poop per D3, "Publications" / "Experience" / "Projects" → their pages (relative), the address as a `mailto:` link per D4. Keep the photo, the Latest list, the PhD video and both toctrees.
 - **Verify**: build check passes; the built homepage text matches the draft word for word (diff the rendered text against this step); every new link resolves in the built site.
 - **Commit**: `content(step 2.2): new homepage intro`
@@ -109,8 +109,8 @@ New chat, `/model opus`, `/effort high`
 - **Change**: in `AboutMe.rst`, replace the bodies of three sections with Michael's draft, as written; headings, photos and the other answers stay:
   - What do you want to do next? "I want to keep doing rigorous microbiome science and to keep making that science easier and more fun to learn. I'm most excited by work that joins the two: interactive tools, games and training that help people understand and use microbiome data."
   - What is this site for? "It's a home for my research, my teaching, and the side projects where my creativity meets science." ("research", "teaching", "side projects" link to Publications, Experience, Projects.)
-  - How can I contact you? "Email is best: [personal email]. I'm always happy to talk about microbiome research, teaching, or building science games." Keep the "You can also find me here" list.
-- **Verify**: build check passes; no `UniGe` address left on About Me if D4 is (a) or (b).
+  - How can I contact you? "Email is best: [D4 address]. I'm always happy to talk about microbiome research, teaching, or building science games." Keep the "You can also find me here" list.
+- **Verify**: build check passes; About Me and the homepage show only the D4 address.
 - **Commit**: `content(step 2.3): new About Me answers`
 
 ### Step 2.4 — Owner's look
