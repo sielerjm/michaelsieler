@@ -2,12 +2,12 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** Every page reads as current for a Geneva postdoc: Services and Career pages kept, rewritten or retired by Michael's choice, an up-to-date resume and CV, the new bee photos in place, the homepage Latest list showing the newest work, and (Stage 2) the homepage intro, tab title and About Me answers rewritten from Michael's 20 Dec draft: researcher first, side projects clearly visible.
-- **Status:** Stage 1 approved 20 Dec, 09:23 (Michael, card); Stage 2 draft, added 20 Dec 11:30 from Michael's homepage and About draft, waiting for D4 (contact address), the Flappy Poop address and approval
+- **Status:** Stage 1 approved 20 Dec, 09:23 (Michael, card); Stage 2 approved 20 Dec, 11:35 (Michael, card "Approve, right after videos"), D1-D4 answered
 - **Now:** not started
-- **Next:** Stage 2 (row #9, homepage and About text) once approved, proposed right after #3; Stage 1 (row #5) after #4, needs the two bee photos
+- **Next:** Stage 2 (row #9, homepage and About text) right after #3; needs the Flappy Poop address and the hello@ forward working; Stage 1 (row #5) after #4, needs the two bee photos
 - **Left:** Stage 1: 6 of 6 steps, about 3 h plus Michael's writing; Stage 2: 5 steps and its review, about 1 h 50 min plus Michael's look (manual estimates)
-- **Updated:** 20 Dec, 11:30, Stage 2 drafted (homepage and About text)
-- **Roadmap:** #5 (Content refresh Stage 1); #9 (Content refresh Stage 2: homepage and About text, proposed); step 1.7 dropped 20 Dec 09:36 because P05 (GitHub Pages) shortens the addresses
+- **Updated:** 20 Dec, 11:36, Stage 2 approved (row #9 after #3)
+- **Roadmap:** #5 (Content refresh Stage 1); #9 (Content refresh Stage 2: homepage and About text, right after #3); step 1.7 dropped 20 Dec 09:36 because P05 (GitHub Pages) shortens the addresses
 
 ## Progress (resume here)
 
@@ -20,7 +20,7 @@
 | 1.5 Owner's look | todo | T1 sonnet·medium | 1.1-1.4 | check/real | 15 min | | | | | | | | | |
 | 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
-| wait: owner answers D1-D4, gives the Flappy Poop address, and approves Stage 2 | waiting | | | | | | 20 Dec 11:30 | | | | | | | cards in the planning thread; Michael's personal email never goes on the site (11:33) |
+| wait: owner sends the Flappy Poop address and confirms hello@michaelsieler.com forwards (test mail arrived) | waiting | | | | | | 20 Dec 11:34 | | | | | | | Michael's reply in the planning thread; Namecheap steps given there. Personal email never on the site |
 | 2.1 Tab title | todo | T1 sonnet·medium | approval | code | 20 min | | | | | | | | | D1 |
 | 2.2 Homepage intro | todo | T2 opus·high | 2.1 | doc | 30 min | | | | | | | | | D2, D3, D4; Michael's draft wording verbatim |
 | 2.3 About Me answers | todo | T1 sonnet·medium | 2.2 | doc | 20 min | | | | | | | | | D4 |
@@ -49,7 +49,7 @@ New chat, `/model opus`, `/effort high`
 - **D2 Homepage heading.** The big heading now says "Welcome!". **Answer (20 Dec, 11:30): (b), keep "Welcome!".** (a, recommended) Change it to "Michael Sieler", so the intro's "Hi, I'm Michael Sieler…" follows the name. Pro: visitors and search engines see the name first. Con: the name then shows twice near the top. (b) Keep "Welcome!". (c) "Hi, I'm Michael" as the heading, and the intro starts at "I'm a microbiome scientist…".
 - **D3 Flappy Poop.** No page or link for it exists on the site yet. **Answer (20 Dec, 11:30): (a), link it and add a Projects entry; Michael gives the web address.** (a, recommended) Michael gives its web address; the intro links it, and the session adds a short Projects entry (name, one line, link). (b) Mention it without a link. (c) Leave it out of the intro until it has a page.
 - **D4 Contact address.** Michael, 20 Dec 11:33: his personal email does not go on the site. **Answer (20 Dec, 11:34): (a), an address on his own domain, forwarded by Namecheap (`hello@michaelsieler.com` unless he picks another alias at setup).** Which address the homepage and About Me show instead: (a, recommended) an address on his own domain (for example hello@michaelsieler.com) that Namecheap forwards to an inbox he picks; one-time setup by Michael at Namecheap. Pro: private inbox stays hidden, survives job changes. Con: his setup step. (b) Keep `Michael.SielerJr@UniGe.ch`. Pro: nothing to set up. Con: work mail, changes if he leaves Geneva. (c) A contact form through an outside service. Pro: no address shown. Con: another account, spam. Experience keeps the university address in its CV header either way.
-- **Placement** (Stage 2 approval card): (a, recommended) row #9 right after #3, before #4: it needs nothing from Michael but the Flappy Poop address (and, for D4 (a), the forward set up), and #4's link previews then quote the new title and intro. (b) With Stage 1 at #5, which waits on the bee photos.
+- **Placement** (Stage 2 approval card): **Answer (20 Dec, 11:35): (a), row #9 right after #3.** (a, recommended) row #9 right after #3, before #4: it needs nothing from Michael but the Flappy Poop address (and, for D4 (a), the forward set up), and #4's link previews then quote the new title and intro. (b) With Stage 1 at #5, which waits on the bee photos.
 - **Placement** (approval card, Stage 1): (a, recommended) last, because it waits on your files and writing; it shares no build-critical file with #1-#4 and could run beside them if you prefer.
 
 ## Reference (below this line: agents read only the section of the step they are on)
@@ -59,6 +59,7 @@ New chat, `/model opus`, `/effort high`
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers D1-D4 and approves Stage 2 | done | | | | | | 20 Dec 11:30 | 20 Dec 11:35 | | | D1 (a) homepage tab only, title "Michael Sieler: microbiome scientist"; D2 (b) keep Welcome!; D3 (a) link + Projects entry; D4 (a) own-domain address; row #9 right after #3 | | cards | |
 | 1.2 Resume and CV swap | dropped | T1 sonnet·medium | approval, files | doc | 15 min | | | | | | | | | C3 (b): keep current PDFs |
 | wait: owner answers C1-C5 and approves row #5 | done | | | | | | 20 Dec 09:16 | 20 Dec 09:23 | | | C1 (c), C2 (a), C3 (b), C4 (a), C5 shorten | | cards | |
 | wait: owner switches Read the Docs to single version and adds the redirect | dropped | | 1.4 | | | | | | | | | | | session gives exact clicks; see Step 1.7. Dropped if P05 (GitHub Pages) is approved: P05 step 1.2 shortens the addresses and Read the Docs goes away |

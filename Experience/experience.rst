@@ -174,16 +174,6 @@ Mentorship
      - 2023–2025
 
 
-Peer Review
------------
-
-.. list-table::
-   :widths: 80 20
-
-   * - Hansson, B. *et al.* (2026). "Microbial signaling coordinates group oviposition and predator defense in migratory locusts"
-     - 2026
-
-
 Awards, Honors & Fellowships
 ----------------------------
 
