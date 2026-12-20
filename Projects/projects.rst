@@ -25,6 +25,11 @@ Tools used:
 - JavaScript, Phaser and Vite (the map in the browser)
 - Claude Code (the AI agents the town keeps track of)
 
+Flappy Poop
+"""""""""""
+
+`Flappy Poop <https://sielerjm.github.io/flappy-poop/>`_ is a browser game I designed and drew: fly through the gut from the stomach to the rectum, and turn on education mode for quiz cards about the gut and its microbes.
+
 
 Research-related
 ----------------

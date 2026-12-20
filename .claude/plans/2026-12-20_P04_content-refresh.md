@@ -3,10 +3,10 @@
 
 - **Goal:** Every page reads as current for a Geneva postdoc: Services and Career pages kept, rewritten or retired by Michael's choice, an up-to-date resume and CV, the new bee photos in place, the homepage Latest list showing the newest work, and (Stage 2) the homepage intro, tab title and About Me answers rewritten from Michael's 20 Dec draft: researcher first, side projects clearly visible.
 - **Status:** Stage 1 approved 20 Dec, 09:23 (Michael, card); Stage 2 approved 20 Dec, 11:35 (Michael, card "Approve, right after videos"), D1-D4 answered
-- **Now:** not started
-- **Next:** Stage 2 (row #9, homepage and About text) right after #3; runnable now (Michael 11:48: test the hello@ forward later, at step 2.4); Stage 1 (row #5) after #4, needs the two bee photos
+- **Now:** Stage 2 done (row #9, PR 19); Stage 1 waits on the two bee photos
+- **Next:** Stage 1 (row #5) after #4, needs the two bee photos
 - **Left:** Stage 1: 6 of 6 steps, about 3 h plus Michael's writing; Stage 2: 5 steps and its review, about 1 h 50 min plus Michael's look (manual estimates)
-- **Updated:** 20 Dec, 11:36, Stage 2 approved (row #9 after #3)
+- **Updated:** 20 Dec, 11:57, Stage 2 done (Michael: "looks good")
 - **Roadmap:** #5 (Content refresh Stage 1); #9 (Content refresh Stage 2: homepage and About text, right after #3); step 1.7 dropped 20 Dec 09:36 because P05 (GitHub Pages) shortens the addresses
 
 ## Progress (resume here)
@@ -21,12 +21,12 @@
 | 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
 | wait: owner confirms hello@michaelsieler.com forwards (test mail arrived) | dropped | | | | | | 20 Dec 11:34 | 20 Dec 11:48 | | | | | | Michael 11:48: "we'll test later, keep moving"; the test moves to step 2.4 (owner's look) |
-| 2.1 Tab title | todo | T1 sonnet·medium | approval | code | 20 min | | | | | | | | | D1 |
-| 2.2 Homepage intro | todo | T2 opus·high | 2.1 | doc | 30 min | | | | | | | | | D2, D3, D4; Michael's draft wording verbatim |
-| 2.3 About Me answers | todo | T1 sonnet·medium | 2.2 | doc | 20 min | | | | | | | | | D4 |
-| 2.4 Owner's look | todo | T1 sonnet·medium | 2.1-2.3 | check/real | 15 min | | | | | | | | | merge waits for his yes (C12) |
-| 2.5 Documentation | todo | T1 doc-sync (sonnet·medium) | 2.4 | doc | 10 min | | | | | | | | | AGENTS.md email and homepage notes |
-| gate: Stage 2 review | todo | independent reviewer (fable·high), stage mode | 2.5 | gate | 15 min | | | | | | | | | |
+| 2.1 Tab title | done | T1 sonnet·medium | approval | code | 20 min | 8ec708a | 20 Dec 11:50 | 20 Dec 11:53 | | | clean | 3324afb | index tab "Michael Sieler: microbiome scientist", About Me "About Me — Michael Sieler" | D1 |
+| 2.2 Homepage intro | done | T2 opus·high | 2.1 | doc | 30 min | | 20 Dec 11:51 | 20 Dec 11:54 | | | clean | aa04112 | build check 0/0, a11y 0/0; draft wording verbatim | D2, D3, D4; Flappy Poop Projects entry (wording drafted, shown at 2.4) |
+| 2.3 About Me answers | done | T1 sonnet·medium | 2.2 | doc | 20 min | | 20 Dec 11:53 | 20 Dec 11:54 | | | clean | 7f8d338 | only hello@ address on homepage and About Me | D4 |
+| 2.4 Owner's look | done | T1 sonnet·medium | 2.1-2.3 | check/real | 15 min | | 20 Dec 11:56 | 20 Dec 11:56 | | | clean | | Michael 11:56: "looks good" (desktop and phone screenshots, Flappy Poop line) | hello@ forward test still left to Michael (11:48 "we'll test later") |
+| 2.5 Documentation | done | T1 doc-sync (sonnet·medium) | 2.4 | doc | 10 min | | 20 Dec 11:55 | 20 Dec 11:55 | | | clean | e6a1414 | AGENTS.md Email and Homepage notes match the build | done before the look; redone if wording changes |
+| gate: Stage 2 review | done | independent reviewer (fable·high), stage mode | 2.5 | gate | 15 min | | 20 Dec 11:58 | 20 Dec 12:01 | | | PASS, 1 should-fix fixed, 4 nits | 71a413a | text word for word, titles, address, links, AGENTS.md rules | homepage og:title now the D1 line; Flappy Poop wording and forward test wait on 2.4 |
 
 ### Next launch
 
