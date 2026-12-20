@@ -3,10 +3,10 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** #8 (P06 Age of Agents Stage 1) in progress; #7 open only for GitHub's HTTPS certificate; #6 done (43269b2)
+- **Now:** #8 done (PR #9, merged by its thread); #7 open only for GitHub's HTTPS certificate
 - **Next:** #7 (P05 Stage 2), which starts with Michael's Pages and DNS clicks; #2 after #6
 - **Owner waits:** merge PR #4; two bee photos (P04); Pages and DNS clicks (P05, row #7)
-- **Updated:** 20 Dec, 10:42, row #8 started (one-time C1 exception)
+- **Updated:** 20 Dec, 11:08, row #8 done
 
 ## Sequence
 
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | done (43269b2) |
 | 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed a week later | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md` | todo |
-| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `.github/workflows/deploy.yml`, `_extra/ageofagents/`, `AgeOfAgents/`, `Media/images/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | in progress |
+| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `tools/make_redirects.py`, `.github/workflows/deploy.yml`, `AgeOfAgents/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | done (fd7b349) |
 | 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
@@ -126,6 +126,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 ## Outside the program
 
 - Read the Docs settings (pull-request previews, single-version URL, redirects for retired pages) are changed by Michael in the Read the Docs dashboard; plans note where they help.
+- Age of Agents follow-up (light mode, no row): when the game publishes `sielerjm/AgeOfAgents-demo`, link `/AgeOfAgents/demo/` from the page and Projects and add the screenshot (P06 Completion summary).
 - Ideas not yet planned, for Michael to promote to a plan or drop: a short "Research" overview page for the bee work; a talks list fed from a data file; a dark-mode check of the custom CSS.
 
 ## Finished plans
