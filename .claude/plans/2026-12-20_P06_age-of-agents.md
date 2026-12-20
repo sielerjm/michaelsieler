@@ -3,10 +3,10 @@
 
 - **Goal:** `www.michaelsieler.com/AgeOfAgents/` is a normal site page that says what Age of Agents is, shows a screenshot and opens the read-only demo at `/AgeOfAgents/demo/`; the demo is copied in from the game's public demo repo at every deploy (a failed copy never stops the site from publishing), the game can start a redeploy, and the homepage, menu and Projects page all lead to it.
 - **Status:** approved 20 Dec, 10:20 (Michael, card "Approve, right after the GitHub switch")
-- **Now:** 1.1-1.5 built on PR #9; waiting for Michael's yes on the wording
-- **Next:** Stage 1 review, then merge after Michael's yes
-- **Left:** Stage 1 (1.1-1.5, owner's look, review)
-- **Updated:** 20 Dec, 10:55, built, preview with Michael
+- **Now:** Stage 1 done (PR #9); Michael said yes to the wording 20 Dec 10:47
+- **Next:** follow-up light-mode job once the game publishes its demo repo: swap "coming soon" for the "Open the demo" link and a web-size screenshot (`Media/images/AgeOfAgents__demo.png`)
+- **Left:** nothing in the plan; the follow-up light-mode job above
+- **Updated:** 20 Dec, 11:06, Stage 1 done
 - **Roadmap:** #8 (Age of Agents Stage 1), right after #7 (P05 Stage 2), before #2
 
 ## Progress (resume here)
@@ -14,12 +14,12 @@
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1.1 Demo copy tool | done | T2 opus·high | #7 done | code | 45 min | | 20 Dec 10:42 | 20 Dec 10:44 | | | clean | ad7a6b0 | real repo: skipped (absent), exit 0, site unchanged; --strict exit 1; `../` tarball refused; links left out; sample demo lands | D1: no demo repo yet (only the private game repo exists) |
-| 1.2 Deploy copies the demo in; lowercase address forwards | done | T2 opus·high | 1.1 | code | 30 min | | 20 Dec 10:44 | 20 Dec 10:45 | | | deviation | 9e678d0 | YAML parses; REDIRECTS 18/18 unchanged | forward written by fetch_demo.py after the build, not `_extra/ageofagents/` (a Mac's disk ignores case and would overwrite the page); make_redirects.py skips demo and forward (67032bb) |
+| 1.2 Deploy copies the demo in; lowercase address forwards | done | T2 opus·high | 1.1 | code | 30 min | | 20 Dec 10:44 | 20 Dec 10:45 | | | deviation | 9e678d0 | YAML parses; REDIRECTS 17/17 before and after the copy step | forward written by fetch_demo.py after the build, not `_extra/ageofagents/` (a Mac's disk ignores case and would overwrite the page); make_redirects.py skips demo and forward (67032bb) |
 | 1.3 Overview page with screenshot (draft wording) | done | T2 opus·high | 1.2 | doc | 40 min | | 20 Dec 10:45 | 20 Dec 10:48 | | | clean | f9dd796 | build check 0/0 | A4 (b): coming soon, no screenshot; wording from the game's README and website-demo plan; game repo is private, not linked |
 | 1.4 Ways in: homepage Latest, menu, Projects | done | T1 sonnet·medium | 1.3 | doc | 25 min | | 20 Dec 10:48 | 20 Dec 10:52 | | | fixed | 67032bb, cbb638f | build check 0/0; links open /AgeOfAgents/ in the built site; screenshots | subheading underline lost in the first commit, fixed after the preview shots |
-| wait: owner's look and wording yes | waiting | | 1.4 | | | | 20 Dec 10:53 | | | | | | | preview shots in project files age-of-agents-preview/; card posted |
+| wait: owner's look and wording yes | done | | 1.4 | | | | 20 Dec 10:45 | 20 Dec 10:47 | | | yes | | card "Yes, publish as shown" and "looks good" | preview shots in project files age-of-agents-preview/ |
 | 1.5 Documentation | done | T1 doc-sync (sonnet·medium) | 1.4 | doc | 15 min | | 20 Dec 10:53 | 20 Dec 10:55 | | | clean | a33280c | notes match deploy.yml and the page | done before the owner's look; independent of wording |
-| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min | | | | | | | | | |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min | | 20 Dec 10:56 | 20 Dec 11:05 | | | PASS, 4 should-fix | 5fce0aa | build check 0/0; 24 crafted tarballs, nothing written outside the demo folder | fixed: crash paths now skip, step fallback line, 5-min limit, pax sha, screenshot cap; follow-up below; Tools list placement left as approved |
 
 ### Next launch
 
@@ -56,7 +56,7 @@ New chat, `/model opus`, `/effort high`
 - **Baseline commit**: the commit that closes the row before #8
 - **Whole-suite verification**: `python3 tools/build_check.py` and `python3 tools/redirect_check.py` (from P01 and P05)
 - **Estimates**: manual, no ledger
-- **Writes**: `tools/fetch_demo.py` (new), `.github/workflows/deploy.yml`, `_extra/ageofagents/index.html` (new), `AgeOfAgents/index.rst` (new), `Media/images/AgeOfAgents__demo.png` (new, web size), `index.rst` (Latest line), `Projects/projects.rst` (Software section, menu toctree), `AGENTS.md`, `README.md`
+- **Writes**: `tools/fetch_demo.py` (new, also writes the `/ageofagents/` forward), `.github/workflows/deploy.yml`, `tools/make_redirects.py` (skips the demo), `AgeOfAgents/index.rst` (new), `Media/images/AgeOfAgents__demo.png` (later, by the follow-up job), `index.rst` (Latest line), `Projects/projects.rst` (Software section, menu toctree), `AGENTS.md`, `README.md`
 - **Open item D1, the demo repo's name** (to confirm, not a design call): the heads-up says "likely `sielerjm/AgeOfAgents-demo`". It is set in one place (`DEMO_REPO` in `deploy.yml`), so a different name is a one-line change. The row's first step checks it exists, is public and holds a built demo (`index.html` at its root, plus the screenshot file the game names).
 
 ## Audit (20 Dec, of master `0de3606`)
@@ -122,8 +122,11 @@ New chat, `/model opus`, `/effort high`
 
 ## Completion summary
 
+Stage 1 done 20 Dec (PR #9). The page, homepage line, Projects entry and menu item are live; the demo copy step skips with a warning until `sielerjm/AgeOfAgents-demo` exists. **Follow-up (light mode, no row):** when the demo repo has its first build, link `demo/` from the page and Projects, add the screenshot, and check `/AgeOfAgents/demo/` returns 200.
+
 ## Progress log
 
+- 20 Dec, 11:06: Michael said yes (card); stage review PASS, should-fix items fixed (5fce0aa); Stage 1 done.
 - 20 Dec, 10:55: 1.1-1.5 built (PR #9), preview sent; row started 10:42 under a one-time C1 exception (Michael, 10:40).
 - 20 Dec, 10:20: approved, placed right after #7.
 - 20 Dec, 10:17: A1 (a) Latest line, A2 Software section at the top of Projects (in words), A3 (b) under Projects in the menu, A4 (b) build now with demo coming soon.
