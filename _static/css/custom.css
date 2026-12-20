@@ -11,12 +11,16 @@ Purple: #7570b3
 Pink: #e7298a
 Lime: #66a61e
 
+Link text uses darker shades of the same hues so it passes WCAG AA
+(4.5:1 on white); banners and accents keep the colors above.
+Link green: #137a5c (5.3:1)
+Link orange: #b34e02 (5.2:1)
+
  */
 
 
 /* Announcement banner */
 
-@import url("sphinx-book-theme.css");
 .bd-header-announcement {
 background-color: #d95f02;  /* Orange */
 font-weight: 600;
@@ -32,7 +36,7 @@ a.download.external > code:before {
 /* Links */
 
 a.current.reference.internal {
-    color: #d95f02;  /* Orange */
+    color: #b34e02;  /* Link orange (AA) */
 }
 
 a.reference.internal {
@@ -40,15 +44,15 @@ a.reference.internal {
 }
 
 a.reference.external {
-    color: #1b9e77;  /* Green */
+    color: #137a5c;  /* Link green (AA) */
 }
 
 a:hover {
-    color: #d95f02;  /* Orange */
+    color: #b34e02;  /* Link orange (AA) */
 }
 
 a:active {
-    color: #d95f02;  /* Orange */
+    color: #b34e02;  /* Link orange (AA) */
 }
 
 
@@ -99,6 +103,30 @@ a:active {
     height: auto;
     max-width: 100%;
     max-height: 300px;
+}
+
+/* Pause / Play button under each demo clip (added by js/media-demo.js) */
+
+.media-demo-controls {
+    text-align: center;
+    margin: 0.4em 0 1em;
+}
+
+.media-demo-toggle {
+    font: inherit;
+    font-size: 0.85em;
+    color: #346BE0;
+    background: #fff;
+    border: 1px solid #346BE0;
+    border-radius: 4px;
+    padding: 0.2em 0.8em;
+    cursor: pointer;
+}
+
+.media-demo-toggle:hover,
+.media-demo-toggle:focus-visible {
+    color: #b34e02;  /* Link orange (AA) */
+    border-color: #b34e02;
 }
 
 /* Circular portraits (match About Me headshot) */

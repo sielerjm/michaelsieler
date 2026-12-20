@@ -59,10 +59,10 @@ Experimental Schematic Figure Designs
 
    <div class="swiper mySwiper">
        <div class="swiper-wrapper">
-           <div class="swiper-slide"><img src="../_static/schematics/Sieler2023__Schematic.webp"></div>
-           <div class="swiper-slide"><img src="../_static/schematics/Hammer2024__Schematic.webp"></div>
-           <div class="swiper-slide"><img src="../_static/schematics/Sieler2025__Schematic.webp"></div>
-           <div class="swiper-slide"><img src="../_static/schematics/Sieler2026__Schematic.webp"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Sieler2023__Schematic.webp" alt="Study design, Sieler 2023: zebrafish start unassigned in the nursery, move to one of three diets (Gemma, Watts, ZIRC) at 30 days, and at 129 days each diet group splits into pathogen-exposed and control fish, sampled to day 214"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Hammer2024__Schematic.webp" alt="Study design, Hammer 2024: unexposed zebrafish get an antibiotic or a control treatment, then each group splits into parasite-exposed and control fish, with fecal 16S, metabolome and histopathology sampling up to 29 days after exposure"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Sieler2025__Schematic.webp" alt="Study design, Sieler 2025: zebrafish kept at 28, 32 or 35 °C, each temperature split into parasite-exposed and control fish, with fecal and histopathology samples at days 0, 14, 21, 28 and 42 after exposure"></div>
+           <div class="swiper-slide"><img src="../_static/schematics/Sieler2026__Schematic.webp" alt="Study design, Sieler 2026: zebrafish pass through four stages, an antibiotic or control, then high or ambient temperature, then parasite or control, with fecal and gut samples from day 0 to day 60"></div>
        </div>
        <div class="swiper-pagination"></div>
        <div class="swiper-button-next"></div>
@@ -103,12 +103,12 @@ GutMichaelBiome
 
    <div class="swiper mySwiper">
        <div class="swiper-wrapper">
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/GreetingsFrom_GutMicrobiome__FINAL.webp"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EAT_FIBER.webp"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/Petridish_Hand.webp"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EatFiberTattoo.webp"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/SocraFeces__FINAL.webp"></div>
-           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/RolandTheFarter.webp"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/GreetingsFrom_GutMicrobiome__FINAL.webp" alt="GutMichaelBiome sticker styled like a vintage postcard: Greetings from your gut microbiome, remember to eat your fiber!"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EAT_FIBER.webp" alt="GutMichaelBiome sticker: an open mouth chewing broccoli between the words Eat Fiber"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/Petridish_Hand.webp" alt="GutMichaelBiome sticker: a gloved hand holding a petri dish of colorful bacterial colonies"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/EatFiberTattoo.webp" alt="GutMichaelBiome sticker: two fists with Eat Fiber tattooed across the knuckles, gripping a carrot"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/SocraFeces__FINAL.webp" alt="GutMichaelBiome sticker: Socrates sitting on a toilet atop a pedestal that reads I poop, therefore I am, SocraFeces"></div>
+           <div class="swiper-slide"><img src="../_static/gutmichaelbiome/RolandTheFarter.webp" alt="GutMichaelBiome sticker: Roland the Farter, a jester juggling vegetables while letting out a puff of gas"></div>
        </div>
        <div class="swiper-pagination"></div>
        <div class="swiper-button-next"></div>
@@ -162,6 +162,7 @@ Tools used:
 
 .. .. image:: ../Media/images/SpotifyShinyApp.png
 ..    :target: https://michael-sieler.shinyapps.io/Spotify_heatmap/
+..    :alt: Interactive heat map of Spotify song features by genre
 ..    :height: 300px
 
 .. `Spotify Genre Visualization <https://michael-sieler.shinyapps.io/Spotify_heatmap/>`_ is an interactive visualization of the Spotify dataset used in the Data Visualization course taught by Dr. Charlotte Wickham in 2020.

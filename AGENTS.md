@@ -19,6 +19,8 @@ Every merge to `master` goes live, so work reaches `master` only through a pull 
 - Build locally: `pip install -r requirements.txt`, then `make html` (output in `_build/html`).
 - Before every commit that changes a page, run `python3 tools/build_check.py`. It builds from scratch and must print `BUILD CHECK: 0 errors, 0 warnings (budget 0)`; it exits 1 on any error or on more warnings than the budget. Fix the warning rather than raising `BUDGET`.
 - The **Build check** workflow runs the same check on every pull request and push to `master`, plus a link check that only reports dead outside links. **Link report** runs every second Monday and keeps one "Broken outside links" issue current.
+- `python3 tools/a11y_check.py` (after the build) must print `A11Y CHECK: 0 images without alt, 0 contrast failures`; the Build check workflow runs it too.
+- **Link previews and sitemap:** `sphinxext-opengraph` gives every page `og:` tags at `https://www.michaelsieler.com/` with the logo card `_static/social/preview-card.png` (1200 x 630); `sphinx-sitemap` writes `sitemap.xml`, named in `_extra/robots.txt`. Preview descriptions skip images and captions (`conf.py`). `conf.py` also drops the Font Awesome files `sphinxcontrib.icon` links by their build-machine path (the theme ships Font Awesome).
 - **Deploy to GitHub Pages** builds every pull request and publishes every push to `master` (the weekly OpenAlex update calls it too, since the bot's push starts no workflows). After the build it runs `tools/make_redirects.py`, which writes a forwarding page at every old `/en/latest/<page>.html`; `python3 tools/redirect_check.py` must print `REDIRECTS: n/n pages` (`--live` checks the real site). The site's address is set in the repository's Settings > Pages (custom domain); `_extra/CNAME` repeats it.
 - **Age of Agents demo:** after the redirects, the deploy runs `tools/fetch_demo.py --repo $DEMO_REPO` (set at the top of `deploy.yml`), which copies the game's public demo repo into `_build/html/AgeOfAgents/demo/` and writes the `/ageofagents/` forward. A missing or broken demo prints `DEMO: skipped (...)` and the site still publishes. The game refreshes the demo by running this workflow on `master`. Never commit demo files here.
 - Swiper is pinned to a major version (`swiper@14`) in `conf.py`; change it on purpose, and check the carousels after.
@@ -58,12 +60,14 @@ Heading marks (underline length must be ≥ title length):
 
 Palette (ColorBrewer only; do not add colors, fonts, or themes):
 
-- Green `#1b9e77` — external links
-- Orange `#d95f02` — current/hover/active links, announcement banner
+- Green `#1b9e77` — accents; external link text uses the darker `#137a5c`
+- Orange `#d95f02` — announcement banner; current/hover/active link text uses the darker `#b34e02`
 - Purple `#7570b3`
 - Pink `#e7298a`
 - Lime `#66a61e`
 - Internal links `#346BE0`
+
+Link text must reach WCAG AA (4.5:1 on white): use the darker link shades above, never the base hues, for any text `color:` in `custom.css`.
 
 Theme: `sphinx_book_theme`, light mode, logo-only header. Shared styles live in `_static/css/custom.css`.
 
@@ -76,7 +80,7 @@ Always include `:alt:`.
 | Portraits / section photos | `.. image::` or `.. figure::` | `:align: center`, `:width: 30%` | |
 | Schematic figures | `.. figure::` | `:align: center`, `:width: 50%` | |
 | Poster detail pages | `.. image::` | `:align: center`, `:width: 90%` | `:target:` the image itself (not a hardcoded michaelsieler.com URL). A print file over about 3 MB gets a 2400 px web copy (`<name>__2400.jpg`, as OPHA has) shown and enlarged instead; ARCS (5 MB) and IUSSI (3 MB) still show their PNGs, within budget. Caption: `Click on poster to enlarge.` plus `:download:` when a PDF exists |
-| Project demos (screen recordings) | `.. raw:: html` | `.media-demo` class (300 px tall, fits a phone) | No GIFs: a WebM + MP4 pair in `_static/videos/` (about 960 px wide), `autoplay muted loop playsinline`, `poster=` a JPEG still, WebM `<source>` first |
+| Project demos (screen recordings) | `.. raw:: html` | `.media-demo` class (300 px tall, fits a phone) | No GIFs: a WebM + MP4 pair in `_static/videos/` (about 960 px wide), `autoplay muted loop playsinline`, `poster=` a JPEG still, WebM `<source>` first. `_static/js/media-demo.js` adds a Pause / Play button under each clip and holds it still for reduced-motion visitors |
 | YouTube | `.. raw:: html` | `.video-container` wrapper | |
 | Local `<video>` (posters, long clips) | `.. raw:: html` | `.media-block` class | No inline `style=`. `controls preload="none"` with a `poster=` still, no autoplay, so nothing downloads until play is pressed; WebM + MP4 `<source>`s, a few MB each |
 
@@ -85,7 +89,7 @@ Web sizes (P02, page budget 5 MB for text pages and 15 MB for Projects and poste
 - Photos: a 1600 px display copy and a 2400 px click-to-enlarge copy in `_static/photos/`, converted to sRGB, metadata stripped. Carousel art: WebP within 1600 x 800.
 - Camera and print originals are not published: they stay in git history, or in `unused-media/`, which Sphinx never copies. A file no page uses goes there (`git mv`, same path below it), not under `_static/`, which is published whole. Exception: a file under `_static/` that may be linked from outside (for example `_static/pdfs/`) stays, since moving it breaks that address.
 
-Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`, `_static/js/swiper-init.js`). Do not copy-paste Swiper `<style>`, `<link>`, or `<script>` into pages.
+Swiper carousels: put only slide markup in RST, and give every slide `<img>` a short `alt` that says what the picture shows. CSS/JS are global (`custom.css`, `_static/js/swiper-init.js`). Do not copy-paste Swiper `<style>`, `<link>`, or `<script>` into pages.
 
 ## Lists, tables, names
 

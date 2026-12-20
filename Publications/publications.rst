@@ -8,8 +8,8 @@ Publications
 
    <div class="swiper mySwiper">
        <div class="swiper-wrapper">
-           <div class="swiper-slide"><img src="../_static/pubs/Sieler2023__Diet.png"></div>
-           <div class="swiper-slide"><img src="../_static/pubs/Sieler2025__Temp.png"></div>
+           <div class="swiper-slide"><img src="../_static/pubs/Sieler2023__Diet.png" alt="Title page of Sieler et al. 2023, Animal Microbiome: Disentangling the link between zebrafish diet, gut microbiome succession, and Mycobacterium chelonae infection"></div>
+           <div class="swiper-slide"><img src="../_static/pubs/Sieler2025__Temp.png" alt="Title page of Sieler et al. 2025, Frontiers in Microbiomes: Modeling the zebrafish gut microbiome&#x27;s resistance and sensitivity to climate change and parasite infection"></div>
        </div>
        <div class="swiper-pagination"></div>
        <div class="swiper-button-next"></div>
