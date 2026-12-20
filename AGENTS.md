@@ -75,10 +75,15 @@ Always include `:alt:`.
 |---|---|---|---|
 | Portraits / section photos | `.. image::` or `.. figure::` | `:align: center`, `:width: 30%` | |
 | Schematic figures | `.. figure::` | `:align: center`, `:width: 50%` | |
-| Poster detail pages | `.. image::` | `:align: center`, `:width: 90%` | `:target:` the image itself (not a hardcoded michaelsieler.com URL). Caption: `Click on poster to enlarge.` plus `:download:` when a PDF exists |
-| Project GIFs / demos | `.. image::` | `:height: 300px` | |
+| Poster detail pages | `.. image::` | `:align: center`, `:width: 90%` | Show a 2400 px web copy (`<name>__2400.jpg`) and `:target:` that same image (not a hardcoded michaelsieler.com URL), never the print file. Caption: `Click on poster to enlarge.` plus `:download:` when a PDF exists |
+| Project demos (screen recordings) | `.. raw:: html` | `.media-demo` class (300 px tall, fits a phone) | No GIFs: a WebM + MP4 pair in `_static/videos/` (about 960 px wide), `autoplay muted loop playsinline`, `poster=` a JPEG still, WebM `<source>` first |
 | YouTube | `.. raw:: html` | `.video-container` wrapper | |
-| Local `<video>` | `.. raw:: html` | `.media-block` class | No inline `style=` |
+| Local `<video>` (posters, long clips) | `.. raw:: html` | `.media-block` class | No inline `style=`. `controls preload="none"` with a `poster=` still, no autoplay, so nothing downloads until play is pressed; WebM + MP4 `<source>`s, a few MB each |
+
+Web sizes (P02, page budget 5 MB for text pages and 15 MB for Projects and poster pages; `python3 tools/page_weight.py` checks it):
+
+- Photos: a 1600 px display copy and a 2400 px click-to-enlarge copy in `_static/photos/`, converted to sRGB, metadata stripped. Carousel art: WebP within 1600 x 800.
+- Camera and print originals are not published: they stay in git history, or in `unused-media/`, which Sphinx never copies. A file no page uses goes there (`git mv`, same path below it), not under `_static/`, which is published whole.
 
 Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`, `_static/js/swiper-init.js`). Do not copy-paste Swiper `<style>`, `<link>`, or `<script>` into pages.
 
