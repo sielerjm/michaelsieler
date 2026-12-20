@@ -5,3 +5,12 @@
   {{ super() }}
   <meta name="robots" content="noai, noimageai" />
 {% endblock %}
+
+{# Homepage tab shows the tagline; every other page keeps "<page> — Michael Sieler" (P04 D1) #}
+{%- block htmltitle %}
+  {%- if pagename == master_doc %}
+  <title>Michael Sieler: microbiome scientist</title>
+  {%- else %}
+  {{ super() }}
+  {%- endif %}
+{%- endblock %}
