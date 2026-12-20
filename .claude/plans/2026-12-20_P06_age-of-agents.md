@@ -3,22 +3,22 @@
 
 - **Goal:** `www.michaelsieler.com/AgeOfAgents/` is a normal site page that says what Age of Agents is, shows a screenshot and opens the read-only demo at `/AgeOfAgents/demo/`; the demo is copied in from the game's public demo repo at every deploy (a failed copy never stops the site from publishing), the game can start a redeploy, and the homepage, menu and Projects page all lead to it.
 - **Status:** approved 20 Dec, 10:20 (Michael, card "Approve, right after the GitHub switch")
-- **Now:** approved; nothing built
-- **Next:** row #8 launches when #7 is done (1.1 Demo copy tool)
+- **Now:** 1.1-1.5 built on PR #9; waiting for Michael's yes on the wording
+- **Next:** Stage 1 review, then merge after Michael's yes
 - **Left:** Stage 1 (1.1-1.5, owner's look, review)
-- **Updated:** 20 Dec, 10:20, approved and placed right after #7
+- **Updated:** 20 Dec, 10:55, built, preview with Michael
 - **Roadmap:** #8 (Age of Agents Stage 1), right after #7 (P05 Stage 2), before #2
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Demo copy tool | todo | T2 opus·high | #7 done | code | 45 min | | | | | | | | | |
-| 1.2 Deploy copies the demo in; lowercase address forwards | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | touches P05's deploy workflow; #7 must be done |
-| 1.3 Overview page with screenshot (draft wording) | todo | T2 opus·high | 1.2 | doc | 40 min | | | | | | | | | A3 |
-| 1.4 Ways in: homepage Latest, menu, Projects | todo | T1 sonnet·medium | 1.3 | doc | 25 min | | | | | | | | | A1, A2 |
-| wait: owner's look and wording yes | todo | | 1.4 | | | | | | | | | | | merge waits for him (C12) |
-| 1.5 Documentation | todo | T1 doc-sync (sonnet·medium) | wait: owner's look | doc | 15 min | | | | | | | | | |
+| 1.1 Demo copy tool | done | T2 opus·high | #7 done | code | 45 min | | 20 Dec 10:42 | 20 Dec 10:44 | | | clean | ad7a6b0 | real repo: skipped (absent), exit 0, site unchanged; --strict exit 1; `../` tarball refused; links left out; sample demo lands | D1: no demo repo yet (only the private game repo exists) |
+| 1.2 Deploy copies the demo in; lowercase address forwards | done | T2 opus·high | 1.1 | code | 30 min | | 20 Dec 10:44 | 20 Dec 10:45 | | | deviation | 9e678d0 | YAML parses; REDIRECTS 18/18 unchanged | forward written by fetch_demo.py after the build, not `_extra/ageofagents/` (a Mac's disk ignores case and would overwrite the page); make_redirects.py skips demo and forward (67032bb) |
+| 1.3 Overview page with screenshot (draft wording) | done | T2 opus·high | 1.2 | doc | 40 min | | 20 Dec 10:45 | 20 Dec 10:48 | | | clean | f9dd796 | build check 0/0 | A4 (b): coming soon, no screenshot; wording from the game's README and website-demo plan; game repo is private, not linked |
+| 1.4 Ways in: homepage Latest, menu, Projects | done | T1 sonnet·medium | 1.3 | doc | 25 min | | 20 Dec 10:48 | 20 Dec 10:52 | | | fixed | 67032bb, cbb638f | build check 0/0; links open /AgeOfAgents/ in the built site; screenshots | subheading underline lost in the first commit, fixed after the preview shots |
+| wait: owner's look and wording yes | waiting | | 1.4 | | | | 20 Dec 10:53 | | | | | | | preview shots in project files age-of-agents-preview/; card posted |
+| 1.5 Documentation | done | T1 doc-sync (sonnet·medium) | 1.4 | doc | 15 min | | 20 Dec 10:53 | 20 Dec 10:55 | | | clean | a33280c | notes match deploy.yml and the page | done before the owner's look; independent of wording |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.5 | gate | 15 min | | | | | | | | | |
 
 ### Next launch
@@ -124,6 +124,7 @@ New chat, `/model opus`, `/effort high`
 
 ## Progress log
 
+- 20 Dec, 10:55: 1.1-1.5 built (PR #9), preview sent; row started 10:42 under a one-time C1 exception (Michael, 10:40).
 - 20 Dec, 10:20: approved, placed right after #7.
 - 20 Dec, 10:17: A1 (a) Latest line, A2 Software section at the top of Projects (in words), A3 (b) under Projects in the menu, A4 (b) build now with demo coming soon.
 - 20 Dec, 10:10: drafted (planning only, nothing built), from Michael's heads-up; proposed as row #8.
