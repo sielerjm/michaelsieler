@@ -66,11 +66,14 @@ jobs:
       # A missing or broken demo only warns: the site still publishes.
       - name: Copy in the Age of Agents demo
         continue-on-error: true
+        timeout-minutes: 5
         run: |
-          set -o pipefail
-          python3 tools/fetch_demo.py --repo "$DEMO_REPO" | tee -a build-check.txt
-          if grep -q '^DEMO: skipped' build-check.txt; then
-            echo "::warning title=Age of Agents demo::$(grep '^DEMO:' build-check.txt)"
+          python3 tools/fetch_demo.py --repo "$DEMO_REPO" > demo.txt 2>&1 \
+            || echo "DEMO: skipped (fetch_demo.py failed)" >> demo.txt
+          grep -q '^DEMO:' demo.txt || echo "DEMO: skipped (fetch_demo.py printed no result)" >> demo.txt
+          cat demo.txt | tee -a build-check.txt
+          if grep -q '^DEMO: skipped' demo.txt; then
+            echo "::warning title=Age of Agents demo::$(grep '^DEMO:' demo.txt | tail -1)"
           fi
 
       - name: Check the built site

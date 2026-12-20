@@ -41,6 +41,7 @@ PAGE = "AgeOfAgents"
 DEMO = Path(PAGE) / "demo"
 SCREENSHOT = "AgeOfAgents__demo.png"
 CAP_BYTES = 100 * 1024 * 1024  # Pages allows 1 GB for the whole site
+SHOT_CAP = 5 * 1024 * 1024
 TIMEOUT = 60
 
 FORWARD = """<!DOCTYPE html>
@@ -108,7 +109,8 @@ def safe_members(tar):
 def top_folder(tar):
     """The archive's wrapping folder name, e.g. AgeOfAgents-demo-<sha>."""
     for m in tar.getmembers():
-        return PurePosixPath(m.name).parts[0]
+        parts = PurePosixPath(m.name).parts
+        return parts[0] if parts else ""
     return ""
 
 
@@ -141,9 +143,10 @@ def copy_demo(data, site, source):
             shutil.move(str(stage), str(dest))
     shot = dest / SCREENSHOT
     images = site / "_images"
-    if shot.is_file() and images.is_dir():
+    if shot.is_file() and images.is_dir() and shot.stat().st_size <= SHOT_CAP:
         shutil.copyfile(shot, images / SCREENSHOT)
-    sha = top.rsplit("-", 1)[-1][:7] if "-" in top else "?"
+    # GitHub records the commit in the archive's pax header.
+    sha = (tar.pax_headers.get("comment") or top.rsplit("-", 1)[-1])[:7] or "?"
     note = f", {refused} link(s) or special file(s) left out" if refused else ""
     print(f"DEMO: {len(files)} files, {total / 2**20:.1f} MB from {source}@{sha}{note}")
 
@@ -184,6 +187,9 @@ def main():
         copy_demo(data, site, args.repo)
     except Skip as e:
         print(f"DEMO: skipped ({e})")
+        return 1 if args.strict else 0
+    except Exception as e:  # a broken download or archive must never stop the deploy
+        print(f"DEMO: skipped ({type(e).__name__}: {e!r})")
         return 1 if args.strict else 0
     return 0
 
