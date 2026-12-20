@@ -3,16 +3,16 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** none in progress
-- **Next:** #1 (P01 Site health Stage 1), runnable now
+- **Now:** #1 (P01 Site health Stage 1) in progress since 20 Dec, 08:55
+- **Next:** #2 (P02 Page weight Stage 1), once P02 is approved
 - **Owner waits:** answer P02 W1-W4, P03 A1-A3, P04 C1-C5
-- **Updated:** 20 Dec, 08:30
+- **Updated:** 20 Dec, 08:55, row #1 started
 
 ## Sequence
 
 | # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | todo |
+| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | in progress |
 | 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #1, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
@@ -47,9 +47,9 @@
 
 ## Progress log
 
-- **Now:** no roadmap work open; waiting on the owner's approval.
-- **Next:** #1 launches; P02's cards (W1-W4) follow.
-- **Updated:** 20 Dec, 08:30
+- **Now:** #1 running (P01 Stage 1).
+- **Next:** P02's cards (W1-W4), then #2.
+- **Updated:** 20 Dec, 08:55
 
 ## Sequence notes
 

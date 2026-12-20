@@ -3,8 +3,8 @@
 
 - **Goal:** The site builds with no errors and a known, small set of warnings; the broken Peer Review table and PNNL entry render again; `make html` works; every pull request gets an automatic build check before it can go live.
 - **Status:** approved 20 Dec, 08:53 (Michael, card)
-- **Now:** not started
-- **Next:** `1.1` Makefile and build baseline (row #1, launching now)
+- **Now:** `1.1` Makefile and build baseline (row #1 started 20 Dec, 08:55)
+- **Next:** `1.2` and `1.3`
 - **Left:** 8 of 8 steps, about 4 h of work (manual estimate)
 - **Updated:** 20 Dec, 08:53, H1-H3 answered and plan approved
 - **Roadmap:** #1 (Site health Stage 1)
@@ -13,7 +13,7 @@
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Makefile and build baseline | todo | T1 sonnet·medium | approval | code | 20 min | | | | | | | | | |
+| 1.1 Makefile and build baseline | in progress | T1 sonnet·medium | approval | code | 20 min | 20 Dec 08:55 | | | | | | | | |
 | 1.2 Fix Experience: Peer Review table and PNNL entry | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | |
 | 1.3 Sync script writes warning-free RST | todo | T2 opus·high | 1.1 | code | 40 min | | | | | | | | | runs beside 1.2 (no shared file) |
 | 1.4 Clear template warnings (duplicate top labels, end transitions) | todo | T1 sonnet·medium | 1.2, 1.3 | code | 40 min | | | | | | | | | touches every page; H1 decides Archive |
