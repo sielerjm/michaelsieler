@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _arcs-poster2022-top:
 
 
 ARCS Event 2022
@@ -15,6 +17,8 @@ Click on poster to enlarge.
 
 ------
 
-Return to `top`_.
+Return to `top <arcs-poster2022-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

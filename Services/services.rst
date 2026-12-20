@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _services-top:
 
 
 Services
@@ -45,6 +47,8 @@ I have experience writing and editing scientific manuscripts. I can help you wit
 
 ------
 
-Return to `top`_.
+Return to `top <services-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />

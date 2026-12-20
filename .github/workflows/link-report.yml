@@ -1,0 +1,76 @@
+# Every two weeks, check the site's outside links and keep one open issue
+# ("Broken outside links") listing the dead ones. Closes the issue when all
+# links work again. Never touches the site itself.
+
+name: Link report
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # every Monday; every second week only (see first step)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run only every second week
+        id: week
+        run: |
+          # Whole weeks since 1 Jan 1970: alternates exactly, even across year ends.
+          week=$(( $(date -u +%s) / 604800 ))
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((week % 2)) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Off week: skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.week.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.week.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check outside links
+        if: steps.week.outputs.run == 'true'
+        run: |
+          pip install -r requirements.txt
+          python3 -m sphinx -b linkcheck -q . _build/linkcheck || true
+          python3 tools/link_report.py > report.md
+          python3 tools/link_report.py --count > count.txt
+          cat report.md
+
+      - name: Open, update or close the issue
+        if: steps.week.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Broken outside links
+        run: |
+          count=$(cat count.txt)
+          if [ "$count" -lt 0 ]; then
+            echo "The link check did not run; leaving the issue as it is."
+            exit 1
+          fi
+          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title \
+                   --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          {
+            cat report.md
+            echo
+            echo "_Checked $(date -u '+%Y-%m-%d %H:%M') UTC by the Link report workflow._"
+          } > body.md
+          if [ "$count" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file body.md
+            else
+              gh issue create --title "$TITLE" --body-file body.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "All outside links work again."
+          fi

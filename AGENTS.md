@@ -2,7 +2,7 @@
 
 Sphinx Book Theme personal site (`.rst` sources, Read the Docs). Match existing page patterns; do not invent a parallel layout.
 
-Do not edit `Archive/`, `_build/`, or `.venv`.
+Do not edit `Archive/`, `_build/`, or `.venv`. `Archive/` is kept in git but left out of the build (`exclude_patterns` in `conf.py`).
 
 ## Git
 
@@ -12,12 +12,19 @@ After every **major task** (a finished user request ready for the live site, not
 - Do not commit `_build/`, `.venv`, `.env`, Office lockfiles, or secrets
 - Do not force-push
 
+## Build and check
+
+- Build locally: `pip install -r requirements.txt`, then `make html` (output in `_build/html`).
+- Before every commit that changes a page, run `python3 tools/build_check.py`. It builds from scratch and must print `BUILD CHECK: 0 errors, 0 warnings (budget 0)`; it exits 1 on any error or on more warnings than the budget. Fix the warning rather than raising `BUDGET`.
+- The **Build check** workflow runs the same check on every pull request and push to `master`, plus a link check that only reports dead outside links. **Link report** runs every second Monday and keeps one "Broken outside links" issue current.
+- Swiper is pinned to a major version (`swiper@14`) in `conf.py`; change it on purpose, and check the carousels after.
+
 ## Page template
 
 Every content page except the homepage:
 
 ```rst
-.. _Top:
+.. _<page>-top:
 
 
 Page Title
@@ -27,10 +34,14 @@ Page Title
 
 ------
 
-Return to `top`_.
+Return to `top <<page>-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />
 ```
+
+`<page>` is the file name in lowercase with `_` as `-` (`experience-top`, `opha-poster2024-top`). Each label must be unique across the site. The closing rule is raw HTML because a `------` at the very end of a page is a build warning. Pages that are deliberately not in the menu (Career, Services, poster pages) start with `:orphan:` above the label.
 
 Heading marks (underline length must be ≥ title length):
 
@@ -79,8 +90,8 @@ Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`,
 
 - Internal site links: relative paths (`Publications/publications.html`, `../Experience/experience.html`), not `https://michaelsieler.com/en/latest/...`
 - Email: `mailto:Michael.SielerJr@UniGe.ch`
-- `:download:` for PDFs — CSS already adds the download icon; do not also prefix `:icon:`fas fa-download``
-- `:icon:`fas fa-download`` only on HTML poster-page links in `Publications/publications.rst`
+- `:download:` for PDFs — CSS already adds the download icon; do not also prefix `:icon:`fa-solid fa-download``
+- `:icon:`fa-solid fa-download`` only on HTML poster-page links in `Publications/publications.rst`
 - Resume section heading: `Download Resume & CV`
 
 ## Page-type notes

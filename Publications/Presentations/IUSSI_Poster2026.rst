@@ -1,4 +1,6 @@
-.. _Top:
+:orphan:
+
+.. _iussi-poster2026-top:
 
 
 IUSSI 2026
@@ -56,6 +58,8 @@ The animation is a time-lapse of that spatial split. In plain terms: the colony 
 
 ------
 
-Return to `top`_.
+Return to `top <iussi-poster2026-top_>`_.
 
-------
+.. raw:: html
+
+   <hr class="docutils" />
