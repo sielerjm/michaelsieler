@@ -49,8 +49,10 @@ The animation is a time-lapse of that spatial split. In plain terms: the colony 
 
 .. raw:: html
 
-   <video class="media-block" autoplay muted loop playsinline controls
+   <video class="media-block" controls muted loop playsinline preload="none"
+          poster="../../_static/videos/IUSSI_Poster2026_Heatmaps.poster.jpg"
           aria-label="Time-lapse occupancy heatmaps across microbiota treatments">
+     <source src="../../_static/videos/IUSSI_Poster2026_Heatmaps.webm" type="video/webm">
      <source src="../../_static/videos/IUSSI_Poster2026_Heatmaps.mp4" type="video/mp4">
      Your browser does not support the video tag.
    </video>

@@ -32,11 +32,16 @@ Research-related
 Microbiome Diversity R Shiny App
 """"""""""""""""""""""""""""""""
 
-.. image:: ../Media/gifs/MicrobiomeRshinyApp.gif
-   :target: https://michael-sieler.shinyapps.io/MicrobiomeDiversityShinyApp/
-   :align: center
-   :alt: Microbiome Diversity R Shiny App
-   :height: 300px
+.. raw:: html
+
+   <a class="media-demo-link" href="https://michael-sieler.shinyapps.io/MicrobiomeDiversityShinyApp/"
+      aria-label="Open the Microbiome Diversity R Shiny App (demo clip)">
+     <video class="media-demo" autoplay muted loop playsinline
+            poster="../_static/videos/MicrobiomeRshinyApp.poster.jpg">
+       <source src="../_static/videos/MicrobiomeRshinyApp.webm" type="video/webm">
+       <source src="../_static/videos/MicrobiomeRshinyApp.mp4" type="video/mp4">
+     </video>
+   </a>
 
 `Microbiome Diversity R Shiny App <https://michael-sieler.shinyapps.io/MicrobiomeDiversityShinyApp/>`_ is a proof-of-concept AI-powered interface that users can use to explore, analyze, and visualize microbiome data. 
 
@@ -70,8 +75,11 @@ Microbiome research experiments can be complicated involving multiple and combin
 Gut Microbiome Centered Framework
 """"""""""""""""""""""""""""""""""
 
+.. The enlarge target below exists because the OPHA poster page shows the same
+   file (Media/presentations/OPHA_Poster2024__2400.jpg); keep the two in step.
+
 .. image:: ../Media/presentations/OPHA_Poster2024__web.jpg
-   :target: ../_static/presentations/OPHA_Poster2024.png
+   :target: ../_images/OPHA_Poster2024__2400.jpg
    :align: center
    :height: 300px
    :alt: OPHA 80th Annual Conference 2024 Poster
@@ -112,11 +120,16 @@ GutMichaelBiome
 Virtual Fish
 """"""""""""
 
-.. image:: ../Media/gifs/VirtualFish-Demo.gif
-   :target: https://github.com/OSU-Edu-Games/Virtual-Fish
-   :align: center
-   :alt: Virtual Fish game demo
-   :height: 300px
+.. raw:: html
+
+   <a class="media-demo-link" href="https://github.com/OSU-Edu-Games/Virtual-Fish"
+      aria-label="Open Virtual Fish on GitHub (game demo clip)">
+     <video class="media-demo" autoplay muted loop playsinline
+            poster="../_static/videos/VirtualFish-Demo.poster.jpg">
+       <source src="../_static/videos/VirtualFish-Demo.webm" type="video/webm">
+       <source src="../_static/videos/VirtualFish-Demo.mp4" type="video/mp4">
+     </video>
+   </a>
 
 `Virtual Fish <https://github.com/OSU-Edu-Games/Virtual-Fish>`_ (GitHub) is a science communication game developed in collaboration with `Dr. Stephen Atkinson <https://microbiology.oregonstate.edu/dr-stephen-atkinson>`_ (lab website) and Austin Hammer in the department of Microbiology at Oregon State University. Virtual Fish is a tamagotchi-like game where players take care of a fish by feeding it, cleaning its tank, and administering it medicine whenever it gets an infection.
 
