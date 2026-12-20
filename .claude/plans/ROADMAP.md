@@ -3,10 +3,10 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** #4 (P03 Access and sharing Stage 1) running; #7 live on GitHub Pages, waits only for the Read the Docs cancel (on or after 27 Dec)
+- **Now:** #4 done (071790f, merged by its thread); #7 live on GitHub Pages, waits only for the Read the Docs cancel (on or after 27 Dec)
 - **Next:** #5 (P04 Content refresh Stage 1) once Michael's photos are in; #7 finishes after the Read the Docs cancellation
 - **Owner waits:** two bee photos (P04); cancel Read the Docs on or after 27 Dec (P05, row #7)
-- **Updated:** 20 Dec, 11:35, row #4 started
+- **Updated:** 20 Dec, 11:53, row #4 done
 
 ## Sequence
 
@@ -17,7 +17,7 @@
 | 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `tools/make_redirects.py`, `.github/workflows/deploy.yml`, `AgeOfAgents/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | done (fd7b349) |
 | 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | done (532d63d) |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `Media/presentations/`, `Publications/Presentations/OPHA_Poster2024.rst`, `_static/css/custom.css` (`.media-demo` only), `conf.py`, unused media (W3), `AGENTS.md` | done (3ef93af) |
-| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | in progress |
+| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | done (071790f) |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
 
 ## Progress (resume here)
@@ -78,7 +78,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | --- | --- | --- | --- | --- | --- |
 | P01 | [2026-12-20_P01_site-health.md](2026-12-20_P01_site-health.md) | approved | 1 stage | nothing (H1-H3 answered) | #1 |
 | P02 | [2026-12-20_P02_page-weight.md](2026-12-20_P02_page-weight.md) | approved | none (both stages done) | nothing (W1-W4 answered) | #2, #3 |
-| P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | 1 stage | nothing (A1-A3 answered) | #4 |
+| P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | none (Stage 1 done) | nothing (A1-A3 answered) | #4 |
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 1 stage | two bee photos | #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | approved | 2 stages | Pages and DNS clicks; cancel Read the Docs a week after | #6, #7 |
 | P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | approved | 1 stage | nothing (A1-A4 answered); its wording at the owner's look | #8 |
