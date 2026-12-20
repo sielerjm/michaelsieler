@@ -3,20 +3,21 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** none in progress; #1 done (PR #4, waiting for Michael's merge)
-- **Next:** #2 (P02 Page weight Stage 1), runnable once PR #4 is merged
-- **Owner waits:** answer P03 A1-A3, P04 C1-C5
-- **Updated:** 20 Dec, 10:10, row #1 done
+- **Now:** none in progress; P01 Stage 1 done (PR #4, waiting for Michael's merge)
+- **Next:** #6 (P05 GitHub Pages Stage 1), runnable now (built on P01's branch)
+- **Owner waits:** merge PR #4; two bee photos (P04); Pages and DNS clicks (P05, row #7)
+- **Updated:** 20 Dec, 09:36, P03-P05 approved; P05 placed after #1
 
 ## Sequence
 
 | # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | done (deea2c4) |
-| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #1, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
+| 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | todo |
+| 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed a week later | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md` | todo |
+| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
-| 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.6, Stage 1 review | #1, P04 approved, owner's files | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
+| 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
 
 ## Progress (resume here)
 
@@ -27,11 +28,15 @@
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 1 here, 0 in history (click to open)</summary>
+<summary>Done: 2 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R.1 Survey the site and bootstrap this roadmap | done | T2 opus·high | | doc/plan | 60 min | | 20 Dec 07:30 | 20 Dec 08:30 | | | clean | | build log, page-weight pass, 4 plans drafted | survey in 2026-12-20_site-survey.md |
+
+| # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | done (deea2c4) |
 
 </details>
 
@@ -48,14 +53,15 @@
 ## Progress log
 
 - **Now:** #1 done (deea2c4, PR #4 open).
-- **Next:** #2 after PR #4 merges; P03's cards (A1-A3) follow.
-- **Updated:** 20 Dec, 10:10
+- **Next:** #6 (P05 Stage 1); then #7 when Michael can do the DNS switch; #2 after #6.
+- **Updated:** 20 Dec, 09:36
 
 ## Sequence notes
 
 One row is one chat (one stage per session, C6). Build rows run in order (C1). The owner changes the order, not a session (Maintenance).
 
 **Why this order**
+- #6-#7 right after #1 (Michael, 20 Dec): moving to GitHub Pages stops the Read the Docs fee soonest and fixes the final address that #4's link previews use.
 - #1 first: it fixes the one visible break (the Peer Review table), and its pull-request build check then guards every later row.
 - #2-#3 before #4: both rewrite the carousel markup in `Projects/projects.rst` and `Publications/publications.rst`; alt text lands once, on the final files.
 - #5 last: it waits on files and wording only Michael can supply. It shares no build-critical file with #2-#4 except `Projects/projects.rst`, `AboutMe.rst` and `index.rst` (see Conflict map).
@@ -70,8 +76,9 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | --- | --- | --- | --- | --- | --- |
 | P01 | [2026-12-20_P01_site-health.md](2026-12-20_P01_site-health.md) | approved | 1 stage | nothing (H1-H3 answered) | #1 |
 | P02 | [2026-12-20_P02_page-weight.md](2026-12-20_P02_page-weight.md) | approved | 2 stages | nothing (W1-W4 answered) | #2, #3 |
-| P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | draft | 1 stage | A1-A3 | #4 |
-| P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | draft | 1 stage | C1-C5, new resume/CV PDFs, bee photos | #5 |
+| P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | approved | 1 stage | nothing (A1-A3 answered) | #4 |
+| P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 1 stage | two bee photos | #5 |
+| P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | approved | 2 stages | Pages and DNS clicks; cancel Read the Docs a week after | #6, #7 |
 
 ## Conventions (shared by every plan; they override plan-specific concurrency text)
 
@@ -126,6 +133,8 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 20 Dec, 09:36: P05 (GitHub Pages, from Michael's 09:23 ask to stop paying for Read the Docs) approved by Michael (card "Approve, right after #1"): G1 www.michaelsieler.com main, G2 forward every old address, G3 cancel a week after the switch. Rows #6-#7 added after #1; #2 now needs #6. P04 step 1.7 dropped (P05 does it).
+- 20 Dec, 09:23: P03 approved (A1 (a), A2 (b) logo only, A3 (a)) and P04 approved (C1 (c), C2 (a), C3 (b) keep PDFs, C4 (a), C5 shorten) by Michael (cards).
 - 20 Dec, 08:59: P02 approved by Michael (card): W1 (b) 5 MB / 15 MB, W2 (a), W3 (a), W4 (a).
 - 20 Dec, 08:53: P01 approved by Michael (card), H1 (a), H2 (a), H3 link check on every change (report only) and every two weeks; row #1 runnable.
 - 20 Dec, 08:43: roadmap and order #1-#5 approved by Michael (card "Approve as drafted"); rows now `todo`, each still needs its plan approved (C1).

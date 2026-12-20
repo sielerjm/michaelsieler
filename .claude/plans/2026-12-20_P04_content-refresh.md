@@ -7,7 +7,7 @@
 - **Next:** row #5 after #4; needs the two bee photos from Michael
 - **Left:** 6 of 6 steps, about 3 h of work plus Michael's writing (manual estimate)
 - **Updated:** 20 Dec, 09:23, C1-C5 answered and plan approved (ROADMAP Plans row to update after #1's State commit)
-- **Roadmap:** #5 (Content refresh Stage 1)
+- **Roadmap:** #5 (Content refresh Stage 1); step 1.7 dropped 20 Dec 09:36 because P05 (GitHub Pages) shortens the addresses
 
 ## Progress (resume here)
 
@@ -17,10 +17,8 @@
 | 1.1 Services and Career pages per C1-C2 | todo | T2 opus·high | approval | doc | 45 min | | | | | | | | | owner reviews wording |
 | 1.3 Bee photos on About Me and Projects | todo | T2 opus·high | files | doc | 30 min | | | | | | | | | P02 web-size rules apply |
 | 1.4 Homepage Latest and banner | todo | T1 sonnet·medium | 1.1 | doc | 20 min | | | | | | | | | C4, C5 |
-| wait: owner switches Read the Docs to single version and adds the redirect | waiting | | 1.4 | | | | | | | | | | | session gives exact clicks; see Step 1.7. Dropped if P05 (GitHub Pages) is approved: P05 step 1.2 shortens the addresses and Read the Docs goes away |
-| 1.7 Shorter addresses: update links and check redirects | todo | T2 opus·high | wait: Read the Docs switch | code | 30 min | | | | | | | | | dropped if P05 is approved (P05 1.2-1.3 do this on GitHub Pages) |
-| 1.5 Owner's look | todo | T1 sonnet·medium | 1.1-1.4, 1.7 | check/real | 15 min | | | | | | | | | |
-| 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5, 1.7 | doc | 15 min | | | | | | | | | |
+| 1.5 Owner's look | todo | T1 sonnet·medium | 1.1-1.4 | check/real | 15 min | | | | | | | | | |
+| 1.6 Documentation | todo | T1 doc-sync (sonnet·medium) | 1.5 | doc | 15 min | | | | | | | | | |
 | gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 15 min | | | | | | | | | |
 
 ### Next launch
@@ -41,12 +39,14 @@ New chat, `/model opus`, `/effort high`
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 2 here, 0 in history (click to open)</summary>
+<summary>Done: 4 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1.2 Resume and CV swap | dropped | T1 sonnet·medium | approval, files | doc | 15 min | | | | | | | | | C3 (b): keep current PDFs |
 | wait: owner answers C1-C5 and approves row #5 | done | | | | | | 20 Dec 09:16 | 20 Dec 09:23 | | | C1 (c), C2 (a), C3 (b), C4 (a), C5 shorten | | cards | |
+| wait: owner switches Read the Docs to single version and adds the redirect | dropped | | 1.4 | | | | | | | | | | | session gives exact clicks; see Step 1.7. Dropped if P05 (GitHub Pages) is approved: P05 step 1.2 shortens the addresses and Read the Docs goes away |
+| 1.7 Shorter addresses: update links and check redirects | dropped | T2 opus·high | wait: Read the Docs switch | code | 30 min | | | | | | | | | dropped if P05 is approved (P05 1.2-1.3 do this on GitHub Pages) |
 
 </details>
 

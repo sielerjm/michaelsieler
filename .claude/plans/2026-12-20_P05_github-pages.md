@@ -1,19 +1,18 @@
 # Plan P05: Move the site from Read the Docs to GitHub Pages
 <!-- plan-layout: card v1 -->
 
-- **Goal:** michaelsieler.com is served free from GitHub Pages over HTTPS at short addresses (`michaelsieler.com/AboutMe.html`), every old `/en/latest/...` link still lands on the right page, the weekly publications update still goes live on its own, and Michael can cancel the $5/month Read the Docs plan.
-- **Status:** draft
+- **Goal:** michaelsieler.com is served free from GitHub Pages over HTTPS at short addresses (`www.michaelsieler.com/AboutMe.html`), every old `/en/latest/...` link still lands on the right page, the weekly publications update still goes live on its own, and Michael can cancel the $5/month Read the Docs plan.
+- **Status:** approved 20 Dec, 09:36 (Michael, card)
 - **Now:** not started
-- **Next:** `wait:` Michael answers G1-G3 and approves rows #6-#7
+- **Next:** `1.1` Deploy workflow (row #6)
 - **Left:** 9 of 9 steps, about 4.5 h of work plus Michael's DNS change and a day for DNS and the certificate (manual estimate)
-- **Updated:** 20 Dec, 09:30
-- **Roadmap:** #6 (GitHub Pages Stage 1), #7 (GitHub Pages Stage 2), proposed
+- **Updated:** 20 Dec, 09:36, G1-G3 answered and plan approved, placed right after #1
+- **Roadmap:** #6 (GitHub Pages Stage 1), #7 (GitHub Pages Stage 2), after #1 and before #2
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner answers G1-G3 and approves rows #6-#7 | waiting | | | | | | 20 Dec 09:30 | | | | | | | |
 | 1.1 Deploy workflow: build and publish to GitHub Pages | todo | T2 opus·high | approval | code | 60 min | | | | | | | | | |
 | 1.2 Site files for Pages: CNAME, .nojekyll, base URL, short links | todo | T2 opus·high | 1.1 | code | 40 min | | | | | | | | | |
 | 1.3 Old-address redirects for every page | todo | T2 opus·high | 1.2 | code | 60 min | | | | | | | | | |
@@ -35,19 +34,20 @@ New chat, `/model opus`, `/effort high`
 
 ## Choices for the owner (cards, one at a time)
 
-- **G1 Which address is the main one.** (a, recommended) `michaelsieler.com` (no www); `www.michaelsieler.com` forwards to it. (b) `www.michaelsieler.com`, with the bare domain forwarding.
-- **G2 Old `/en/latest/...` links** (shared on LinkedIn, in papers, in search results). (a, recommended) A small forwarding page for every old address, so each old link opens the same page at its new address. (b) Only the homepage forwards; other old links show "page not found".
-- **G3 When to cancel Read the Docs.** (a, recommended) A week after the switch, once every page and old link is checked live; Read the Docs keeps serving as a fallback until then. (b) Right after the switch.
+- **G1 Which address is the main one.** **Answer (20 Dec, 09:29): (b), `www.michaelsieler.com` is the main address; the bare domain forwards to it.** So: `_extra/CNAME` holds `www.michaelsieler.com`, `html_baseurl` and short links use `https://www.michaelsieler.com/`, and DNS needs both the www CNAME and the apex A/AAAA records (GitHub then forwards the apex to www). (a, recommended) `michaelsieler.com` (no www); `www.michaelsieler.com` forwards to it. (b) `www.michaelsieler.com`, with the bare domain forwarding.
+- **G2 Old `/en/latest/...` links** **Answer (20 Dec, 09:29): (a), forward every old address to the same page.** (shared on LinkedIn, in papers, in search results). (a, recommended) A small forwarding page for every old address, so each old link opens the same page at its new address. (b) Only the homepage forwards; other old links show "page not found".
+- **G3 When to cancel Read the Docs.** **Answer (20 Dec, 09:31): (a), a week after the switch.** (a, recommended) A week after the switch, once every page and old link is checked live; Read the Docs keeps serving as a fallback until then. (b) Right after the switch.
 - **Placement** (approval card): (a, recommended) right after #1, before the faster-pages rows: it saves the fee soonest, and it settles the final addresses that P03's link previews and P04's address step depend on. (b) Last, after #5.
 - **Not a choice, a fact to weigh:** if the $5/month is Read the Docs' ad-free option, you could also stop paying and stay on its free plan, which shows a small ad on every page. GitHub Pages is free with no ads.
 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 0 here, 0 in history (click to open)</summary>
+<summary>Done: 1 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers G1-G3 and approves rows #6-#7 | done | | | | | | 20 Dec 09:30 | 20 Dec 09:36 | | | G1 (b) www, G2 (a), G3 (a), placed after #1 | | cards | |
 
 </details>
 
@@ -55,7 +55,7 @@ New chat, `/model opus`, `/effort high`
 
 - **Created**: 2026-12-20
 - **Source**: Michael, 20 Dec 2026: "i also wonder if I need to host my site on read the docs. I pay $5 a month, and I'd prefer not to if I can"
-- **Done when**: (1) `curl -sI https://michaelsieler.com/` returns 200 with a valid certificate and is served by GitHub (`server: GitHub.com`); (2) `python3 tools/redirect_check.py --live` prints `REDIRECTS: n/n pages`, every old `/en/latest/<page>.html` reaching `/<page>.html`; (3) a manual run of the OpenAlex workflow ends with a Pages deploy; (4) Michael has looked at the live site and said yes, and has cancelled the Read the Docs plan.
+- **Done when**: (1) `curl -sI https://www.michaelsieler.com/` returns 200, `https://michaelsieler.com/` forwards to it, with a valid certificate and is served by GitHub (`server: GitHub.com`); (2) `python3 tools/redirect_check.py --live` prints `REDIRECTS: n/n pages`, every old `/en/latest/<page>.html` reaching `/<page>.html`; (3) a manual run of the OpenAlex workflow ends with a Pages deploy; (4) Michael has looked at the live site and said yes, and has cancelled the Read the Docs plan.
 - **Baseline commit**: the commit that closes the row before #6
 - **Whole-suite verification**: `python3 tools/build_check.py` (from P01)
 - **Facts checked 20 Dec 2026**: the repo is public, so Pages is free; Pages for a custom apex domain uses A records `185.199.108.153`, `.109.153`, `.110.153`, `.111.153` (and the matching AAAA records), or a CNAME to `sielerjm.github.io` for `www`; HTTPS comes from a free certificate GitHub requests once DNS points at it ("Enforce HTTPS" box). The built site is about 212 MB, under the 1 GB Pages limit (smaller after #2-#3). Re-check GitHub's docs before giving Michael the DNS steps.
