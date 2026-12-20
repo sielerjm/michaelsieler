@@ -1,6 +1,8 @@
 # Build the site on every pull request and every push to master, the same
 # way Read the Docs does (Python 3.12, requirements.txt), and fail when the
-# build has an error or more warnings than tools/build_check.py allows.
+# build has an error or more warnings than tools/build_check.py allows,
+# or when tools/a11y_check.py finds an image without alt text or a link
+# color too faint to read.
 # A second job checks outside links and only reports them (never fails).
 
 name: Build check
@@ -36,6 +38,11 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/build_check.py | tee build-check.txt
+
+      - name: Accessibility check
+        run: |
+          set -o pipefail
+          python3 tools/a11y_check.py | tee -a build-check.txt
 
       - name: Summary
         if: always()
