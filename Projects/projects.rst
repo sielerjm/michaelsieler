@@ -6,6 +6,26 @@ Projects
 
 Below are some extra-curricular projects I have worked on that showcase how I combine art and science to communicate my research to both scientific and broader audiences.
 
+.. toctree::
+   :hidden:
+
+   ../AgeOfAgents/index
+
+Software
+--------
+
+Age of Agents
+"""""""""""""
+
+`Age of Agents <../AgeOfAgents/index.html>`_ is a game I am building that draws research work as a living town, seen from above like a city in a strategy game. Plans become districts, files become buildings, and the AI agents helping with the work are the townspeople. A read-only demo, showing this website as a town, is coming soon.
+
+Tools used:
+
+- Python (reading project files and building the town)
+- JavaScript, Phaser and Vite (the map in the browser)
+- Claude Code (the AI agents the town keeps track of)
+
+
 Research-related
 ----------------
 
