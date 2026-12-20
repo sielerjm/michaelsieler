@@ -2,18 +2,17 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** The site builds with no errors and a known, small set of warnings; the broken Peer Review table and PNNL entry render again; `make html` works; every pull request gets an automatic build check before it can go live.
-- **Status:** draft
+- **Status:** approved 20 Dec, 08:53 (Michael, card)
 - **Now:** not started
-- **Next:** `1.1` Fix the Makefile and record the build baseline
+- **Next:** `1.1` Makefile and build baseline (row #1, launching now)
 - **Left:** 8 of 8 steps, about 4 h of work (manual estimate)
-- **Updated:** 20 Dec, 08:30
+- **Updated:** 20 Dec, 08:53, H1-H3 answered and plan approved
 - **Roadmap:** #1 (Site health Stage 1)
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner answers H1-H3 and approves row #1 | waiting | | | | | | | | | | | | | |
 | 1.1 Makefile and build baseline | todo | T1 sonnet·medium | approval | code | 20 min | | | | | | | | | |
 | 1.2 Fix Experience: Peer Review table and PNNL entry | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | |
 | 1.3 Sync script writes warning-free RST | todo | T2 opus·high | 1.1 | code | 40 min | | | | | | | | | runs beside 1.2 (no shared file) |
@@ -31,18 +30,19 @@ New chat, `/model opus`, `/effort high`
 
 ## Choices for the owner (cards, one at a time)
 
-- **H1 Archive pages.** (a, recommended) Keep `Archive/` out of the build (`exclude_patterns`), since its links and images are already broken and nothing in the nav points to it; the files stay in git. (b) Keep building it and let the check ignore its warnings. (c) Delete the folder.
-- **H2 How strict is the build check.** (a, recommended) Fail on any error and on any warning above the recorded budget (aim: 0). (b) Fail on errors only; report warnings. (c) Report only, never fail.
-- **H3 External link check.** (a, recommended) Run `linkcheck` weekly with the OpenAlex job and open an issue on broken links, so a dead outside link never blocks your edits. (b) Run it on every pull request. (c) Skip it.
+- **H1 Archive pages.** **Answer (20 Dec, 08:44): (a), leave them out of the build.** (a, recommended) Keep `Archive/` out of the build (`exclude_patterns`), since its links and images are already broken and nothing in the nav points to it; the files stay in git. (b) Keep building it and let the check ignore its warnings. (c) Delete the folder.
+- **H2 How strict is the build check.** **Answer (20 Dec, 08:47): (a), fail above a warning budget.** (a, recommended) Fail on any error and on any warning above the recorded budget (aim: 0). (b) Fail on errors only; report warnings. (c) Report only, never fail.
+- **H3 External link check.** **Answer (20 Dec, 08:51, in words): "every two weeks" ... "or every change, whichever come sooner". Read as: link check on every change (pull request and push to master) as a report that never blocks, plus a scheduled run every two weeks that opens or updates one issue listing dead links.** (a, recommended) Run `linkcheck` weekly with the OpenAlex job and open an issue on broken links, so a dead outside link never blocks your edits. (b) Run it on every pull request. (c) Skip it.
 - **Placement** (approval card): (a, recommended) first in the order, because every later plan uses its build check.
 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 0 here, 0 in history (click to open)</summary>
+<summary>Done: 1 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers H1-H3 and approves row #1 | done | | | | | | 20 Dec 08:43 | 20 Dec 08:53 | | | H1 (a), H2 (a), H3 every change (report only) or every two weeks | | cards | |
 
 </details>
 
@@ -101,7 +101,7 @@ New chat, `/model opus`, `/effort high`
 
 ### Step 1.6 — Build check on every pull request
 
-- **Change**: `.github/workflows/build.yml` on `pull_request` and `push` to `master`: Python 3.12, `pip install -r requirements.txt`, `python3 tools/build_check.py`. Per H3, add `linkcheck` (weekly job or PR job).
+- **Change**: `.github/workflows/build.yml` on `pull_request` and `push` to `master`: Python 3.12, `pip install -r requirements.txt`, `python3 tools/build_check.py`. Per H3: a `linkcheck` job on every pull request and push to `master` that reports dead links in the job summary but never fails (`continue-on-error`), plus a scheduled run every two weeks (weekly cron that skips odd ISO weeks) that opens or updates one GitHub issue listing dead links.
 - **Verify**: the workflow runs on this stage's PR and passes; a deliberate broken list-table on a scratch branch makes it fail.
 - **Commit**: `ci(step 1.6): build the site on every pull request`
 

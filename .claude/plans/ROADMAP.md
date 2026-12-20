@@ -4,8 +4,8 @@
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
 - **Now:** none in progress
-- **Next:** #1 (P01 Site health Stage 1), once the roadmap and P01 are approved
-- **Owner waits:** answer P01 H1-H3, P02 W1-W4, P03 A1-A3, P04 C1-C5
+- **Next:** #1 (P01 Site health Stage 1), runnable now
+- **Owner waits:** answer P02 W1-W4, P03 A1-A3, P04 C1-C5
 - **Updated:** 20 Dec, 08:30
 
 ## Sequence
@@ -48,7 +48,7 @@
 ## Progress log
 
 - **Now:** no roadmap work open; waiting on the owner's approval.
-- **Next:** P01's cards (H1-H3), then #1 launches once P01 is approved.
+- **Next:** #1 launches; P02's cards (W1-W4) follow.
 - **Updated:** 20 Dec, 08:30
 
 ## Sequence notes
@@ -68,7 +68,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 | P | Plan | State | Left | Owner waits | Sequence rows |
 | --- | --- | --- | --- | --- | --- |
-| P01 | [2026-12-20_P01_site-health.md](2026-12-20_P01_site-health.md) | draft | 1 stage | H1-H3 | #1 |
+| P01 | [2026-12-20_P01_site-health.md](2026-12-20_P01_site-health.md) | approved | 1 stage | nothing (H1-H3 answered) | #1 |
 | P02 | [2026-12-20_P02_page-weight.md](2026-12-20_P02_page-weight.md) | draft | 2 stages | W1-W4 | #2, #3 |
 | P03 | [2026-12-20_P03_access-and-sharing.md](2026-12-20_P03_access-and-sharing.md) | draft | 1 stage | A1-A3 | #4 |
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | draft | 1 stage | C1-C5, new resume/CV PDFs, bee photos | #5 |
@@ -126,5 +126,6 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 20 Dec, 08:53: P01 approved by Michael (card), H1 (a), H2 (a), H3 link check on every change (report only) and every two weeks; row #1 runnable.
 - 20 Dec, 08:43: roadmap and order #1-#5 approved by Michael (card "Approve as drafted"); rows now `todo`, each still needs its plan approved (C1).
 - 20 Dec, 08:30: created as a draft from the site survey, with plans P01-P04 and rows #1-#5 proposed.
