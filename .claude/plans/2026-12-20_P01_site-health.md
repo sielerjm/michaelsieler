@@ -13,8 +13,8 @@
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Makefile and build baseline | in progress | T1 sonnet·medium | approval | code | 20 min | 20 Dec 08:55 | | | | | | | | |
-| 1.2 Fix Experience: Peer Review table and PNNL entry | todo | T2 opus·high | 1.1 | code | 30 min | | | | | | | | | |
+| 1.1 Makefile and build baseline | done | T1 sonnet·medium | approval | code | 20 min | 20 Dec 08:55 |  | 20 Dec 09:00 |  |  | clean |  | make html exit 0; check --budget 99 prints 2 errors, 56 warnings, exit 1 | baseline is 56 warnings, not 21: Sphinx 9.2 / docutils 0.23 report more (duplicate top labels, Archive, sphinx-icon aliases) |
+| 1.2 Fix Experience: Peer Review table and PNNL entry | in progress | T2 opus·high | 1.1 | code | 30 min |  | 20 Dec 09:00 |  |  |  |  |  |  |  |
 | 1.3 Sync script writes warning-free RST | todo | T2 opus·high | 1.1 | code | 40 min | | | | | | | | | runs beside 1.2 (no shared file) |
 | 1.4 Clear template warnings (duplicate top labels, end transitions) | todo | T1 sonnet·medium | 1.2, 1.3 | code | 40 min | | | | | | | | | touches every page; H1 decides Archive |
 | 1.5 Pin Swiper and tidy stray files | todo | T1 sonnet·medium | 1.4 | code | 20 min | | | | | | | | | |
