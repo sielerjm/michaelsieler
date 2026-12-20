@@ -5,17 +5,17 @@ As of the roadmap's Card: 20 Dec, 08:30
 
 ## Waiting on you
 
-- approve this roadmap
 - answer P01 H1-H3, P02 W1-W4, P03 A1-A3, P04 C1-C5
-- #1 Site health Stage 1
-- #2 Page weight Stage 1
-- #3 Page weight Stage 2
-- #4 Access and sharing Stage 1
-- #5 Content refresh Stage 1
 
 ## Up next, in order
 
-Nothing queued.
+| Row | Plan | What it does | Waits on |
+| --- | --- | --- | --- |
+| #1 | P01 site-health | Site health Stage 1 | roadmap and P01 approved |
+| #2 | P02 page-weight | Page weight Stage 1 | #1; P02 approved |
+| #3 | P02 page-weight | Page weight Stage 2 | #2 |
+| #4 | P03 access-and-sharing | Access and sharing Stage 1 | #3; P03 approved |
+| #5 | P04 content-refresh | Content refresh Stage 1 | #1; P04 approved; owner's files |
 
 ## Open plans
 

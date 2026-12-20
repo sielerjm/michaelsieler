@@ -2,21 +2,21 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10), starting from the 20 Dec 2026 site survey.
-- **Status:** draft
+- **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
 - **Now:** none in progress
 - **Next:** #1 (P01 Site health Stage 1), once the roadmap and P01 are approved
-- **Owner waits:** approve this roadmap; answer P01 H1-H3, P02 W1-W4, P03 A1-A3, P04 C1-C5
+- **Owner waits:** answer P01 H1-H3, P02 W1-W4, P03 A1-A3, P04 C1-C5
 - **Updated:** 20 Dec, 08:30
 
 ## Sequence
 
 | # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | proposed |
-| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #1, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | proposed |
-| 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | proposed |
-| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | proposed |
-| 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.6, Stage 1 review | #1, P04 approved, owner's files | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | proposed |
+| 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | todo |
+| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #1, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | todo |
+| 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `conf.py`, unused media (W3), `AGENTS.md` | todo |
+| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `tools/a11y_check.py`, `AGENTS.md` | todo |
+| 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.6, Stage 1 review | #1, P04 approved, owner's files | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
 
 ## Progress (resume here)
 
@@ -38,7 +38,7 @@
 ## Plan facts
 
 - **Created**: 20 Dec 2026 (with the first plans, snapshot `a37b8d1`)
-- **Status**: draft
+- **Status**: approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
 - **What it decides**: the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C10, which override plan-specific concurrency text).
 - **What it does not decide**: the steps, checks and owner questions inside each plan. Those stay in the plan files.
 - **Ids**: Convention ids are C1-C10, cited as "ROADMAP C3". Plan-local ids (1.1, H1, W2) are different things.
@@ -48,7 +48,7 @@
 ## Progress log
 
 - **Now:** no roadmap work open; waiting on the owner's approval.
-- **Next:** on approval, rows #1-#5 go from `proposed` to `todo` and #1 launches.
+- **Next:** P01's cards (H1-H3), then #1 launches once P01 is approved.
 - **Updated:** 20 Dec, 08:30
 
 ## Sequence notes
@@ -126,4 +126,5 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 20 Dec, 08:43: roadmap and order #1-#5 approved by Michael (card "Approve as drafted"); rows now `todo`, each still needs its plan approved (C1).
 - 20 Dec, 08:30: created as a draft from the site survey, with plans P01-P04 and rows #1-#5 proposed.
