@@ -102,7 +102,7 @@ Swiper carousels: put only slide markup in RST, and give every slide `<img>` a s
 ## Links and downloads
 
 - Internal site links: relative paths (`Publications/publications.html`, `../Experience/experience.html`), not full `https://www.michaelsieler.com/...` addresses
-- Email: `mailto:Michael.SielerJr@UniGe.ch`
+- Email: the homepage and About Me show `mailto:hello@michaelsieler.com` (forwarded at Namecheap); the Experience CV header keeps `Michael.SielerJr@UniGe.ch`. Never put Michael's personal address on the site, in commits or in notes
 - `:download:` for PDFs — CSS already adds the download icon; do not also prefix `:icon:`fa-solid fa-download``
 - `:icon:`fa-solid fa-download`` only on HTML poster-page links in `Publications/publications.rst`
 - Resume section heading: `Download Resume & CV`
@@ -115,4 +115,4 @@ Swiper carousels: put only slide markup in RST, and give every slide `<img>` a s
 - **Projects:** `:height: 300px` images, `.media-demo` demo clips; Swiper for multi-image sets; "Tools used:" hyphen lists
 - **Presentations:** poster template above (90% image, click-to-enlarge, optional PDF)
 - **Age of Agents:** `AgeOfAgents/index.rst` (label `ageofagents-top`), in the menu through the hidden toctree in `Projects/projects.rst`. `AgeOfAgents/demo/` is copied in at deploy and never built or edited here; its screenshot, once the demo exists, is committed at web size as `Media/images/AgeOfAgents__demo.png` and the deploy swaps in the demo's newer copy. Do not link the game's own repository (private).
-- **Homepage:** unique `#` title, 30% photo, hidden toctrees — do not add Career/Services to the nav unless asked
+- **Homepage:** unique `#` title ("Welcome!"), 30% photo, hidden toctrees; its browser tab alone reads "Michael Sieler: microbiome scientist" (`htmltitle` block in `_templates/layout.html`), other tabs stay `<page> — Michael Sieler` — do not add Career/Services to the nav unless asked
