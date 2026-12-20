@@ -2,18 +2,17 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** Every image has alt text, link colors meet the WCAG AA contrast for text, and sharing a page on LinkedIn or Slack shows a title, a description and an image; search engines get a sitemap.
-- **Status:** draft
+- **Status:** approved 20 Dec, 09:10 (Michael, card)
 - **Now:** not started
 - **Next:** `1.1` Alt text for every carousel image
 - **Left:** 6 of 6 steps, about 3 h of work (manual estimate)
-- **Updated:** 20 Dec, 08:30
+- **Updated:** 20 Dec, 09:10, A1-A3 answered and plan approved (ROADMAP Plans row to update after #1's State commit)
 - **Roadmap:** #4 (Access and sharing Stage 1)
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner answers A1-A3 and approves row #4 | waiting | | | | | | | | | | | | | |
 | 1.1 Alt text for every carousel image | todo | T2 opus·high | approval | code | 30 min | | | | | | | | | owner checks the wording |
 | 1.2 Link colors that pass AA | todo | T3 opus·high | approval | code/ui | 45 min | | | | | | | | | A1 decides; design judgment stays with the owner |
 | 1.3 Link previews (OpenGraph) and a sitemap | todo | T2 opus·high | approval | code | 45 min | | | | | | | | | runs beside 1.1 (no shared file) |
@@ -30,18 +29,19 @@ New chat, `/model opus`, `/effort high`
 
 ## Choices for the owner (cards, one at a time)
 
-- **A1 Link colors.** The palette in `AGENTS.md` is a house rule, so this is yours. (a, recommended) Keep the ColorBrewer hues but use darker shades for link text only (e.g. green `#137a5c`, orange `#b34e02`), which pass 4.5:1; banners and accents keep today's colors. (b) Underline every link and keep the colors (underline makes color contrast less critical, but the text itself still reads faint). (c) Leave the colors.
-- **A2 Preview image.** (a, recommended) One site-wide card image (logo plus name) and the page's first image where it has one. (b) The logo only. (c) Your headshot.
-- **A3 Sitemap.** (a, recommended) Add `sphinx-sitemap` and list it in `robots.txt`, which keeps the AI opt-out as it is. (b) No sitemap.
+- **A1 Link colors.** **Answer (20 Dec, 09:02): (a), darker shades for link text only.** The palette in `AGENTS.md` is a house rule, so this is yours. (a, recommended) Keep the ColorBrewer hues but use darker shades for link text only (e.g. green `#137a5c`, orange `#b34e02`), which pass 4.5:1; banners and accents keep today's colors. (b) Underline every link and keep the colors (underline makes color contrast less critical, but the text itself still reads faint). (c) Leave the colors.
+- **A2 Preview image.** **Answer (20 Dec, 09:03): (b), the logo only, on every page.** (a, recommended) One site-wide card image (logo plus name) and the page's first image where it has one. (b) The logo only. (c) Your headshot.
+- **A3 Sitemap.** **Answer (20 Dec, 09:10): (a), add a sitemap.** (a, recommended) Add `sphinx-sitemap` and list it in `robots.txt`, which keeps the AI opt-out as it is. (b) No sitemap.
 - **Placement** (approval card): (a, recommended) after #3, because #2-#3 rewrite the same carousel markup and this plan's alt text lands on the final files. (b) Before #2, then #2 keeps the alt text when it resizes.
 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 0 here, 0 in history (click to open)</summary>
+<summary>Done: 1 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| wait: owner answers A1-A3 and approves row #4 | done | | | | | | 20 Dec 09:02 | 20 Dec 09:10 | | | A1 (a), A2 (b), A3 (a) | | cards | |
 
 </details>
 
