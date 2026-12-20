@@ -108,7 +108,7 @@ html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "https://www.michaels
 ogp_site_url = "https://www.michaelsieler.com/"
 ogp_site_name = "Michael Sieler"
 ogp_image = "https://www.michaelsieler.com/_static/social/preview-card.png"
-ogp_image_alt = "Michael Sieler logo: the letters M.S. on circuit lines, ringed by Research, Projects, Blog"
+ogp_image_alt = "Michael Sieler logo: the letters M.S. on circuit lines, ringed by Research, Projects, Blog and MichaelSieler.com"
 ogp_type = "website"
 ogp_social_cards = {"enable": False}
 ogp_custom_meta_tags = [
@@ -117,7 +117,11 @@ ogp_custom_meta_tags = [
 
 # The sitemap lists every page at the live address; robots.txt points to it.
 sitemap_url_scheme = "{link}"
-sitemap_excludes = ["search.html", "genindex.html", "Publications/openalex.html"]
+# Pages kept out of the menu on purpose (Career, Services) stay out of it too.
+sitemap_excludes = [
+    "search.html", "genindex.html", "Publications/openalex.html",
+    "Career/*", "Services/*",
+]
 
 # Signal generative-AI crawlers not to use page content for training
 html_meta = {
@@ -165,18 +169,25 @@ def _drop_icon_files(app, pagename, templatename, context, doctree):
             ]
 
 
-# Link-preview descriptions: skip images and captions, so a preview starts with
-# the page's first sentence rather than a photo's alt text ("Photo of Michael")
-# or "Click on poster to enlarge."
+# Link-preview descriptions: skip images, captions and the poster pages'
+# "Click on poster to enlarge." and "Return to top." lines, so a preview starts with the page's
+# first sentence rather than a photo's alt text ("Photo of Michael").
+# This reaches into the extension's private parser; if a later version
+# changes it, previews fall back to the extension's own text.
 def _skip_images_in_descriptions():
-    from docutils import nodes
-    from sphinxext.opengraph import _description_parser as dp
-
-    visit = dp.DescriptionParser.dispatch_visit
+    try:
+        from docutils import nodes
+        from sphinxext.opengraph import _description_parser as dp
+        visit = dp.DescriptionParser.dispatch_visit
+    except (ImportError, AttributeError):
+        return
 
     def dispatch_visit(self, node):
-        if not self.stop and isinstance(node, (nodes.image, nodes.caption, nodes.legend)):
-            raise nodes.SkipNode
+        if not self.stop:
+            if isinstance(node, (nodes.image, nodes.caption, nodes.legend)):
+                raise nodes.SkipNode
+            if isinstance(node, nodes.paragraph) and node.astext().startswith(("Click on poster", "Return to top")):
+                raise nodes.SkipNode
         return visit(self, node)
 
     dp.DescriptionParser.dispatch_visit = dispatch_visit

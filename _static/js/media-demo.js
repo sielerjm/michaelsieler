@@ -19,9 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         function show() {
             var playing = !video.paused;
-            button.textContent = playing ? "\u23F8\uFE0E Pause clip" : "\u25B6\uFE0E Play clip";
-            button.setAttribute("aria-pressed", playing ? "false" : "true");
-            button.setAttribute("aria-label", playing ? "Pause the demo clip" : "Play the demo clip");
+            button.innerHTML = playing
+                ? '<span aria-hidden="true">\u23F8\uFE0E</span> Pause clip'
+                : '<span aria-hidden="true">\u25B6\uFE0E</span> Play clip';
         }
 
         if (reduce) {
@@ -31,7 +31,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         button.addEventListener("click", function () {
             if (video.paused) {
-                video.play();
+                var started = video.play();
+                if (started && started.catch) {
+                    started.catch(function () {});
+                }
             } else {
                 video.pause();
             }

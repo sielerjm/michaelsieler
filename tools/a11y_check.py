@@ -56,11 +56,15 @@ def contrast_on_white(hex_color):
 
 
 def css_text_colors(css):
-    """Yield (selector, color) for every `color: #hex` declaration."""
+    """Yield (selector, value) for every `color:` declaration in a rule
+    that sets no background of its own (text on the white page)."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
-        for color in re.findall(r"(?<![-\w])color\s*:\s*(#[0-9a-fA-F]{3,6})\b", body):
-            yield " ".join(selector.split()), color
+        if re.search(r"(?<![-\w])background(-color)?\s*:", body, re.I) and not re.search(
+                r"(?<![-\w])background(-color)?\s*:\s*(#fff(fff)?|white)\b", body, re.I):
+            continue
+        for value in re.findall(r"(?<![-\w])color\s*:\s*([^;]+)", body, re.I):
+            yield " ".join(selector.split()), value.strip()
 
 
 def main():
@@ -87,7 +91,14 @@ def main():
             images += 1
 
     failures = 0
-    for selector, color in css_text_colors(Path(args.css).read_text(encoding="utf-8")):
+    for selector, value in css_text_colors(Path(args.css).read_text(encoding="utf-8")):
+        m = re.fullmatch(r"(#(?:[0-9a-fA-F]{3}){1,2})(?:[0-9a-fA-F]{2})?\s*(!important)?", value)
+        if not m:
+            if value.lower() not in ("inherit", "currentcolor", "initial", "unset"):
+                print(f"cannot check: {selector} color: {value} (use a #hex color)")
+                failures += 1
+            continue
+        color = m.group(1)
         ratio = contrast_on_white(color)
         if ratio < MIN_RATIO:
             print(f"low contrast: {selector} {color} {ratio:.2f}:1 (needs {MIN_RATIO}:1)")
