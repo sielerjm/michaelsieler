@@ -20,6 +20,7 @@ Every merge to `master` goes live, so work reaches `master` only through a pull 
 - Before every commit that changes a page, run `python3 tools/build_check.py`. It builds from scratch and must print `BUILD CHECK: 0 errors, 0 warnings (budget 0)`; it exits 1 on any error or on more warnings than the budget. Fix the warning rather than raising `BUDGET`.
 - The **Build check** workflow runs the same check on every pull request and push to `master`, plus a link check that only reports dead outside links. **Link report** runs every second Monday and keeps one "Broken outside links" issue current.
 - **Deploy to GitHub Pages** builds every pull request and publishes every push to `master` (the weekly OpenAlex update calls it too, since the bot's push starts no workflows). After the build it runs `tools/make_redirects.py`, which writes a forwarding page at every old `/en/latest/<page>.html`; `python3 tools/redirect_check.py` must print `REDIRECTS: n/n pages` (`--live` checks the real site). The site's address is set in the repository's Settings > Pages (custom domain); `_extra/CNAME` repeats it.
+- **Age of Agents demo:** after the redirects, the deploy runs `tools/fetch_demo.py --repo $DEMO_REPO` (set at the top of `deploy.yml`), which copies the game's public demo repo into `_build/html/AgeOfAgents/demo/` and writes the `/ageofagents/` forward. A missing or broken demo prints `DEMO: skipped (...)` and the site still publishes. The game refreshes the demo by running this workflow on `master`. Never commit demo files here.
 - Swiper is pinned to a major version (`swiper@14`) in `conf.py`; change it on purpose, and check the carousels after.
 
 ## Page template
@@ -104,4 +105,5 @@ Swiper carousels: put only slide markup in RST. CSS/JS are global (`custom.css`,
 - **OpenAlex stub:** `Publications/openalex.rst` is an orphan redirect to the live Publications page; do not add it to the homepage toctree.
 - **Projects:** `:height: 300px` media; Swiper for multi-image sets; "Tools used:" hyphen lists
 - **Presentations:** poster template above (90% image, click-to-enlarge, optional PDF)
+- **Age of Agents:** `AgeOfAgents/index.rst` (label `ageofagents-top`), in the menu through the hidden toctree in `Projects/projects.rst`. `AgeOfAgents/demo/` is copied in at deploy and never built or edited here; its screenshot, once the demo exists, is committed at web size as `Media/images/AgeOfAgents__demo.png` and the deploy swaps in the demo's newer copy. Do not link the game's own repository (private).
 - **Homepage:** unique `#` title, 30% photo, hidden toctrees — do not add Career/Services to the nav unless asked
