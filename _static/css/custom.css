@@ -21,7 +21,6 @@ Link orange: #b34e02 (5.2:1)
 
 /* Announcement banner */
 
-@import url("sphinx-book-theme.css");
 .bd-header-announcement {
 background-color: #d95f02;  /* Orange */
 font-weight: 600;
@@ -104,6 +103,30 @@ a:active {
     height: auto;
     max-width: 100%;
     max-height: 300px;
+}
+
+/* Pause / Play button under each demo clip (added by js/media-demo.js) */
+
+.media-demo-controls {
+    text-align: center;
+    margin: 0.4em 0 1em;
+}
+
+.media-demo-toggle {
+    font: inherit;
+    font-size: 0.85em;
+    color: #346BE0;
+    background: #fff;
+    border: 1px solid #346BE0;
+    border-radius: 4px;
+    padding: 0.2em 0.8em;
+    cursor: pointer;
+}
+
+.media-demo-toggle:hover,
+.media-demo-toggle:focus-visible {
+    color: #b34e02;  /* Link orange (AA) */
+    border-color: #b34e02;
 }
 
 /* Circular portraits (match About Me headshot) */

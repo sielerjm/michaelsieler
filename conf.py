@@ -135,6 +135,7 @@ html_js_files = [
     'https://cdn.jsdelivr.net/npm/swiper@14/swiper-bundle.min.js',
     'js/swiper-init.js',
     'js/sidebar-toggles.js',
+    'js/media-demo.js',
 ]
 
 # -- Favicon -----------------------------------------------------------------
