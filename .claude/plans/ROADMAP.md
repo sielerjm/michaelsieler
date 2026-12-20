@@ -4,7 +4,7 @@
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
 - **Now:** #2 done (532d63d, PR #10, merged by its thread); #7 open only for GitHub's HTTPS certificate
-- **Next:** #7 (P05 Stage 2), which starts with Michael's Pages and DNS clicks; #2 after #6
+- **Next:** #3 (P02 Page weight Stage 2); #7 finishes when GitHub issues the HTTPS certificate
 - **Owner waits:** merge PR #4; two bee photos (P04); Pages and DNS clicks (P05, row #7)
 - **Updated:** 20 Dec, 11:09, row #2 done
 
