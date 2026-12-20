@@ -96,15 +96,11 @@ html_static_path = ['_static']
 # CNAME (the site's address) and .nojekyll (serve _static/ as it is).
 html_extra_path = ['_extra']
 
-# The site's address, used for canonical links. www.michaelsieler.com is the
-# main address (GitHub Pages). While Read the Docs still builds the site, it
-# keeps its own address so canonical links never point at a page not yet served.
-import os
-html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "https://www.michaelsieler.com/")
+# The site's address, used for canonical links (GitHub Pages).
+html_baseurl = "https://www.michaelsieler.com/"
 
 # -- Link previews (sphinxext-opengraph) and sitemap (sphinx-sitemap) --------
-# Previews always name the live address, even while Read the Docs still builds
-# a copy. The card image is the logo on a white 1200 x 630 card (P03 A2).
+# Previews name the live address. The card image is the logo on a white 1200 x 630 card (P03 A2).
 ogp_site_url = "https://www.michaelsieler.com/"
 ogp_site_name = "Michael Sieler"
 ogp_image = "https://www.michaelsieler.com/_static/social/preview-card.png"

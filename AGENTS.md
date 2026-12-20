@@ -1,6 +1,6 @@
 # Agent instructions — michaelsieler.com
 
-Sphinx Book Theme personal site (`.rst` sources, published by GitHub Pages at `www.michaelsieler.com`; Read the Docs serves it until the DNS switch). Match existing page patterns; do not invent a parallel layout.
+Sphinx Book Theme personal site (`.rst` sources, published by GitHub Pages at `www.michaelsieler.com`). Match existing page patterns; do not invent a parallel layout.
 
 Do not edit `Archive/`, `_build/`, or `.venv`. `Archive/` is kept in git but left out of the build (`exclude_patterns` in `conf.py`).
 
