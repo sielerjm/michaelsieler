@@ -3,7 +3,7 @@
 
 - **Goal:** Every main page loads in a few megabytes on a phone instead of up to 55 MB: photos resized for the web, GIF demos turned into short videos, the poster video no longer autoplaying 58 MB, and unused media out of the published site.
 - **Status:** approved 20 Dec, 08:59 (Michael, card)
-- **Now:** Stage 2 running (row #3); 2.1-2.2 done
+- **Now:** Stage 2 running (row #3); 2.1-2.3 done
 - **Next:** row #3, `2.1` GIF demos to looping video
 - **Left:** 4 of 9 steps (Stage 2), about 2.5 h of work (manual estimate)
 - **Updated:** 20 Dec, 11:08, Stage 1 done, Michael approved the look
@@ -15,7 +15,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2.1 GIF demos to looping video | done | T2 opus·high | Stage 1 | code | 45 min | | 20 Dec 11:10 | 20 Dec 11:20 | 10 min | | clean | | Projects 23.8 -> 5.3 MB; both clips play muted and looping in headless Chromium at 390 px and 1280 px (WebM picked, MP4 fallback); build check 0/0; ffmpeg 6.1.1 | 2 GIFs (19.5 MB) to 960 px WebM + MP4 (1.9 MB all) with JPEG still; small `.media-demo` class in `custom.css` (300 px tall like the carousels, fits a phone); GIFs move out in 2.3 |
 | 2.2 IUSSI poster video: smaller, no autoplay download | done | T2 opus·high | Stage 1 | code | 40 min | | 20 Dec 11:20 | 20 Dec 11:35 | 15 min | | clean | | IUSSI page 8.0 -> 6.2 MB with no video bytes until play is pressed, then the WebM plays (headless Chromium, 390 px); OPHA 15.1 -> 3.3 MB; `PAGE WEIGHT: 9/9`; build check 0/0 | W4: 58 MB video to 900 px WebM (4.4 MB) + MP4 (4.8 MB), still frame, `preload="none"`, no autoplay; WebM added because Chromium without H.264 skipped the MP4. OPHA: 2400 px sRGB JPEG (0.7 MB) shown and enlarged (W2) |
-| 2.3 Unused media out of the published site | todo | T2 opus·high | 2.1, 2.2 | code | 40 min | | | | | | | | | W3 decides; safety check |
+| 2.3 Unused media out of the published site | done | T2 opus·high | 2.1, 2.2 | code | 40 min | | 20 Dec 11:35 | 20 Dec 11:45 | 10 min | | clean | | reference scan before and after: no page, template, CSS or JS names a moved file; build check 0/0; built folder 178 -> 86 MB; `REDIRECTS: 18/18`; `PAGE WEIGHT: 9/9` | W3 (a): 19 files (about 82 MB) `git mv`'d to `unused-media/` (paths mirrored, README, in `exclude_patterns`); the 12.5 MB `_static/presentations/` copy of the OPHA print PNG removed (same bytes as the moved one) and the Projects poster now enlarges to the 2400 px copy. Kept on purpose: 4 images only `Archive/` uses (Archive rule) and the ARCS and OPHA poster PDFs (AGENTS.md's poster template offers PDF downloads) |
 | 2.4 Documentation and final page-weight report | todo | T1 doc-sync (sonnet·medium) | 2.3 | doc | 20 min | | | | | | | | | |
 | gate: Stage 2 review | todo | independent reviewer (fable·high), stage mode | 2.4 | gate | 15 min | | | | | | | | | |
 

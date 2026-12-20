@@ -75,7 +75,7 @@ Gut Microbiome Centered Framework
 """"""""""""""""""""""""""""""""""
 
 .. image:: ../Media/presentations/OPHA_Poster2024__web.jpg
-   :target: ../_static/presentations/OPHA_Poster2024.png
+   :target: ../_images/OPHA_Poster2024__2400.jpg
    :align: center
    :height: 300px
    :alt: OPHA 80th Annual Conference 2024 Poster
