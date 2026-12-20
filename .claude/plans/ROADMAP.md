@@ -90,7 +90,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 - **C6 Routing and launches.** One stage per chat. Every launch block names the model and effort. Every subagent is launched with its model named.
 - **C7 No cross-plan edits.** A finding about a file another plan owns is passed to that plan, which handles it in its own next planning step.
 - **C8 Protected content.** Never hand-edit between the `OPENALEX:START` and `OPENALEX:END` markers in `Publications/publications.rst` (the weekly bot owns it; change `scripts/sync_openalex_publications.py` instead). Never edit `Archive/` or `_build/` except where a plan's approved choice moves a page into `Archive/`. Never commit `_build/`, `.venv`, `.env` or secrets. `AGENTS.md`'s palette, fonts and theme change only on an owner's card.
-- **C9 Branches, merges and the plans page.** Build rows work on a branch and open a pull request to `master`; Michael merges (Read the Docs publishes `master` at once, so a merge is a release). This overrides `AGENTS.md`'s "push to master" for roadmap rows. Republish the plans page at every stage start and stop with `python3 tools/publish_plans.py`, then publish `out/plans/index.html` as a new version of the plans-page artifact (slug `4fccb67e-9f00-4281-b925-fd32ee150d87`, also in project memory).
+- **C9 Branches, merges and the plans page.** Build rows work on a branch and open a pull request to `master`. Since 20 Dec 09:38 (Michael: "yeah go for it"), each row's thread merges its own pull request (merge commit) once the build check and the stage review pass, and the next runnable row launches on its own; Michael is asked only for design calls and steps that need his hands (DNS, photos). Every merge to `master` goes live at once. This overrides `AGENTS.md`'s "push to master" for roadmap rows. Republish the plans page at every stage start and stop with `python3 tools/publish_plans.py`, then publish `out/plans/index.html` as a new version of the plans-page artifact (slug `4fccb67e-9f00-4281-b925-fd32ee150d87`, also in project memory).
 - **C10 Efficient stages.** (a) Steps marked `runs beside <id> (no shared file)` may run together; the supervising chat commits them in step order. (b) Each step runs only the checks it touches; the whole build check runs at preflight and before the stage review. (c) A chat reads the plan's top block, the Conventions and only its own step's Reference section, never the whole plan.
 
 ## Conflict map
@@ -133,6 +133,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 20 Dec, 09:38: C9 changed on Michael's word ("yeah go for it"): threads merge their own PRs after checks and review; rows auto-launch.
 - 20 Dec, 09:36: P05 (GitHub Pages, from Michael's 09:23 ask to stop paying for Read the Docs) approved by Michael (card "Approve, right after #1"): G1 www.michaelsieler.com main, G2 forward every old address, G3 cancel a week after the switch. Rows #6-#7 added after #1; #2 now needs #6. P04 step 1.7 dropped (P05 does it).
 - 20 Dec, 09:23: P03 approved (A1 (a), A2 (b) logo only, A3 (a)) and P04 approved (C1 (c), C2 (a), C3 (b) keep PDFs, C4 (a), C5 shorten) by Michael (cards).
 - 20 Dec, 08:59: P02 approved by Michael (card): W1 (b) 5 MB / 15 MB, W2 (a), W3 (a), W4 (a).
