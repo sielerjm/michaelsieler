@@ -6,7 +6,7 @@
 - **Now:** `1.5` Owner's look (review passed)
 - **Next:** merge, after Michael's yes
 - **Left:** 1 of 6 steps, Michael's look
-- **Updated:** 23 Dec, 20:06, review passed
+- **Updated:** 23 Dec, 20:03, review passed
 - **Roadmap:** #10 (One-page Age of Agents Stage 1), before #5
 
 ## Progress (resume here)
@@ -48,7 +48,7 @@ Mockups: project files, `age-of-agents-preview/one-page-plan/` (the `v2-` files 
 | 1.3 Ways in: homepage and Projects links | done | T2 opus·high | 1.2 | doc | 5 min |  | 23 Dec 19:50 | 23 Dec 19:51 |  |  | clean | 1918a95 | no link to `demo/` in `index.rst` or `Projects/projects.rst`; build check 0/0 | sentence reads "On its page you can walk through a town built from my CV." |
 | 1.4 Browser check of the town frame | done | T2 opus·high | 1.1-1.3 | check | 5 min |  | 23 Dec 19:43 | 23 Dec 19:52 |  |  | clean | 63752a7 | `TOWN CHECK: 20/20` | written before 1.1, so committed with it |
 | 1.6 Documentation | done | T2 opus·high | 1.5 | doc | 5 min |  | 23 Dec 19:52 | 23 Dec 19:53 |  |  | clean | 1ed3e7d | notes match the page, script and check | done before the look; independent of wording |
-| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.6 | gate | 5 min |  | 23 Dec 19:55 | 23 Dec 20:06 |  |  | PASS with fixes: 2 should-fix, 8 nits | ab9fd65 | `TOWN CHECK: 24/24`, build check 0/0 | all fixed; Safari's pinch is only imitated in the check, not tried on a Mac |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.6 | gate | 5 min |  | 23 Dec 19:55 | 23 Dec 20:02 |  |  | PASS with fixes: 2 should-fix, 8 nits | ab9fd65 | `TOWN CHECK: 24/24`, build check 0/0 | all fixed; Safari's pinch is only imitated in the check, not tried on a Mac |
 
 </details>
 
