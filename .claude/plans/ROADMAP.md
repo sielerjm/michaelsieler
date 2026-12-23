@@ -3,10 +3,10 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** #7 done (P05 GitHub Pages Stage 2, 20 Dec): live on GitHub Pages over HTTPS, Read the Docs cancelled and its config removed; #9 done (1de1289, PR 19)
-- **Next:** #5 (needs the two bee photos)
+- **Now:** nothing building; P07 one-page Age of Agents approved 23 Dec
+- **Next:** #10 (One-page Age of Agents), then #5 (needs the two bee photos)
 - **Owner waits:** two bee photos (P04, row #5); test mail to hello@michaelsieler.com
-- **Updated:** 20 Dec, 12:40, row #7 done
+- **Updated:** 23 Dec, 19:36, #10 approved, before #5
 
 ## Sequence
 
@@ -19,6 +19,7 @@
 | 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `Media/presentations/`, `Publications/Presentations/OPHA_Poster2024.rst`, `_static/css/custom.css` (`.media-demo` only), `conf.py`, unused media (W3), `AGENTS.md` | done (3ef93af) |
 | 9 | P04 Content refresh Stage 2: homepage intro, tab title and About Me answers from Michael's 20 Dec draft | 2.1-2.5, Stage 2 review | #3 | opus · high | `index.rst`, `AboutMe.rst`, `_templates/layout.html` or `conf.py` (title only), `Projects/projects.rst` (one entry, if D3 (a)), `AGENTS.md` | done (1de1289) |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | done (071790f) |
+| 10 | P07 One-page Age of Agents Stage 1: a carousel of four real CV-town places that opens the playable town in the page, links to one page | 1.1-1.6, Stage 1 review | P07 approved (done 23 Dec) | opus · high | `AgeOfAgents/index.rst`, `_static/js/town-frame.js`, `_static/css/custom.css` (`.aoa-*` only), `conf.py` (one script line), `tools/town_check.py`, `Media/images/AgeOfAgents__<place>.webp`, `unused-media/`, `index.rst` (Latest line), `Projects/projects.rst` (Age of Agents entry), `AGENTS.md` | todo |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
 
 ## Progress (resume here)
@@ -63,6 +64,7 @@
 One row is one chat (one stage per session, C6). Build rows run in order (C1). The owner changes the order, not a session (Maintenance).
 
 **Why this order**
+- #10 before #5 (Michael, 23 Dec, 19:35): nothing blocks it, while #5 waits on the bee photos.
 - #9 right after #3 (Michael, 20 Dec, 11:35): the new homepage and About text needs no photos, and #4's link previews then quote the new title and intro.
 - #8 right after #7 (Michael, 20 Dec, 10:20): the Age of Agents page goes up soonest, and #2-#4 then cover its screenshot and links.
 - #6-#7 right after #1 (Michael, 20 Dec): moving to GitHub Pages stops the Read the Docs fee soonest and fixes the final address that #4's link previews use.
@@ -84,6 +86,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 2 stages | Stage 2: hello@ test at his look; Stage 1: two bee photos | #9, #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | done | 0 stages | nothing | #6, #7 |
 | P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | approved | 1 stage | nothing (A1-A4 answered); its wording at the owner's look | #8 |
+| P07 | [2026-12-23_P07_one-page-town.md](2026-12-23_P07_one-page-town.md) | approved | 1 stage | nothing (B1-B3 answered); its look and wording at step 1.5 | #10 |
 
 ## Conventions (shared by every plan; they override plan-specific concurrency text)
 
@@ -112,6 +115,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | `AGENTS.md` | #1, #3, #4, #5 | each row edits only its own section |
 | `Media/images/`, `AboutMe.rst`, `index.rst` | #2, #9, #5 | order; #5 follows #2's web-size rules; #9 rewrites only the intro and three About answers, #5 only Latest and photos |
 | `.github/workflows/deploy.yml`, `index.rst`, `Projects/projects.rst` | #6 and #8; #2-#5 and #8 | order; #8 runs right after #7, and #2-#5 write on top of its lines |
+| `index.rst`, `Projects/projects.rst`, `conf.py`, `AGENTS.md` | #5 and #10 | order; #10 edits only the Age of Agents lines and adds one script line |
 
 ## Owner decisions, by round
 
@@ -143,6 +147,8 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 23 Dec, 19:35: P07 approved by Michael (card "Approve, build it next"): row #10 runs before #5. B1 opens in the page when pressed, B2 a carousel of four real places in the CV town (his words, 19:20), B3 this order.
+- 23 Dec, 05:12: P07 one-page Age of Agents (Michael, 23 Dec: "I don't think the description and the demo should be separate parts of the website") drafted and audited; proposed as row #10, listed last until Michael places it. Recommended before #5, which waits on photos. Planning only.
 - 20 Dec, 12:40: row #7 done. Michael cancelled Read the Docs the same day instead of a week later (G3 changed on his call, 12:23).
 - 20 Dec, 11:35: fourth exception to C1 on Michael's word ("can we move forward with the other plans/tasks", 10:40, relayed after #3 merged): row #4 runs (before #9, which waits on Michael's Flappy Poop address and email forward) while #7 stays open only for the Read the Docs cancellation. #4 edits only its own lines; its Writes now include `Projects/projects.rst` demo-clip pause control (handed over by #3) and `.github/workflows/` (runs the new check); it also fixes the icon script path every page loads (pre-existing bug).
 - 20 Dec, 11:35: P04 Stage 2 approved by Michael (card "Approve, right after videos"): row #9 runs right after #3, before #4. D1 homepage tab only ("Michael Sieler: microbiome scientist"), D2 keep Welcome!, D3 link Flappy Poop and add it to Projects, D4 hello@ address on his domain (his personal email never on the site).
