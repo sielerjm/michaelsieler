@@ -50,7 +50,15 @@ The game is in an early, pre-release stage.
 Demo
 ----
 
-A read-only demo is coming soon. It will show this website as a town: About Me, Experience, Publications and Projects as districts, every building linked to its real page, and the site's own to-do list as construction in progress.
+`Open the demo <demo/>`_ to walk through my CV as a town. Each part of the CV is a street, and each job, degree, paper and award is a building or a landmark. Click one to read about it and follow its link to the real page on this site. My projects are in the Creative Quarter. The demo is a read-only snapshot, so nothing you click changes anything.
+
+.. figure:: ../Media/images/AgeOfAgents__demo.png
+   :alt: Isometric map of the demo town. A road runs from a dock and a stone town hall past streets labeled Education, Research Appointments, Publications, Teaching and Mentorship, Skills and Service to a green Creative Quarter of projects.
+   :align: center
+   :width: 90%
+   :target: demo/
+
+   Click the picture to open the demo (about 9 MB).
 
 Tools used:
 
