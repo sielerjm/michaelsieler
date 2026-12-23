@@ -50,6 +50,8 @@
         var problem = town.querySelector(".aoa-problem");
         var frame = null;      // the open (or loading) town
         var opener = null;     // the button that opened it
+        var place = "";        // where it opens
+        var words = "";        // that button's own words, back when it is done
         var inline = false;    // opened inside the page, not straight to full
         var full = false;
         var grown = 1;         // how much "Fill the window" enlarged the map
@@ -59,22 +61,20 @@
 
         function open(link) {
             if (frame) {
+                if (!frame.classList.contains("is-shown")) {
+                    settle();
+                    claim(link);  // another place, pressed while it loads
+                }
                 return;
             }
-            var place = link.getAttribute("data-place");
-            var button = town.querySelector('.aoa-enter[data-place="' + place + '"]') || link;
-            var label = button.querySelector(".aoa-label");
-            var words = label.textContent;
             var started = Date.now();
             var loadedAt = 0;
             var mine = document.createElement("iframe");
 
-            opener = button;
+            claim(link);
             frame = mine;
             inline = !matches(FULL_ONLY);
             problem.textContent = "";
-            label.textContent = "Loading the town\u2026";
-            button.setAttribute("aria-busy", "true");
             mine.className = "aoa-frame" + (inline ? "" : " is-full");
             mine.title = "My CV as a town";
             mine.src = link.href;
@@ -83,16 +83,11 @@
             });
             town.appendChild(mine);
 
-            function settle() {
-                label.textContent = words;
-                button.removeAttribute("aria-busy");
-            }
-
             (function wait() {
                 var now = Date.now();
                 if (ready(mine)) {
                     settle();
-                    show(place);
+                    show();
                 } else if (loadedAt ? !isTown(mine) || now - loadedAt > READY_LIMIT
                                     : now - started > LOAD_LIMIT) {
                     settle();
@@ -102,6 +97,20 @@
                     setTimeout(wait, 100);
                 }
             })();
+        }
+
+        function claim(link) {
+            place = link.getAttribute("data-place");
+            opener = town.querySelector('.aoa-enter[data-place="' + place + '"]') || link;
+            var label = opener.querySelector(".aoa-label");
+            words = label.textContent;
+            label.textContent = "Loading the town\u2026";
+            opener.setAttribute("aria-busy", "true");
+        }
+
+        function settle() {
+            opener.querySelector(".aoa-label").textContent = words;
+            opener.removeAttribute("aria-busy");
         }
 
         // A missing demo answers with the site's "not found" page, which has no aoa.
@@ -117,7 +126,7 @@
             return isTown(f) && !!f.contentWindow.aoa.ready;
         }
 
-        function show(place) {
+        function show() {
             var win = frame.contentWindow;
             var doc = win.document;
             var style = doc.createElement("style");
@@ -126,23 +135,35 @@
             doc.documentElement.classList.toggle("aoa-inline", inline);
             win.addEventListener("wheel", onWheel, { capture: true, passive: true });
             win.addEventListener("click", onClick, true);
+            if (!matches("(pointer: coarse)")) {
+                pinchInSafari(win);
+            }
             win.addEventListener("keydown", onKey, true);
             nameWayBack(doc);
-            goTo(win, place);
+            goTo(win);
+            var here = stillHere();
 
             town.classList.add("is-open");
             closedNote.hidden = true;
             openNote.hidden = !inline;
             frame.classList.add("is-shown");
-            if (inline) {
-                bringIntoView();
-            } else {
+            if (!inline) {
                 enterFull();
+            } else if (here) {
+                bringIntoView();
+                win.focus();
             }
-            win.focus();
         }
 
-        function goTo(win, place) {
+        // False if they moved on down the page while it loaded.
+        function stillHere() {
+            var at = document.activeElement;
+            var box = town.getBoundingClientRect();
+            return (!at || at === document.body || town.contains(at)) &&
+                box.bottom > 0 && box.top < window.innerHeight;
+        }
+
+        function goTo(win) {
             var spot = PLACES[place];
             try {
                 var on = win.aoa.scene.hits.filter(function (hit) {
@@ -184,11 +205,36 @@
         // ---- Inside the frame ---------------------------------------------
 
         // In the page a plain wheel scrolls the page; with Ctrl or Command, or
-        // a trackpad pinch (which browsers send as Ctrl + wheel), it zooms.
+        // a trackpad pinch (which most browsers send as Ctrl + wheel), it zooms.
         function onWheel(event) {
             if (!full && !event.ctrlKey && !event.metaKey) {
                 event.stopPropagation();
             }
+        }
+
+        // Safari on a Mac sends a pinch as its own gesture events and would zoom
+        // the whole page, so pass it to the map as Ctrl + wheel.
+        function pinchInSafari(win) {
+            var last = 1;
+            win.addEventListener("gesturestart", function (event) {
+                event.preventDefault();
+                last = 1;
+            }, { passive: false });
+            win.addEventListener("gesturechange", function (event) {
+                event.preventDefault();
+                var map = win.document.querySelector("#game canvas");
+                if (map && event.scale > 0) {
+                    map.dispatchEvent(new win.WheelEvent("wheel", {
+                        deltaY: -1000 * Math.log(event.scale / last),
+                        clientX: event.clientX,
+                        clientY: event.clientY,
+                        ctrlKey: true,
+                        bubbles: true,
+                        cancelable: true
+                    }));
+                    last = event.scale;
+                }
+            }, { passive: false });
         }
 
         function onClick(event) {
@@ -359,7 +405,6 @@
         // ---- Wiring -------------------------------------------------------
 
         town.querySelectorAll("a[data-place]").forEach(function (link) {
-            link.setAttribute("role", "button");
             link.addEventListener("click", function (event) {
                 if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
                     event.shiftKey || event.altKey) {
@@ -368,6 +413,9 @@
                 event.preventDefault();
                 open(link);
             });
+        });
+        town.querySelectorAll(".aoa-enter").forEach(function (link) {
+            link.setAttribute("role", "button");
             link.addEventListener("keydown", function (event) {
                 if (event.key === " ") {
                     event.preventDefault();
@@ -378,9 +426,19 @@
         fill.addEventListener("click", enterFull);
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape" && full) {
-                askToLeaveFull();
+                // Focus slipped out of the town: put it back and pass the key on.
+                var win = frame.contentWindow;
+                win.focus();
+                win.document.body.dispatchEvent(new win.KeyboardEvent("keydown", {
+                    key: "Escape", code: "Escape", bubbles: true, cancelable: true
+                }));
             }
         });
+        // Back from a link followed in the full window: the page is new and the
+        // town closed, so step off the entry that stood for it.
+        if (history.state && history.state.aoaTown) {
+            history.back();
+        }
         window.addEventListener("popstate", function (event) {
             var wanted = !!(event.state && event.state.aoaTown);
             if (full && !wanted) {

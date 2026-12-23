@@ -354,6 +354,70 @@ def phone_trip(new):
                 f"button says {name!r}, back to the same picture {back}")
 
 
+def second_press_wins(new):
+    v = new(**LAPTOP)
+    v.context.route("**/AgeOfAgents/demo/**", lambda route: (v.page.wait_for_timeout(1500), route.continue_()))
+    v.press("town-hall")
+    v.press("research")
+    labels = {p: v.page.locator(f'.aoa-enter[data-place="{p}"] .aoa-label').inner_text()
+              for p in ("town-hall", "research")}
+    v.page.wait_for_selector(".aoa-frame.is-shown", timeout=OPEN_LIMIT)
+    seen = v.view("research")
+    ok = labels["town-hall"] == "Walk in here" and labels["research"].startswith("Loading") and \
+        seen["inside"] == seen["on"] > 0
+    return ok, f"buttons said {labels}, opened with {seen['inside']} of {seen['on']} research buildings in view"
+
+
+def narrowed_window(new):
+    v = new(**LAPTOP)
+    v.open("town-hall")
+    v.page.set_viewport_size({"width": 500, "height": 800})
+    v.page.wait_for_timeout(500)
+    town, button = v.box(".aoa-frame"), v.box(".aoa-fill")
+    end = town["y"] + town["height"]
+    return button["y"] >= end, f"town ends at {end:.0f} px, its caption's button starts at {button['y']:.0f}"
+
+
+def behind_full_window(new):
+    v = new(**LAPTOP)
+    v.open("town-hall")
+    v.page.locator(".aoa-fill").click()
+    v.page.wait_for_timeout(500)
+    reachable = v.page.evaluate("""() => [...document.querySelectorAll('a[href], button, input')]
+        .filter(e => !e.closest('[inert]') && e.checkVisibility()).length""")
+    v.page.evaluate("document.activeElement.blur()")
+    open_popup(v)
+    v.page.evaluate("document.body.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))")
+    v.page.wait_for_timeout(300)
+    popup_first = v.is_full() and not v.town.locator("#info").is_visible()
+    v.page.go_back()
+    v.page.wait_for_timeout(500)
+    closed = not v.is_full()
+    v.page.go_forward()
+    v.page.wait_for_timeout(500)
+    ok = reachable == 0 and popup_first and closed and v.is_full()
+    return ok, (f"{reachable} links or buttons reachable behind it, Escape from outside closes the popup first "
+                f"{popup_first}, Back closes {closed}, Forward reopens {v.is_full()}")
+
+
+def safari_pinch(new):
+    v = new(**LAPTOP)
+    v.open("publications")
+    before = v.view()["zoom"]
+    prevented = v.town.evaluate("""() => {
+        const send = (type, scale) => {
+            const e = new Event(type, {bubbles: true, cancelable: true});
+            Object.assign(e, {scale, clientX: 395, clientY: 300});
+            document.querySelector('#game canvas').dispatchEvent(e);
+            return e.defaultPrevented;
+        };
+        return [send('gesturestart', 1), send('gesturechange', 1.1), send('gesturechange', 1.2)].every(Boolean);
+    }""")
+    v.page.wait_for_timeout(300)
+    after = v.view()["zoom"]
+    return prevented and 1.15 < after / before < 1.25, f"imitated pinch by 1.2: zoom {before:.2f} -> {after:.2f}"
+
+
 def missing_demo(new):
     v = new(demo=False, **LAPTOP)
     v.press("research")
@@ -381,6 +445,10 @@ CHECKS = [
     ("full window, back by Escape", full_window("Escape")),
     ("full window, back by the browser", full_window("browser")),
     ("phone: whole screen and back", phone_trip),
+    ("a second press while loading wins", second_press_wins),
+    ("narrowing the window keeps the caption clear", narrowed_window),
+    ("nothing behind the full window", behind_full_window),
+    ("a Safari pinch zooms the map", safari_pinch),
     ("a missing demo brings the carousel back", missing_demo),
 ]
 

@@ -161,7 +161,7 @@ img.about-circle,
 /* (.aoa-town in front of a class: the carousel's own styles load after these) */
 
 .aoa-town.swiper {
-    --aoa-height: clamp(400px, calc(100vh - 20rem), 527px);
+    --aoa-height: clamp(min(400px, 100vh - 2rem), calc(100vh - 20rem), 527px);
     position: relative;
     margin: 1.5rem 0 2rem;
     --swiper-navigation-top-offset: calc((var(--aoa-height) - 58px) / 2);  /* arrows midway up the picture */
@@ -271,6 +271,11 @@ a.aoa-enter:focus-visible,
     font-weight: 600;
 }
 
+html[data-theme="dark"] .aoa-town {
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+}
+
 /* The town itself: invisible until its map is drawn, then over the slides */
 
 .aoa-frame {
@@ -336,6 +341,10 @@ html.aoa-locked {
 @media (max-width: 600px) {
     .aoa-town .aoa-slide {
         height: auto;  /* every slide as tall as the tallest */
+    }
+
+    .aoa-town.is-open .aoa-slide {
+        height: var(--aoa-height);  /* opened wide, then narrowed: keep the town's room */
     }
 
     .aoa-picture {
