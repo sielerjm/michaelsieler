@@ -155,3 +155,216 @@ img.about-circle,
     font-size: 0.9em;
     margin: 0.5em 3em 2.5em;
 }
+
+/* Age of Agents: the carousel of places that opens the town (js/town-frame.js) */
+
+/* (.aoa-town in front of a class: the carousel's own styles load after these) */
+
+.aoa-town.swiper {
+    --aoa-height: clamp(min(400px, 100vh - 2rem), calc(100vh - 20rem), 527px);
+    position: relative;
+    margin: 1.5rem 0 2rem;
+    --swiper-navigation-top-offset: calc((var(--aoa-height) - 58px) / 2);  /* arrows midway up the picture */
+}
+
+.aoa-town .aoa-slide {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: var(--aoa-height);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.aoa-picture {
+    display: block;
+    flex: 1;
+    min-height: 0;
+}
+
+.aoa-town .aoa-picture img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+.aoa-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 58px;
+    padding: 6px 10px 6px 16px;
+    background: var(--pst-color-background, #fff);
+}
+
+.aoa-strip p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+a.aoa-enter,
+a.aoa-enter:visited {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 4px;
+    background: #346BE0;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a.aoa-enter:hover,
+a.aoa-enter:focus-visible {
+    background: #b34e02;  /* Link orange (AA) */
+    color: #fff;
+    text-decoration: none;
+}
+
+a.aoa-enter:focus-visible,
+.aoa-fill:focus-visible {
+    outline: 3px solid #b34e02;
+    outline-offset: 2px;
+}
+
+/* The site's own arrows, outlined in white so they show on the map */
+
+.aoa-town .swiper-button-prev,
+.aoa-town .swiper-button-next {
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff);
+}
+
+/* Dots and caption under the frame; as tall open as closed, so nothing below moves */
+
+.aoa-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 4.5rem;
+    padding-top: 0.6rem;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.aoa-foot p {
+    margin: 0;
+}
+
+.aoa-town .swiper-pagination {
+    position: static;
+    margin-bottom: 0.4rem;
+}
+
+.aoa-open-note .aoa-fill {
+    margin-left: 0.6em;
+    padding: 0.4em 0.9em;
+    font-size: 1em;
+}
+
+.aoa-problem:not(:empty) {
+    margin-top: 0.3rem;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .aoa-town {
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.4;
+}
+
+/* The town itself: invisible until its map is drawn, then over the slides */
+
+.aoa-frame {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--aoa-height);
+    border: 0;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms;
+}
+
+.aoa-frame.is-shown {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.aoa-frame.is-full {
+    position: fixed;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+}
+
+.aoa-town.is-open .swiper-wrapper,
+.aoa-town.is-open .swiper-button-prev,
+.aoa-town.is-open .swiper-button-next {
+    visibility: hidden;
+}
+
+.aoa-town.is-open .swiper-pagination {
+    display: none;
+}
+
+.aoa-town.swiper.is-full {
+    z-index: 2000;  /* over the site's header */
+}
+
+html.aoa-locked {
+    overflow: hidden;
+}
+
+/* Touch screens and narrow windows open it over the whole screen (same test in town-frame.js) */
+
+.aoa-for-touch {
+    display: none;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+    .aoa-for-touch {
+        display: inline;
+    }
+
+    .aoa-for-mouse {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .aoa-town .aoa-slide {
+        height: auto;  /* every slide as tall as the tallest */
+    }
+
+    .aoa-town.is-open .aoa-slide {
+        height: var(--aoa-height);  /* opened wide, then narrowed: keep the town's room */
+    }
+
+    .aoa-picture {
+        flex: none;
+        aspect-ratio: 4 / 3;
+    }
+
+    .aoa-strip {
+        flex: 1;
+        min-height: 84px;
+    }
+
+    .aoa-town .swiper-button-prev,
+    .aoa-town .swiper-button-next {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aoa-frame {
+        transition: none;
+    }
+}

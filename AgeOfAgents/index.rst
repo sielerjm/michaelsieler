@@ -4,61 +4,82 @@
 Age of Agents
 =============
 
+Age of Agents is a game I am building that draws research work as a living town. The town below is my CV: each street is a section, and each building is a job, degree, paper or project.
+
 .. raw:: html
 
-   <div class="swiper mySwiper">
+   <div class="aoa-town swiper mySwiper">
        <div class="swiper-wrapper">
-       <div class="swiper-slide">
-           <a href="../_static/ageofagents/01-city-overview-2400.webp"><img src="../_static/ageofagents/01-city-overview-1600.webp" alt="Isometric view of a small green town. A main road runs from the town hall across the map, and side roads lead into hedged blocks labeled Design, Data, Analysis and Manuscript. Finished houses have blue or brown roofs, some are under construction, and ghostly outlines show planned work."></a>
-           <p class="swiper-caption">A whole project seen as a town, with one road for each phase of the work.</p>
+       <div class="swiper-slide aoa-slide">
+           <a class="aoa-picture" href="demo/" data-place="town-hall" tabindex="-1">
+               <picture>
+                   <source media="(max-width: 600px)" srcset="../_static/ageofagents/town-hall-phone.webp">
+                   <img src="../_static/ageofagents/town-hall.webp" alt="The town square: a grey-roofed stone town hall with a clock tower stands beside the road from the dock. Across the road are a small records house, a round fountain and a notice board, and a figure labeled Michael stands between them.">
+               </picture>
+           </a>
+           <div class="aoa-strip">
+               <p><strong>Town hall</strong>: who I am and what I study</p>
+               <a class="aoa-enter" href="demo/" data-place="town-hall"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Town hall</span></a>
+           </div>
        </div>
-       <div class="swiper-slide">
-           <a href="../_static/ageofagents/02-dock-and-town-square-2400.webp"><img src="../_static/ageofagents/02-dock-and-town-square-1600.webp" alt="Two wooden sailing ships loaded with crates are moored at a dock on a blue lake. A road leads past a row of grey civic houses to a paved town square with a fountain, a tall stone town hall, a chronicle hall and a registry office. Small figures holding signs line up at the square, and porters walk along the road."></a>
-           <p class="swiper-caption">Data arrives by ship at the dock, and the town square is where questions wait.</p>
+       <div class="swiper-slide aoa-slide">
+           <a class="aoa-picture" href="demo/" data-place="research" tabindex="-1">
+               <picture>
+                   <source media="(max-width: 600px)" srcset="../_static/ageofagents/research-phone.webp">
+                   <img src="../_static/ageofagents/research.webp" alt="A street named Research Appointments, lined with green-roofed houses. Each is labeled with a lab or program and its years, and the newest, the Liberti Lab, has a brown roof and a chimney.">
+               </picture>
+           </a>
+           <div class="aoa-strip">
+               <p><strong>Research appointments</strong>: where I have worked, from undergrad to the Liberti Lab</p>
+               <a class="aoa-enter" href="demo/" data-place="research"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Research appointments</span></a>
+           </div>
        </div>
-       <div class="swiper-slide">
-           <a href="../_static/ageofagents/03-district-at-work-2400.webp"><img src="../_static/ageofagents/03-district-at-work-1600.webp" alt="A fenced, isometric block of land beside a road. Small characters work among the buildings: one stands on a building site with scaffolding and a question mark above them, another inspects a timber house with a cracked wall. A flag marks a new plot, fog covers one building, and moss grows on another."></a>
-           <p class="swiper-caption">Agents at work in one district: a builder on scaffolding, an inspector checking walls.</p>
+       <div class="swiper-slide aoa-slide">
+           <a class="aoa-picture" href="demo/" data-place="publications" tabindex="-1">
+               <picture>
+                   <source media="(max-width: 600px)" srcset="../_static/ageofagents/publications-phone.webp">
+                   <img src="../_static/ageofagents/publications.webp" alt="A street named Publications. White stone monuments labeled with a year and first author line one side of the road; fenced, empty plots marked In prep and two pale preprint houses line the other.">
+               </picture>
+           </a>
+           <div class="aoa-strip">
+               <p><strong>Publications</strong>: a monument for each paper, a fenced plot for each one in preparation</p>
+               <a class="aoa-enter" href="demo/" data-place="publications"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Publications</span></a>
+           </div>
        </div>
-       <div class="swiper-slide">
-           <a href="../_static/ageofagents/04-residents-and-homes-2400.webp"><img src="../_static/ageofagents/04-residents-and-homes-1600.webp" alt="A grid of fifteen cards, each showing a small house and its resident: Governor, Scout, Builder, Tester, Scribe, Painter, Sculptor, Farmer, Stacker, Inspector, Counsel, Priest, Surveyor, Sorter and Porter. Each card names the home and two idle pastimes, such as reading on the steps or fishing off the pier."></a>
-           <p class="swiper-caption">Every kind of agent has a home and something to do between jobs.</p>
+       <div class="swiper-slide aoa-slide">
+           <a class="aoa-picture" href="demo/" data-place="creative-quarter" tabindex="-1">
+               <picture>
+                   <source media="(max-width: 600px)" srcset="../_static/ageofagents/creative-quarter-phone.webp">
+                   <img src="../_static/ageofagents/creative-quarter.webp" alt="A green lot with a dashed border named Creative Quarter, Projects. It holds a small landmark for each project: a model town, an arcade cabinet, an observatory, a transit board, a kiln, a pond with a fish and a sticker shop.">
+               </picture>
+           </a>
+           <div class="aoa-strip">
+               <p><strong>Creative Quarter</strong>: games, apps, ceramics and stickers</p>
+               <a class="aoa-enter" href="demo/" data-place="creative-quarter"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Creative Quarter</span></a>
+           </div>
        </div>
-       <div class="swiper-slide">
-           <a href="../_static/ageofagents/05-town-hall-2400.webp"><img src="../_static/ageofagents/05-town-hall-1600.webp" alt="An isometric cream stone town hall with slate roofs, a central clock tower topped by a gold flag, corner turrets and rows of pointed arched windows, standing on a pale sand plaza."></a>
-           <p class="swiper-caption">The town hall, where the chief of staff briefs you each morning.</p>
        </div>
-       </div>
-       <div class="swiper-pagination"></div>
        <div class="swiper-button-next"></div>
        <div class="swiper-button-prev"></div>
+       <div class="aoa-foot">
+           <div class="swiper-pagination"></div>
+           <p class="aoa-closed-note"><span class="aoa-for-mouse">Opens here in the page (about 9 MB).</span><span class="aoa-for-touch">Opens over the whole screen (about 9 MB).</span></p>
+           <p class="aoa-open-note" hidden>Drag to move. Pinch, or hold Ctrl and scroll, to zoom. <button type="button" class="aoa-fill media-demo-toggle">Fill the window</button></p>
+           <p class="aoa-problem" role="status"></p>
+       </div>
    </div>
 
-Concept art from the game. Click an image to enlarge it.
+How the game works
+------------------
 
-Age of Agents is a game I am building that draws research work as a living town, seen from above like a city in a strategy game. Each project becomes a town built from its real files, commits and dates:
+The town above is built from my CV. The full game builds one from each research project's real files, commits and dates:
 
 - **Plans are districts**, and each step of a plan is a building going up.
 - **Files are buildings and goods**: results, pipelines and data each have their own kind of building.
 - **AI agents at work are the townspeople**, so you can watch who is building what.
 - **Decay is the only opponent**: stale outputs and unanswered questions slowly wear the town down.
 
-I use it to keep track of my research projects and the AI agents that help with them, and to see at a glance what is finished, what is under construction and what needs attention.
-
-The game is in an early, pre-release stage.
-
-Demo
-----
-
-`Open the demo <demo/>`_ to walk through my CV as a town. Each part of the CV is a street, and each job, degree, paper and award is a building or a landmark. Click one to read about it and follow its link to the real page on this site. My projects are in the Creative Quarter. The demo is a read-only snapshot, so nothing you click changes anything.
-
-.. figure:: ../Media/images/AgeOfAgents__demo.png
-   :alt: Isometric map of the demo town. A road runs from a dock and a stone town hall past streets labeled Education, Research Appointments, Publications, Teaching and Mentorship, Skills and Service to a green Creative Quarter of projects.
-   :align: center
-   :width: 90%
-   :target: demo/
-
-   Click the picture to open the demo (about 9 MB).
+I use it to keep track of my research projects and the AI agents that help with them, and to see at a glance what is finished, what is under construction and what needs attention. The game is in an early, pre-release stage.
 
 Tools used:
 

@@ -17,13 +17,13 @@ Software
 Age of Agents
 """""""""""""
 
-`Age of Agents <../AgeOfAgents/index.html>`_ is a game I am building that draws research work as a living town, seen from above like a city in a strategy game. Plans become districts, files become buildings, and the AI agents helping with the work are the townspeople. `Open the demo <../AgeOfAgents/demo/>`_ to walk through my CV as a town.
+`Age of Agents <../AgeOfAgents/index.html>`_ is a game I am building that draws research work as a living town, seen from above like a city in a strategy game. Plans become districts, files become buildings, and the AI agents helping with the work are the townspeople. On its page you can walk through a town built from my CV.
 
 .. image:: ../Media/images/AgeOfAgents__demo.png
-   :alt: Isometric map of the demo town. A road runs from a dock and a stone town hall past streets labeled Education, Research Appointments, Publications, Teaching and Mentorship, Skills and Service to a green Creative Quarter of projects.
+   :alt: Isometric map of my CV as a town. A road runs from a dock and a stone town hall past streets labeled Education, Research Appointments, Publications, Teaching and Mentorship, Skills and Service to a green Creative Quarter of projects.
    :height: 300px
    :align: center
-   :target: ../AgeOfAgents/demo/
+   :target: ../AgeOfAgents/index.html
 
 Tools used:
 

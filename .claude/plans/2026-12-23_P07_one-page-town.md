@@ -2,24 +2,17 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** `/AgeOfAgents/` is one page: a carousel of four real places in the CV town sits at the top; clicking one opens the playable town right there, at that place, and the text below explains it. No "Demo" section, no jump to a page that looks like another site.
-- **Status:** approved 23 Dec, 19:35 (Michael, card "Approve, build it next")
-- **Now:** not started
-- **Next:** `1.1` Town frame, in a new chat (Stage 1)
-- **Left:** 6 of 6 steps and a review, about 45 min of work plus Michael's look (manual estimate)
-- **Updated:** 23 Dec, 19:36, approved
+- **Status:** done 23 Dec, 20:48 (Michael, card "Yes, publish as shown")
+- **Now:** nothing, Stage 1 done
+- **Next:** nothing left in this plan
+- **Left:** 0 of 6 steps
+- **Updated:** 23 Dec, 20:48, done
 - **Roadmap:** #10 (One-page Age of Agents Stage 1), before #5
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1.1 Town frame: open in place, full window, links | todo | T2 opus·high | approval | code | 10 min | | | | | | | | | riskiest first; probed 23 Dec |
-| 1.2 Page rewrite around the town | todo | T2 opus·high | 1.1 | doc | 10 min | | | | | | | | | wording is Michael's (1.5) |
-| 1.3 Ways in: homepage and Projects links | todo | T2 opus·high | 1.2 | doc | 5 min | | | | | | | | | |
-| 1.4 Browser check of the town frame | todo | T2 opus·high | 1.1-1.3 | check | 5 min | | | | | | | | | |
-| 1.5 Owner's look and wording yes | todo | T2 opus·high | 1.4 | check/real | 5 min | | | | | | | | | merge waits for his yes (C12) |
-| 1.6 Documentation | todo | T2 opus·high | 1.5 | doc | 5 min | | | | | | | | | |
-| gate: Stage 1 review | todo | independent reviewer (fable·high), stage mode | 1.6 | gate | 5 min | | | | | | | | | |
 
 ### Next launch
 
@@ -43,12 +36,19 @@ Mockups: project files, `age-of-agents-preview/one-page-plan/` (the `v2-` files 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 2 here, 0 in history (click to open)</summary>
+<summary>Done: 9 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gate: plan audit (aesthetics) | done | independent auditor (fable·high) | | gate | 5 min | | 23 Dec 04:59 | 23 Dec 05:04 | | | 2 blockers, 7 should-fix, 6 nits; all answered | | | asked for by Michael |
 | wait: owner answers B1-B3 and approves row #10 | done | | | | | | 23 Dec 05:06 | 23 Dec 19:35 | | | B1 (a), B2 in words (four real places), B3 approve, before #5 | | cards | |
+| 1.1 Town frame: open in place, full window, links | done | T2 opus·high | approval | code | 10 min |  | 23 Dec 19:41 | 23 Dec 19:51 |  |  | clean | 63752a7 | `TOWN CHECK: 20/20`; 4/20 with the script removed | deviated: the check (1.4) and the page's carousel were built together with it; scrolls on opening only if part of the town is out of view |
+| 1.2 Page rewrite around the town | done | T2 opus·high | 1.1 | doc | 10 min |  | 23 Dec 19:46 | 23 Dec 19:51 |  |  | clean | da5f519 | `BUILD CHECK: 0 errors, 0 warnings (budget 0)`; `A11Y CHECK: 0 images without alt, 0 contrast failures`; Age of Agents 2.8 MB of 5 | deviated: pictures in `_static/ageofagents/` (Sphinx does not publish `Media/` for raw HTML), 1280 px wide so the names stay legible; phone ones are closer cuts |
+| 1.3 Ways in: homepage and Projects links | done | T2 opus·high | 1.2 | doc | 5 min |  | 23 Dec 19:50 | 23 Dec 19:51 |  |  | clean | 1918a95 | no link to `demo/` in `index.rst` or `Projects/projects.rst`; build check 0/0 | sentence reads "On its page you can walk through a town built from my CV." |
+| 1.4 Browser check of the town frame | done | T2 opus·high | 1.1-1.3 | check | 5 min |  | 23 Dec 19:43 | 23 Dec 19:52 |  |  | clean | 63752a7 | `TOWN CHECK: 20/20` | written before 1.1, so committed with it |
+| 1.6 Documentation | done | T2 opus·high | 1.5 | doc | 5 min |  | 23 Dec 19:52 | 23 Dec 19:53 |  |  | clean | 1ed3e7d | notes match the page, script and check | done before the look; independent of wording |
+| gate: Stage 1 review | done | independent reviewer (fable·high), stage mode | 1.6 | gate | 5 min |  | 23 Dec 19:55 | 23 Dec 20:02 |  |  | PASS with fixes: 2 should-fix, 8 nits | ab9fd65 | `TOWN CHECK: 24/24`, build check 0/0 | all fixed; Safari's pinch is only imitated in the check, not tried on a Mac |
+| 1.5 Owner's look and wording yes | done | T2 opus·high | 1.4 | check/real | 5 min |  | 23 Dec 19:54 | 23 Dec 20:48 |  |  | clean |  | card "Yes, publish as shown" | no edits asked for; pictures in project files `age-of-agents-preview/one-page-built/` |
 
 </details>
 
@@ -166,6 +166,7 @@ Two changes to the audit's advice: its decay caption said fog marks stale work, 
 
 ## Progress log
 
+- 23 Dec, 20:48: Michael said yes to look and wording; Stage 1 done, merged with PR 26.
 - 23 Dec, 19:35: approved by Michael, before #5.
 - 23 Dec, 19:24: B2 answered in Michael's words; plan, mockups and audit redone for the four-place carousel.
 - 23 Dec, 05:07: B1 (a).
