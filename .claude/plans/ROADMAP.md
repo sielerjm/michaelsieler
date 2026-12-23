@@ -3,23 +3,15 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** #10 (One-page Age of Agents) building since 23 Dec, 19:41
+- **Now:** nothing building
 - **Next:** #5 (needs the two bee photos)
 - **Owner waits:** two bee photos (P04, row #5); test mail to hello@michaelsieler.com
-- **Updated:** 23 Dec, 19:41, #10 running
+- **Updated:** 23 Dec, 20:49, #10 done
 
 ## Sequence
 
 | # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | done (43269b2) |
-| 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed after the owner's cancel | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md`, `conf.py`, `.github/workflows/build.yml` | done (1729b9a) |
-| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `tools/make_redirects.py`, `.github/workflows/deploy.yml`, `AgeOfAgents/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | done (fd7b349) |
-| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | done (532d63d) |
-| 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `Media/presentations/`, `Publications/Presentations/OPHA_Poster2024.rst`, `_static/css/custom.css` (`.media-demo` only), `conf.py`, unused media (W3), `AGENTS.md` | done (3ef93af) |
-| 9 | P04 Content refresh Stage 2: homepage intro, tab title and About Me answers from Michael's 20 Dec draft | 2.1-2.5, Stage 2 review | #3 | opus · high | `index.rst`, `AboutMe.rst`, `_templates/layout.html` or `conf.py` (title only), `Projects/projects.rst` (one entry, if D3 (a)), `AGENTS.md` | done (1de1289) |
-| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | done (071790f) |
-| 10 | P07 One-page Age of Agents Stage 1: a carousel of four real CV-town places that opens the playable town in the page, links to one page | 1.1-1.6, Stage 1 review | P07 approved (done 23 Dec) | opus · high | `AgeOfAgents/index.rst`, `_static/js/town-frame.js`, `_static/css/custom.css` (`.aoa-*` only), `conf.py` (one script line), `tools/town_check.py`, `Media/images/AgeOfAgents__<place>.webp`, `unused-media/`, `index.rst` (Latest line), `Projects/projects.rst` (Age of Agents entry), `AGENTS.md` | in progress |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
 
 ## Progress (resume here)
@@ -31,7 +23,7 @@
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 2 here, 0 in history (click to open)</summary>
+<summary>Done: 10 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,6 +32,14 @@
 | # | Plan and stage | Steps | Needs | Model · effort | Writes | State |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | P01 Site health Stage 1: clean build, Experience fixes, Swiper pin, PR build check | 1.1-1.7, Stage 1 review | roadmap and P01 approved | opus · high | `Makefile`, `make.bat`, `conf.py`, `requirements.txt`, `Experience/experience.rst`, `scripts/sync_openalex_publications.py`, `Publications/publications.rst`, every page's top label and closing rule, `.github/workflows/`, `tools/build_check.py`, `.gitignore`, `AGENTS.md`, `README.md` | done (deea2c4) |
+| 6 | P05 GitHub Pages Stage 1: deploy workflow, Pages files and short addresses, old-address forwarding, weekly redeploy | 1.1-1.5, Stage 1 review | #1, P05 approved | opus · high | `.github/workflows/`, `conf.py`, `_extra/`, `tools/make_redirects.py`, `tools/redirect_check.py`, `README.md`, `AGENTS.md` | done (43269b2) |
+| 7 | P05 GitHub Pages Stage 2: owner switches Pages and DNS, live check, Read the Docs removed after the owner's cancel | waits, 2.1-2.3, Stage 2 review | #6 merged | opus · high (owner's clicks) | `.readthedocs.yaml`, `README.md`, `AGENTS.md`, `conf.py`, `.github/workflows/build.yml` | done (1729b9a) |
+| 8 | P06 Age of Agents Stage 1: overview page, demo copied in at deploy, ways in from home, menu and Projects | 1.1-1.5, Stage 1 review | #7, P06 approved | opus · high | `tools/fetch_demo.py`, `tools/make_redirects.py`, `.github/workflows/deploy.yml`, `AgeOfAgents/`, `index.rst`, `Projects/projects.rst`, `AGENTS.md`, `README.md` | done (fd7b349) |
+| 2 | P02 Page weight Stage 1: page-weight check, web-size photos and carousel images | 1.1-1.4, Stage 1 review | #6, P02 approved | opus · high | `tools/page_weight.py`, `Media/images/`, `_static/schematics/`, `_static/gutmichaelbiome/`, `_static/pubs/`, `AboutMe.rst`, `index.rst`, `Projects/projects.rst`, `Publications/publications.rst` (Swiper only) | done (532d63d) |
+| 3 | P02 Page weight Stage 2: GIFs to video, poster video, unused media out of the site | 2.1-2.4, Stage 2 review | #2 | opus · high | `Media/gifs/`, `_static/videos/`, `Projects/projects.rst`, `Publications/Presentations/IUSSI_Poster2026.rst`, `Media/presentations/`, `Publications/Presentations/OPHA_Poster2024.rst`, `_static/css/custom.css` (`.media-demo` only), `conf.py`, unused media (W3), `AGENTS.md` | done (3ef93af) |
+| 9 | P04 Content refresh Stage 2: homepage intro, tab title and About Me answers from Michael's 20 Dec draft | 2.1-2.5, Stage 2 review | #3 | opus · high | `index.rst`, `AboutMe.rst`, `_templates/layout.html` or `conf.py` (title only), `Projects/projects.rst` (one entry, if D3 (a)), `AGENTS.md` | done (1de1289) |
+| 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | done (071790f) |
+| 10 | P07 One-page Age of Agents Stage 1: a carousel of four real CV-town places that opens the playable town in the page, links to one page | 1.1-1.6, Stage 1 review | P07 approved (done 23 Dec) | opus · high | `AgeOfAgents/index.rst`, `_static/js/town-frame.js`, `_static/css/custom.css` (`.aoa-*` only), `conf.py` (one script line), `tools/town_check.py`, `Media/images/AgeOfAgents__<place>.webp`, `unused-media/`, `index.rst` (Latest line), `Projects/projects.rst` (Age of Agents entry), `AGENTS.md` | done (d9342fd) |
 
 </details>
 
@@ -86,7 +86,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 2 stages | Stage 2: hello@ test at his look; Stage 1: two bee photos | #9, #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | done | 0 stages | nothing | #6, #7 |
 | P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | approved | 1 stage | nothing (A1-A4 answered); its wording at the owner's look | #8 |
-| P07 | [2026-12-23_P07_one-page-town.md](2026-12-23_P07_one-page-town.md) | approved | 1 stage | nothing (B1-B3 answered); its look and wording at step 1.5 | #10 |
+| P07 | [2026-12-23_P07_one-page-town.md](2026-12-23_P07_one-page-town.md) | done | 0 stages | nothing | #10 |
 
 ## Conventions (shared by every plan; they override plan-specific concurrency text)
 
@@ -147,6 +147,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 
 ## Changelog
 
+- 23 Dec, 20:49: row #10 done (PR 26); Michael said yes to look and wording (card "Yes, publish as shown"). #5 is the only open row.
 - 23 Dec, 19:35: P07 approved by Michael (card "Approve, build it next"): row #10 runs before #5. B1 opens in the page when pressed, B2 a carousel of four real places in the CV town (his words, 19:20), B3 this order.
 - 23 Dec, 05:12: P07 one-page Age of Agents (Michael, 23 Dec: "I don't think the description and the demo should be separate parts of the website") drafted and audited; proposed as row #10, listed last until Michael places it. Recommended before #5, which waits on photos. Planning only.
 - 20 Dec, 12:40: row #7 done. Michael cancelled Read the Docs the same day instead of a week later (G3 changed on his call, 12:23).
