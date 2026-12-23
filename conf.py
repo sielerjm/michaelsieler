@@ -136,6 +136,7 @@ html_js_files = [
     'js/swiper-init.js',
     'js/sidebar-toggles.js',
     'js/media-demo.js',
+    'js/town-frame.js',
 ]
 
 # -- Favicon -----------------------------------------------------------------
