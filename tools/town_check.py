@@ -363,7 +363,7 @@ def second_press_wins(new):
               for p in ("town-hall", "research")}
     v.page.wait_for_selector(".aoa-frame.is-shown", timeout=OPEN_LIMIT)
     seen = v.view("research")
-    ok = labels["town-hall"] == "Walk in here" and labels["research"].startswith("Loading") and \
+    ok = labels["town-hall"] == "Check it out" and labels["research"].startswith("Loading") and \
         seen["inside"] == seen["on"] > 0
     return ok, f"buttons said {labels}, opened with {seen['inside']} of {seen['on']} research buildings in view"
 
@@ -424,7 +424,7 @@ def missing_demo(new):
     v.page.wait_for_function("document.querySelector('.aoa-problem').textContent", timeout=OPEN_LIMIT)
     note = v.page.locator(".aoa-problem").inner_text()
     label = v.page.locator('.aoa-enter[data-place="research"] .aoa-label').inner_text()
-    ok = not v.is_open() and v.page.locator(".swiper-slide-active .aoa-enter").is_visible() and label == "Walk in here"
+    ok = not v.is_open() and v.page.locator(".swiper-slide-active .aoa-enter").is_visible() and label == "Check it out"
     return ok, f"carousel back, note: {note!r}"
 
 
