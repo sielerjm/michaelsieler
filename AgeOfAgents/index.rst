@@ -19,7 +19,7 @@ Age of Agents is a game I am building that draws research work as a living town.
            </a>
            <div class="aoa-strip">
                <p><strong>Town hall</strong>: who I am and what I study</p>
-               <a class="aoa-enter" href="demo/" data-place="town-hall"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Town hall</span></a>
+               <a class="aoa-enter" href="demo/" data-place="town-hall"><span class="aoa-label">Check it out</span><span class="visually-hidden">: Town hall</span></a>
            </div>
        </div>
        <div class="swiper-slide aoa-slide">
@@ -31,7 +31,7 @@ Age of Agents is a game I am building that draws research work as a living town.
            </a>
            <div class="aoa-strip">
                <p><strong>Research appointments</strong>: where I have worked, from undergrad to the Liberti Lab</p>
-               <a class="aoa-enter" href="demo/" data-place="research"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Research appointments</span></a>
+               <a class="aoa-enter" href="demo/" data-place="research"><span class="aoa-label">Check it out</span><span class="visually-hidden">: Research appointments</span></a>
            </div>
        </div>
        <div class="swiper-slide aoa-slide">
@@ -43,7 +43,7 @@ Age of Agents is a game I am building that draws research work as a living town.
            </a>
            <div class="aoa-strip">
                <p><strong>Publications</strong>: a monument for each paper, a fenced plot for each one in preparation</p>
-               <a class="aoa-enter" href="demo/" data-place="publications"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Publications</span></a>
+               <a class="aoa-enter" href="demo/" data-place="publications"><span class="aoa-label">Check it out</span><span class="visually-hidden">: Publications</span></a>
            </div>
        </div>
        <div class="swiper-slide aoa-slide">
@@ -55,7 +55,7 @@ Age of Agents is a game I am building that draws research work as a living town.
            </a>
            <div class="aoa-strip">
                <p><strong>Creative Quarter</strong>: games, apps, ceramics and stickers</p>
-               <a class="aoa-enter" href="demo/" data-place="creative-quarter"><span class="aoa-label">Walk in here</span><span class="visually-hidden">: Creative Quarter</span></a>
+               <a class="aoa-enter" href="demo/" data-place="creative-quarter"><span class="aoa-label">Check it out</span><span class="visually-hidden">: Creative Quarter</span></a>
            </div>
        </div>
        </div>
