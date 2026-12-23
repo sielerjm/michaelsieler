@@ -128,7 +128,6 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 ## Outside the program
 
 - Read the Docs settings (pull-request previews, single-version URL, redirects for retired pages) are changed by Michael in the Read the Docs dashboard; plans note where they help.
-- Age of Agents follow-up (light mode, no row): when the game publishes `sielerjm/AgeOfAgents-demo`, link `/AgeOfAgents/demo/` from the page and Projects and add the screenshot (P06 Completion summary).
 - Ideas not yet planned, for Michael to promote to a plan or drop: a short "Research" overview page for the bee work; a talks list fed from a data file; a dark-mode check of the custom CSS.
 
 ## Finished plans

@@ -4,8 +4,8 @@
 - **Goal:** `www.michaelsieler.com/AgeOfAgents/` is a normal site page that says what Age of Agents is, shows a screenshot and opens the read-only demo at `/AgeOfAgents/demo/`; the demo is copied in from the game's public demo repo at every deploy (a failed copy never stops the site from publishing), the game can start a redeploy, and the homepage, menu and Projects page all lead to it.
 - **Status:** approved 20 Dec, 10:20 (Michael, card "Approve, right after the GitHub switch")
 - **Now:** Stage 1 done (PR #9); Michael said yes to the wording 20 Dec 10:47
-- **Next:** follow-up light-mode job once the game publishes its demo repo: swap "coming soon" for the "Open the demo" link and a web-size screenshot (`Media/images/AgeOfAgents__demo.png`)
-- **Left:** nothing in the plan; the follow-up light-mode job above
+- **Next:** nothing; the demo follow-up (link and screenshot) was done 23 Dec in light mode
+- **Left:** nothing
 - **Updated:** 20 Dec, 11:06, Stage 1 done
 - **Roadmap:** #8 (Age of Agents Stage 1), right after #7 (P05 Stage 2), before #2
 
@@ -126,6 +126,7 @@ Stage 1 done 20 Dec (PR #9). The page, homepage line, Projects entry and menu it
 
 ## Progress log
 
+- 23 Dec: demo repo published by the game; demo linked from the page, Projects and the homepage, screenshot added (light mode).
 - 20 Dec, 11:06: Michael said yes (card); stage review PASS, should-fix items fixed (5fce0aa); Stage 1 done.
 - 20 Dec, 10:55: 1.1-1.5 built (PR #9), preview sent; row started 10:42 under a one-time C1 exception (Michael, 10:40).
 - 20 Dec, 10:20: approved, placed right after #7.
