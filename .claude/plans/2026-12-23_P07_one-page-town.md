@@ -2,18 +2,17 @@
 <!-- plan-layout: card v1 -->
 
 - **Goal:** `/AgeOfAgents/` is one page: a carousel of four real places in the CV town sits at the top; clicking one opens the playable town right there, at that place, and the text below explains it. No "Demo" section, no jump to a page that looks like another site.
-- **Status:** draft, B1 and B2 answered; waiting for Michael's approval and placement (B3)
+- **Status:** approved 23 Dec, 19:35 (Michael, card "Approve, build it next")
 - **Now:** not started
-- **Next:** `1.1` Town frame, in a new chat once approved
+- **Next:** `1.1` Town frame, in a new chat (Stage 1)
 - **Left:** 6 of 6 steps and a review, about 45 min of work plus Michael's look (manual estimate)
-- **Updated:** 23 Dec, 19:24, carousel of four real places (Michael), second audit answered
-- **Roadmap:** #10 (One-page Age of Agents Stage 1), proposed; placement on the approval card
+- **Updated:** 23 Dec, 19:36, approved
+- **Roadmap:** #10 (One-page Age of Agents Stage 1), before #5
 
 ## Progress (resume here)
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| wait: owner answers B1-B3 and approves row #10 | waiting | | | | | | | | | | | | | cards, one at a time |
 | 1.1 Town frame: open in place, full window, links | todo | T2 opus·high | approval | code | 10 min | | | | | | | | | riskiest first; probed 23 Dec |
 | 1.2 Page rewrite around the town | todo | T2 opus·high | 1.1 | doc | 10 min | | | | | | | | | wording is Michael's (1.5) |
 | 1.3 Ways in: homepage and Projects links | todo | T2 opus·high | 1.2 | doc | 5 min | | | | | | | | | |
@@ -36,19 +35,20 @@ Mockups: project files, `age-of-agents-preview/one-page-plan/` (the `v2-` files 
 
 - **B1 How the town opens.** **Answer (23 Dec, 05:07): (a), opens in the page when pressed.** (a, recommended) A picture of the town sits at the top with one button; pressing it makes the town playable in that same spot, with a full-window button. On a phone it opens over the whole screen, with a clear way back. Pro: one page, and nobody downloads 9 MB unless they want it. Con: one click before you can play. (b) The town is live as soon as the page opens. Pro: no click. Con: every visitor downloads 9 MB, over the 5 MB page limit Michael set in P02, and phones feel it most. (c) The button always opens the town over the whole window. Pro: the most room to explore. Con: the text disappears while you play, so it still feels a little apart.
 - **B2 What happens to the concept art.** **Answer (23 Dec, 19:20, Michael in words): "update the photos carousel with actual photos of the CV city, but these should be four key places of the CV and clicking on it would bring someone to the demo city. We get ride of the demo screen shot below."** Read together with B1: the carousel is the town frame before it opens, and a click opens the live town in that same frame, at the place shown. The concept art and the demo screenshot both leave the page.
-- **The four places** (proposed, on the B3 card): Town hall, Research appointments, Publications, Creative Quarter. Education shows in the corner of the Publications picture.
-- **B3 Approve and place it.** (a, recommended) Approve; build before row #5, which waits on the bee photos. (b) Approve; build after #5. (c) Change something first.
+- **The four places** (approved with B3): Town hall, Research appointments, Publications, Creative Quarter. Education shows in the corner of the Publications picture.
+- **B3 Approve and place it.** **Answer (23 Dec, 19:35): (a), with the four places Town hall, Research appointments, Publications and Creative Quarter; build before #5.** (a, recommended) Approve; build before row #5, which waits on the bee photos. (b) Approve; build after #5. (c) Change something first.
 - **Wording** is drafted in step 1.2 and shown to Michael at 1.5.
 - **Not cards (follow from his ask, 23 Dec: "I don't think the description and the demo should be separate parts of the website"):** the "Demo" heading goes; homepage and Projects links lead to the one page; `/AgeOfAgents/demo/` keeps working for anyone holding the address, but no page sends people there.
 
 ## Reference (below this line: agents read only the section of the step they are on)
 
 <details>
-<summary>Done: 1 here, 0 in history (click to open)</summary>
+<summary>Done: 2 here, 0 in history (click to open)</summary>
 
 | Step | Status | Route | Needs | Kind | Base | Est. | Started | Finished | Active | Cost | Result | Commit | Verify | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gate: plan audit (aesthetics) | done | independent auditor (fable·high) | | gate | 5 min | | 23 Dec 04:59 | 23 Dec 05:04 | | | 2 blockers, 7 should-fix, 6 nits; all answered | | | asked for by Michael |
+| wait: owner answers B1-B3 and approves row #10 | done | | | | | | 23 Dec 05:06 | 23 Dec 19:35 | | | B1 (a), B2 in words (four real places), B3 approve, before #5 | | cards | |
 
 </details>
 
@@ -166,6 +166,7 @@ Two changes to the audit's advice: its decay caption said fog marks stale work, 
 
 ## Progress log
 
+- 23 Dec, 19:35: approved by Michael, before #5.
 - 23 Dec, 19:24: B2 answered in Michael's words; plan, mockups and audit redone for the four-place carousel.
 - 23 Dec, 05:07: B1 (a).
 - 23 Dec, 05:12: Fable audit answered, mockups redrawn.
