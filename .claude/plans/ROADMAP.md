@@ -3,10 +3,10 @@
 
 - **Goal:** Decides the order of plan stages (Sequence) and the shared rules every plan follows (Conventions C1-C12), starting from the 20 Dec 2026 site survey.
 - **Status:** approved 20 Dec, 08:43 by the owner ("Approve as drafted", card)
-- **Now:** nothing building; P07 one-page Age of Agents drafted 23 Dec, waiting for Michael's choices
+- **Now:** nothing building; P07 one-page Age of Agents drafted 23 Dec, waiting for Michael's approval
 - **Next:** #5 (needs the two bee photos)
-- **Owner waits:** P07 choices B1-B3 (#10 is `proposed`); two bee photos (P04, row #5); test mail to hello@michaelsieler.com
-- **Updated:** 23 Dec, 05:12, #10 proposed
+- **Owner waits:** P07 approval and placement (#10 is `proposed`); two bee photos (P04, row #5); test mail to hello@michaelsieler.com
+- **Updated:** 23 Dec, 19:24, #10 proposed, B1-B2 answered
 
 ## Sequence
 
@@ -20,7 +20,7 @@
 | 9 | P04 Content refresh Stage 2: homepage intro, tab title and About Me answers from Michael's 20 Dec draft | 2.1-2.5, Stage 2 review | #3 | opus · high | `index.rst`, `AboutMe.rst`, `_templates/layout.html` or `conf.py` (title only), `Projects/projects.rst` (one entry, if D3 (a)), `AGENTS.md` | done (1de1289) |
 | 4 | P03 Access and sharing Stage 1: alt text, AA link colors, link previews, sitemap | 1.1-1.6, Stage 1 review | #3, P03 approved | opus · high | `Projects/projects.rst`, `Publications/publications.rst` (Swiper only), `_static/css/custom.css`, `conf.py`, `requirements.txt`, `_templates/layout.html`, `_extra/robots.txt`, `_static/js/`, `.github/workflows/`, `tools/a11y_check.py`, `AGENTS.md` | done (071790f) |
 | 5 | P04 Content refresh Stage 1: Services and Career, resume and CV, bee photos, Latest | 1.1-1.7, Stage 1 review | #4, P04 approved, owner's photos | opus · high | `Services/`, `Career/`, `Archive/`, `ResumeCV/`, `Media/images/`, `AboutMe.rst`, `Projects/projects.rst`, `index.rst`, `conf.py`, `AGENTS.md` | todo |
-| 10 | P07 One-page Age of Agents Stage 1: the playable town inside its page, text and pictures around it, links to one page | 1.1-1.6, Stage 1 review | P07 approved | opus · high | `AgeOfAgents/index.rst`, `_static/js/town-frame.js`, `_static/css/custom.css` (`.aoa-*` only), `conf.py` (one script line), `tools/town_check.py`, `Media/images/AgeOfAgents__town.webp`, `unused-media/`, `index.rst` (Latest line), `Projects/projects.rst` (Age of Agents entry), `AGENTS.md` | proposed |
+| 10 | P07 One-page Age of Agents Stage 1: a carousel of four real CV-town places that opens the playable town in the page, links to one page | 1.1-1.6, Stage 1 review | P07 approved | opus · high | `AgeOfAgents/index.rst`, `_static/js/town-frame.js`, `_static/css/custom.css` (`.aoa-*` only), `conf.py` (one script line), `tools/town_check.py`, `Media/images/AgeOfAgents__<place>.webp`, `unused-media/`, `index.rst` (Latest line), `Projects/projects.rst` (Age of Agents entry), `AGENTS.md` | proposed |
 
 ## Progress (resume here)
 
@@ -85,7 +85,7 @@ One row is one chat (one stage per session, C6). Build rows run in order (C1). T
 | P04 | [2026-12-20_P04_content-refresh.md](2026-12-20_P04_content-refresh.md) | approved | 2 stages | Stage 2: hello@ test at his look; Stage 1: two bee photos | #9, #5 |
 | P05 | [2026-12-20_P05_github-pages.md](2026-12-20_P05_github-pages.md) | done | 0 stages | nothing | #6, #7 |
 | P06 | [2026-12-20_P06_age-of-agents.md](2026-12-20_P06_age-of-agents.md) | approved | 1 stage | nothing (A1-A4 answered); its wording at the owner's look | #8 |
-| P07 | [2026-12-23_P07_one-page-town.md](2026-12-23_P07_one-page-town.md) | draft | 1 stage | B1-B3 (how the town opens, concept art, approve and place) | #10 |
+| P07 | [2026-12-23_P07_one-page-town.md](2026-12-23_P07_one-page-town.md) | draft | 1 stage | B3 (approve and place); B1-B2 answered | #10 |
 
 ## Conventions (shared by every plan; they override plan-specific concurrency text)
 
